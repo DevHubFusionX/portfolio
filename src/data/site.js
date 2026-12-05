@@ -13,6 +13,11 @@ export const site = {
   resumeUrl: '/resume.pdf', // the "Download PDF" file in the resume modal
   url: 'https://devhubfusionx.site', // the QR code on the back of the badge opens this
   phone: '+234 803 053 1624',
+  // QR code on the back of the badge opens a WhatsApp chat with this message already typed
+  whatsapp: {
+    number: '2348030531624', // country code + number, no + or spaces
+    message: 'Hi Franklin, I saw your portfolio and I’d like to talk about a project.',
+  },
   photo: '/img/me-portrait.webp', // hero badge + small avatar
   aboutPhoto: '/img/me-about.webp', // About page portrait
   socials: [

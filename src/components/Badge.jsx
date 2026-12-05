@@ -106,6 +106,7 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
     st.gx = p.x - st.x
     st.gy = p.y - (strap + st.y)
     st.hist = [{ ...p, t: performance.now() }]
+    st.down = { x: p.x, y: p.y, t: performance.now(), target: e.target }
     st.vx = st.vy = 0
     e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -119,10 +120,18 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
     st.hist.push({ ...p, t: performance.now() })
     if (st.hist.length > 5) st.hist.shift()
   }
-  const onUp = () => {
+  const onUp = (e) => {
     const st = s.current
     if (!st.drag) return
     st.drag = false
+    // A quick tap on the QR (back showing) opens WhatsApp. Phones can't scan their own screen.
+    const d = st.down
+    if (e?.type === 'pointerup' && d && back && d.target?.closest?.('[data-qr-link]')) {
+      const p = local(e)
+      if (Math.hypot(p.x - d.x, p.y - d.y) < 8 && performance.now() - d.t < 450) {
+        window.open(qrUrl, '_blank', 'noopener,noreferrer')
+      }
+    }
     // Past halfway: stay on the other side
     if (-st.x / FLIP_DIST > 0.5) {
       st.side += 180
@@ -139,11 +148,14 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
 
   const [back, setBack] = useState(false)
   const [qr, setQr] = useState('')
-  const qrUrl = site.url || (typeof window !== 'undefined' ? window.location.origin : '')
+  const wa = site.whatsapp
+  const qrUrl = wa
+    ? `https://wa.me/${wa.number}?text=${encodeURIComponent(wa.message)}`
+    : site.url || (typeof window !== 'undefined' ? window.location.origin : '')
   useEffect(() => {
     let alive = true
     import('qrcode').then(({ default: QRCode }) =>
-      QRCode.toString(qrUrl, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#18181bff', light: '#ffffff00' } })
+      QRCode.toString(qrUrl, { type: 'svg', margin: 0, errorCorrectionLevel: 'L', color: { dark: '#18181bff', light: '#ffffff00' } })
     ).then((svg) => alive && setQr(svg)).catch(() => {})
     return () => { alive = false }
   }, [qrUrl])
@@ -186,7 +198,7 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
       <div
         ref={cardRef}
         role="group"
-        aria-label={`ID badge: ${site.name}, ${badge.role}. Drag it around; drag it left to turn it over and see a QR code.`}
+        aria-label={`ID badge: ${site.name}, ${badge.role}. Drag it around; drag it left to turn it over and see a QR code that opens a WhatsApp chat.`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -253,21 +265,39 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
             <Sleeve className="h-full">
               <div className="relative z-[1] flex h-full flex-col overflow-hidden rounded-[9px] bg-white shadow-[0_0_0_1px_rgba(20,20,24,.085),0_1px_2px_rgba(20,20,24,.06)]">
                 <span className="flex items-center justify-between bg-ink px-3.5 py-3 font-mono text-[10px] font-bold uppercase tracking-[.12em] text-white">
-                  <span>Scan to connect</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    {wa && <WhatsAppIcon className="h-3 w-3 text-[#25d366]" />}
+                    {wa ? 'Chat on WhatsApp' : 'Scan to connect'}
+                  </span>
                   <span>{year}</span>
                 </span>
                 <div className="flex flex-1 flex-col items-center justify-center px-6 py-4">
                   <div
-                    className="badge-qr aspect-square w-[78%] rounded-[10px] bg-white p-2.5 shadow-[0_0_0_1px_rgba(20,20,24,.1)]"
+                    data-qr-link
+                    className="badge-qr aspect-square w-[78%] cursor-pointer rounded-[10px] bg-white p-2.5 shadow-[0_0_0_1px_rgba(20,20,24,.1)] transition-shadow hover:shadow-[0_0_0_2px_#25d366]"
                     role="img"
-                    aria-label={`QR code for ${qrUrl}`}
+                    aria-label={wa ? 'QR code: opens a WhatsApp chat with Franklin' : `QR code for ${qrUrl}`}
+                    title={wa ? 'Scan with your phone, or click to open WhatsApp' : undefined}
                     dangerouslySetInnerHTML={{ __html: qr }}
                   />
                   <p className="m-0 mt-3.5 text-center font-display text-[18px] font-bold leading-none tracking-[-.04em]">{site.name}</p>
-                  <p className="m-0 mt-1.5 text-center font-mono text-[10px] tracking-[.06em] text-dim">{qrUrl.replace(/^https?:\/\//, '')}</p>
+                  {wa ? (
+                    <a
+                      href={qrUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={back ? 0 : -1}
+                      data-qr-link
+                      className="mt-1.5 whitespace-nowrap text-center font-mono text-[10px] tracking-[.02em] text-dim no-underline hover:text-ink"
+                    >
+                      WhatsApp · {site.phone}
+                    </a>
+                  ) : (
+                    <p className="m-0 mt-1.5 text-center font-mono text-[10px] tracking-[.06em] text-dim">{qrUrl.replace(/^https?:\/\//, '')}</p>
+                  )}
                 </div>
                 <p className="m-0 mx-4 flex items-center justify-between border-t border-black/10 py-2.5 font-mono text-[9.5px] uppercase tracking-[.12em] text-dim">
-                  <span>Scan me</span>
+                  <span>{wa ? 'Scan or tap' : 'Scan me'}</span>
                   <span className="text-ink">← Drag to flip</span>
                 </p>
               </div>
@@ -277,7 +307,7 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
 
         {/* Hint under the card (front only) */}
         <p className="badge-face pointer-events-none m-0 mt-3 text-center font-mono text-[10px] uppercase tracking-[.14em] text-dim">
-          ← drag left to scan
+          ← drag left to chat
         </p>
       </div>
     </div>
@@ -315,5 +345,13 @@ function Clasp() {
         <circle cx="20" cy="43" r="3.1" fill="none" stroke="url(#clasp-metal)" strokeWidth="2" />
       </svg>
     </div>
+  )
+}
+
+function WhatsAppIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />
+    </svg>
   )
 }
