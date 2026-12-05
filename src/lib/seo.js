@@ -58,7 +58,7 @@ export function seoPages() {
   const pages = [
     {
       path: '/',
-      title: `${site.name} — Product Designer & Full-Stack Developer`,
+      title: `${site.name} — Designer & Full-Stack Developer`,
       description: clip(`Product designer and full-stack developer in Lagos, working worldwide. I design and build fast, clear websites and web apps. Case studies: ${listNames(projectNames)}.`),
       image: ogImage,
       type: 'profile',
@@ -80,7 +80,7 @@ export function seoPages() {
     },
     {
       path: '/projects',
-      title: `Projects & case studies — ${site.name}`,
+      title: `Projects and case studies — ${site.name}`,
       description: clip(`Case studies and websites designed and built by ${site.name}: ${listNames(projectNames)}, plus live sites like ${listNames(websites.map((w) => w.name).filter((n) => !projectNames.includes(n)))}.`),
       image: ogImage,
       type: 'website',
@@ -97,7 +97,7 @@ export function seoPages() {
     },
     ...projects.map((p) => ({
       path: `/projects/${p.slug}`,
-      title: `${p.company} case study: ${p.sector} — ${site.name}`,
+      title: `${p.company} case study — ${site.name}`,
       description: clip(p.summary),
       image: p.image || ogImage,
       type: 'article',
