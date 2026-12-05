@@ -1,0 +1,188 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { site } from '../data/site'
+import { useResume } from './ResumeModal'
+import { lockScroll } from '../lib/smoothScroll'
+
+const links = [
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+]
+
+const linkCls = ({ isActive }) =>
+  `rounded-full px-3 py-2.5 text-sm font-medium leading-none no-underline transition-colors hover:bg-well ${
+    isActive ? 'bg-well' : ''
+  }`
+
+export default function Nav() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { pathname } = useLocation()
+  const openResume = useResume()
+
+  // Close the menu when the page changes
+  useEffect(() => setOpen(false), [pathname])
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Lock page scroll and close on Escape while the menu is open
+  useEffect(() => {
+    if (!open) return
+    const unlock = lockScroll()
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      unlock()
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <>
+      {/* ───── Desktop: centred capsule ───── */}
+      <header className="fixed inset-x-0 top-[18px] z-50 hidden justify-center px-[clamp(20px,4vw,56px)] md:flex">
+        <nav
+          aria-label="Primary"
+          className={`flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 p-1.5 backdrop-blur-md transition-shadow duration-300 ${
+            scrolled ? 'shadow-[0_6px_24px_rgba(24,24,27,.08)]' : ''
+          }`}
+        >
+          <Logo />
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} className={linkCls}>{l.label}</NavLink>
+          ))}
+          <a href="#contact" className={linkCls({ isActive: false })}>Contact</a>
+          <button
+            type="button"
+            onClick={openResume}
+            className="cursor-pointer rounded-full border-0 bg-ink px-3.5 py-2.5 font-sans text-sm font-semibold leading-none text-white transition-colors hover:bg-rose"
+          >
+            Resume
+          </button>
+        </nav>
+      </header>
+
+      {/* ───── Mobile: full-width bar + full-screen menu ───── */}
+      <header className="fixed inset-x-0 top-3 z-50 px-3 md:hidden">
+        <div
+          className={`flex items-center justify-between rounded-full bg-white p-1.5 transition-shadow duration-300 ${
+            open ? '' : 'border border-hairline'
+          } ${scrolled && !open ? 'shadow-[0_6px_24px_rgba(24,24,27,.1)]' : ''}`}
+        >
+          <Logo size="lg" />
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-ink text-white"
+          >
+            <span className="relative block h-3 w-[18px]">
+              <span className={`absolute left-0 h-[1.5px] w-[18px] bg-current transition-transform duration-300 ${open ? 'top-[5px] rotate-45' : 'top-0.5'}`} />
+              <span className={`absolute left-0 h-[1.5px] w-[18px] bg-current transition-transform duration-300 ${open ? 'top-[5px] -rotate-45' : 'top-[8.5px]'}`} />
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <MobileMenu open={open} onClose={() => setOpen(false)} />
+    </>
+  )
+}
+
+function Logo({ size = 'sm' }) {
+  const s = size === 'lg' ? 'h-11 w-11 text-[15px]' : 'h-8 w-8 text-[13px]'
+  return (
+    <Link
+      to="/"
+      aria-label={`${site.name}, home`}
+      className={`grid place-items-center rounded-full bg-ink font-display font-bold leading-none text-white no-underline ${s}`}
+    >
+      {site.initials}
+    </Link>
+  )
+}
+
+function MobileMenu({ open, onClose }) {
+  const openResume = useResume()
+  const items = [
+    { label: 'Home', to: '/' },
+    { label: 'About', to: '/about' },
+    { label: 'Projects', to: '/projects' },
+    { label: 'Contact', href: '#contact' },
+    { label: 'Resume', href: site.resumeUrl, resume: true },
+  ]
+  const linkClass =
+    'flex items-baseline justify-between border-b border-white/10 py-[18px] font-display text-[clamp(30px,9vw,38px)] font-bold leading-none tracking-[-.045em] text-white no-underline'
+
+  return (
+    <div
+      id="mobile-menu"
+      data-lenis-prevent
+      aria-hidden={!open}
+      className={`fixed inset-1.5 z-40 flex flex-col overflow-y-auto rounded-[28px] bg-[#111113] px-7 pb-8 pt-24 transition-[opacity,visibility,transform] duration-300 ease-settle md:hidden ${
+        open ? 'visible opacity-100' : 'invisible -translate-y-2 opacity-0'
+      }`}
+    >
+      <nav aria-label="Mobile">
+        {items.map((it, i) => {
+          const inner = (
+            <>
+              <span>{it.label}</span>
+              <span className="font-mono text-[11px] font-normal tracking-[.12em] text-white/40">
+                {String(i).padStart(2, '0')}
+              </span>
+            </>
+          )
+          const style = {
+            transitionDelay: open ? `${0.06 + i * 0.05}s` : '0s',
+          }
+          const anim = `transition-[opacity,transform] duration-500 ease-settle ${open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`
+          if (it.to) {
+            return (
+              <Link key={it.label} to={it.to} onClick={onClose} className={`${linkClass} ${anim}`} style={style} tabIndex={open ? 0 : -1}>
+                {inner}
+              </Link>
+            )
+          }
+          return (
+            <a
+              key={it.label}
+              href={it.href}
+              onClick={(e) => {
+                onClose()
+                if (it.resume) openResume(e)
+              }}
+              className={`${linkClass} ${anim}`}
+              style={style}
+              tabIndex={open ? 0 : -1}
+            >
+              {inner}
+            </a>
+          )
+        })}
+      </nav>
+
+      <div className={`mt-auto pt-10 transition-opacity duration-500 ${open ? 'opacity-100 delay-300' : 'opacity-0'}`}>
+        <p className="m-0 inline-flex items-center gap-2 font-mono text-[11.5px] tracking-[.04em] text-white/60">
+          <i className="h-[7px] w-[7px] rounded-full bg-[#2fce6a]" />
+          {site.status}
+        </p>
+        <a href={`mailto:${site.email}`} tabIndex={open ? 0 : -1} className="mt-3 block text-[16px] font-medium text-white no-underline">
+          {site.email}
+        </a>
+        {site.socials.slice(0, 1).map((s) => (
+          <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1} className="mt-3 block text-[16px] font-medium text-white no-underline">
+            {s.label} ↗
+          </a>
+        ))}
+      </div>
+    </div>
+  )
+}

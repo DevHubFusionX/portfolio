@@ -1,116 +1,28 @@
-# DevHubFusion-X
+# Franklin Anyanwu — Portfolio
 
-A modern fullstack developer portfolio built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. Showcases projects, services, and strategy — optimized for performance and SEO.
+Personal portfolio of Franklin Anyanwu, product designer and full-stack developer. Live at [devhubfusionx.site](https://devhubfusionx.site).
 
----
+Built with React 19, Vite, Tailwind CSS v4, React Router and Lenis smooth scrolling.
 
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 16 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Animations | Framer Motion |
-| Icons | Lucide React |
-| Utilities | clsx, tailwind-merge |
-
----
-
-## Project Structure
-
-```
-├── app/                  # Next.js App Router pages
-│   ├── about/
-│   ├── projects/
-│   ├── services/
-│   ├── strategy/
-│   ├── privacy/
-│   ├── terms/
-│   ├── layout.tsx        # Root layout
-│   ├── page.tsx          # Home page
-│   ├── robots.ts         # SEO robots config
-│   └── sitemap.ts        # Auto-generated sitemap
-├── components/
-│   ├── layout/           # Navbar, Footer
-│   ├── sections/         # Page sections (Hero, Contact, FAQ, etc.)
-│   ├── seo/              # JSON-LD structured data
-│   └── ui/               # Reusable UI components
-├── data/                 # Static project data
-├── hooks/                # Custom React hooks
-├── lib/                  # Utility functions
-├── public/               # Static assets & project images
-└── types/                # Shared TypeScript types
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm / yarn / pnpm / bun
-
-### Installation
+## Run it
 
 ```bash
-git clone https://github.com/your-username/DevHubFusion-X.git
-cd DevHubFusion-X
 npm install
+npm run dev       # local dev server
+npm run build     # production build in dist/
+npm run preview   # serve the build
 ```
 
-### Development
+## Edit content
+
+All text, projects, websites and the resume live in [`src/data/site.js`](src/data/site.js).
+Screenshots and photos are in `public/img/`.
+
+## Resume PDF
+
+The "Download PDF" file (`public/resume.pdf`) is built from the resume in `site.js`.
+After changing the resume, rebuild it (needs Chrome or Edge installed):
 
 ```bash
-npm run dev
+npm run resume
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build & Production
-
-```bash
-npm run build
-npm run start
-```
-
-### Lint
-
-```bash
-npm run lint
-```
-
----
-
-## Pages
-
-| Route | Description |
-|---|---|
-| `/` | Home — Hero, Selected Works, Testimonials |
-| `/about` | About & philosophy |
-| `/projects` | Project grid with detail pages |
-| `/services` | Services offered |
-| `/strategy` | Strategy & process |
-| `/privacy` | Privacy policy |
-| `/terms` | Terms of service |
-
----
-
-## Deployment
-
-Deployed via **GitHub Actions** (`.github/workflows/deploy.yml`).
-
-For manual deployment, the easiest option is [Vercel](https://vercel.com/new):
-
-```bash
-npm run build
-```
-
-Then connect your repo to Vercel — zero config required for Next.js.
-
----
-
-## License
-
-Private — all rights reserved.

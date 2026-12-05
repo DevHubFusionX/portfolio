@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Franklin Anyanwu — Product Designer &amp; Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ───── Loading screen (shown before the site appears) ───── -->
+    <style>
+      html.is-loading, html.is-loading body { overflow: hidden; }
+      #loader {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; flex-direction: column; justify-content: space-between;
+        padding: clamp(20px, 4vw, 56px);
+        color: #fff;
+        font-family: 'Space Mono', ui-monospace, monospace;
+      }
+      /* Dark curtain behind the name; wipes up to reveal the site */
+      .ld-bg {
+        position: absolute; inset: 0; background: #111113;
+        clip-path: inset(0 0 0 0);
+        transition: clip-path 1.1s cubic-bezier(.76, 0, .24, 1);
+      }
+      #loader.out-2 .ld-bg { clip-path: inset(0 0 100% 0); }
+      #loader > div { position: relative; }
+      .ld-row {
+        display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5);
+        opacity: 0; transition: opacity .7s .25s;
+      }
+      #loader.go .ld-row { opacity: 1; }
+      #loader.out .ld-row { opacity: 0; transition: opacity .3s; }
+      .ld-dot { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: #2fce6a; vertical-align: 1px; }
+      .ld-count { color: #fff; font-variant-numeric: tabular-nums; }
+      /* Same face, weight and tracking as the hero name, so the letters can turn into it */
+      .ld-name {
+        margin: 0 0 clamp(14px, 2.2vw, 26px);
+        display: flex; flex-wrap: wrap; column-gap: .24em;
+        font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800;
+        font-variation-settings: 'opsz' 96;
+        font-size: clamp(54px, 9.4vw, 176px); line-height: .92; letter-spacing: -.055em;
+      }
+      @media (max-width: 767px) { .ld-name { font-size: 20.5vw; line-height: .9; } }
+      .ld-word { display: inline-flex; overflow: hidden; padding: 0 .04em .1em; margin: 0 -.04em -.1em; }
+      .ld-l {
+        display: inline-block; transform: translateY(108%); transform-origin: 0 0;
+        transition: transform 1.05s cubic-bezier(.16, .84, .24, 1);
+        transition-delay: calc(var(--i) * 45ms);
+      }
+      #loader.go .ld-l { transform: none; }
+      /* Exit A (home page): each letter flies to the same letter of the hero name */
+      #loader.morph .ld-word { overflow: visible; }
+      #loader.morph .ld-l {
+        color: #18181b;
+        transition: transform 1.25s cubic-bezier(.77, 0, .18, 1), color .7s ease .3s;
+        transition-delay: calc(var(--i) * 16ms), calc(.3s + var(--i) * 16ms);
+      }
+      /* Exit B (other pages): letters lift away */
+      #loader.lift .ld-l {
+        transform: translateY(-140%);
+        transition: transform .7s cubic-bezier(.7, 0, .3, 1);
+        transition-delay: calc(var(--i) * 20ms);
+      }
+      .ld-bar { height: 1px; margin-bottom: 14px; background: rgba(255,255,255,.14); overflow: hidden; }
+      .ld-bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+      #loader.out .ld-bar { opacity: 0; transition: opacity .3s; }
+      @media (prefers-reduced-motion: reduce) {
+        #loader { transition: opacity .4s; }
+        #loader.out-2 { opacity: 0; }
+        #loader.out-2 .ld-bg { clip-path: none; }
+        .ld-l, #loader.go .ld-l, #loader.lift .ld-l { transform: none; transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- To change the name, edit data-name below (and `name` in src/data/site.js) -->
+    <div id="loader" role="status" aria-label="Loading Franklin Anyanwu’s portfolio">
+      <span class="ld-bg"></span>
+      <div class="ld-row" aria-hidden="true">
+        <span>Portfolio</span>
+        <span><i class="ld-dot"></i>Designer &amp; Developer</span>
+      </div>
+      <div aria-hidden="true">
+        <p class="ld-name" data-name="Franklin Anyanwu"></p>
+        <div class="ld-bar"><i></i></div>
+        <div class="ld-row">
+          <span>Loading</span>
+          <span class="ld-count">000</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement
+        var el = document.getElementById('loader')
+        var nameEl = el.querySelector('.ld-name')
+        var bar = el.querySelector('.ld-bar i')
+        var count = el.querySelector('.ld-count')
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        // Start at the top so the name can land in the hero
+        if (!location.hash) {
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+          window.scrollTo(0, 0)
+        }
+
+        // Split the name into masked letters (lowercase, like the hero name)
+        var n = 0
+        nameEl.getAttribute('data-name').toLowerCase().split(' ').forEach(function (word) {
+          var w = document.createElement('span')
+          w.className = 'ld-word'
+          word.split('').forEach(function (ch) {
+            var l = document.createElement('span')
+            l.className = 'ld-l'
+            l.style.setProperty('--i', n++)
+            l.textContent = ch
+            w.appendChild(l)
+          })
+          nameEl.appendChild(w)
+        })
+        var letters = [].slice.call(nameEl.querySelectorAll('.ld-l'))
+
+        var MIN = reduce ? 500 : 2000 // shortest time the loader stays up (ms)
+        var start = 0, p = 0, done = false
+        var loaded = document.readyState === 'complete'
+        window.addEventListener('load', function () { loaded = true })
+
+        function begin() {
+          if (start) return
+          start = performance.now()
+          el.classList.add('go')
+          requestAnimationFrame(tick)
+        }
+        // Wait (briefly) for the display font so the letters don't change shape mid-animation
+        if (document.fonts && document.fonts.load) {
+          Promise.race([
+            document.fonts.load('800 100px "Bricolage Grotesque"'),
+            new Promise(function (r) { setTimeout(r, 1200) }),
+          ]).then(begin, begin)
+        } else begin()
+
+        function tick(now) {
+          var t = Math.min((now - start) / MIN, 1)
+          var ready = (loaded && window.__appMounted) || now - start > 8000
+          var eased = 1 - Math.pow(1 - t, 3)
+          var target = ready ? eased : Math.min(eased, 0.9)
+          p += (target - p) * 0.2
+          if (ready && t >= 1) p = 1
+          bar.style.setProperty('--p', p.toFixed(4))
+          count.textContent = String(Math.round(p * 100)).padStart(3, '0')
+          if (p === 1) return setTimeout(finish, reduce ? 0 : 200)
+          requestAnimationFrame(tick)
+        }
+
+        // Work out where each letter has to go: the matching letter of the hero name
+        function targets() {
+          var hero = [].slice.call(document.querySelectorAll('.wordmark .l'))
+          if (reduce || hero.length !== letters.length) return null
+          return hero.map(function (h, i) {
+            var l = letters[i]
+            var hr = h.getBoundingClientRect()
+            var lr = l.getBoundingClientRect()
+            var s = parseFloat(getComputedStyle(h).fontSize) / parseFloat(getComputedStyle(l).fontSize)
+            // line up left edges and the vertical centre of each letter box
+            return {
+              x: hr.left - lr.left,
+              y: hr.top + hr.height / 2 - (lr.top + (lr.height * s) / 2),
+              s: s,
+            }
+          })
+        }
+
+        function finish() {
+          if (done) return
+          done = true
+          // Hero letters sit in their final place, hidden, so we can measure them
+          root.classList.add('name-morph')
+          var to = targets()
+          el.classList.add('out')
+
+          if (to) {
+            el.classList.add('morph')
+            letters.forEach(function (l, i) {
+              l.style.transform = 'translate(' + to[i].x + 'px,' + to[i].y + 'px) scale(' + to[i].s + ')'
+            })
+            setTimeout(reveal, 120)
+            // When the last letter lands, hand over to the real hero name
+            setTimeout(function () {
+              root.classList.add('name-landed')
+              root.classList.remove('name-morph')
+              el.remove()
+            }, 1250 + letters.length * 16 + 60)
+          } else {
+            root.classList.remove('name-morph')
+            el.classList.add('lift')
+            setTimeout(reveal, reduce ? 0 : 420)
+            setTimeout(function () { el.remove() }, reduce ? 450 : 1600)
+          }
+        }
+
+        function reveal() {
+          el.classList.add('out-2') // curtain wipes up
+          root.classList.remove('is-loading') // the rest of the hero animates in
+          window.dispatchEvent(new Event('site:ready'))
+        }
+      })()
+    </script>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

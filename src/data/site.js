@@ -1,0 +1,538 @@
+// ─────────────────────────────────────────────────────────────
+// All site content lives here. Replace the placeholders with your own.
+// Images: put files in /public/img and set e.g. `photo: "/img/me.webp"`.
+// ─────────────────────────────────────────────────────────────
+
+export const site = {
+  name: 'Franklin Anyanwu', // shown lowercase in the big wordmark (also update the loader in index.html)
+  initials: 'FA',
+  role: 'Product Designer & Full-Stack Developer',
+  status: 'Available for projects worldwide',
+  location: 'Lagos · Remote',
+  email: 'devhubfusionx@gmail.com',
+  resumeUrl: '/resume.pdf', // the "Download PDF" file in the resume modal
+  url: 'https://devhubfusionx.site', // the QR code on the back of the badge opens this
+  phone: '+234 803 053 1624',
+  photo: '/img/me-portrait.webp', // hero badge + small avatar
+  aboutPhoto: '/img/me-about.webp', // About page portrait
+  socials: [
+    { label: 'WhatsApp', href: 'https://wa.me/2348030531624' },
+    { label: 'X', href: 'https://x.com/DevHubFusionX' },
+    { label: 'GitHub', href: 'https://github.com/DevHubFusionX' },
+    { label: 'TikTok', href: 'https://tiktok.com/@DevHubFusionX' },
+  ],
+
+  hero: {
+    // Big claim, one entry per line
+    claim: ['I design products', 'people can’t afford', 'to get wrong.'],
+    // Proof links under the claim (each opens a case study)
+    proof: [
+      { label: 'Nemvol, product studio', project: 'nemvol' },
+      { label: 'Darafort, cold-chain logistics', project: 'darafort' },
+      { label: 'Brdgr, partnership platform', project: 'brdgr' },
+      { label: 'Zuwa, bills & escrow app', project: 'zuwa' },
+    ],
+    // Short intro (shown on phones under the claim)
+    more: '5+ years designing and building web apps and platforms. Now building at',
+    moreLink: { label: 'Nemvol', project: 'nemvol' },
+  },
+
+  // ID badge hanging in the hero
+  badge: {
+    dept: 'Design pass',
+    role: 'Designer & Full-Stack Developer',
+    years: '5+ yrs',
+    skills: ['UX & UI', 'Design systems', 'Prototyping', 'Web'],
+    availability: 'Available for work',
+    strapText: 'design pass · franklin anyanwu · ',
+  },
+
+  // Words light up one by one as you scroll
+  statement:
+    'I design and build fast, clear websites for businesses with something complicated to explain: a product studio, a cold-chain logistics network and a B2B partnership platform.',
+
+  capabilities: [
+    'Product strategy', 'Design systems', 'UX and UI design', 'Prototyping',
+    'User research', 'Data visualisation', 'Mobile apps', 'Web design',
+    'Information architecture', 'Design engineering (HTML, CSS, React)',
+  ],
+  howIWork:
+    'I work best close to engineering, with direct access to user data. I’m in sprint planning, reading the analytics, and making trade-off calls with PMs. My best work came from owning a product over time, not one-off handoffs.',
+  mentoringText:
+    'I mentor early-career designers through portfolio reviews, mock interviews and career sessions, and run workshops for design students.',
+
+  // Shown in the resume modal (Resume button in the menu)
+  resume: {
+    headline: 'Product Designer & Full-Stack Developer · Web apps, platforms and automation',
+    linkedin: { label: 'github.com/DevHubFusionX', href: 'https://github.com/DevHubFusionX' },
+    summary:
+      'Designer and full-stack developer with 5+ years and 20+ projects shipped, based in Lagos and working with clients worldwide. I design and build fast web apps, business platforms and automated workflows with React, Next.js, Node.js and TypeScript, from the first screen to the production launch.',
+    experience: [
+      {
+        company: 'Nemvol', domain: 'nemvol.com', role: 'Frontend Web Developer', dates: 'Present',
+        meta: 'Product studio building websites and mobile apps for founders, delivered in 8–12 weeks.',
+        bullets: [
+          'Build fast, responsive web applications and interactive UI components.',
+          'Built the frontend of the Nemvol website: hero, scroll-focus story section, product showcase and enquiry flow.',
+          'Implement and maintain the design system across builds.',
+        ],
+      },
+      {
+        company: 'Darafort', domain: 'darafort.com', role: 'Web Designer & Developer (client project)', dates: '2026',
+        meta: 'Lagos · Cold-chain logistics network covering all 36 Nigerian states.',
+        bullets: [
+          'Designed and built the website, including a story-led home page and expandable use-case panels.',
+          'Built the instant freight-rate calculator and the DaraOS platform pages.',
+          'Built a lead-qualifying contact form, English/French switch and structured data for search.',
+        ],
+      },
+      {
+        company: 'Brdgr', domain: 'getbrdgr.com', role: 'Web Designer & Developer (client project)', dates: '2026',
+        meta: 'B2B platform for running partner and affiliate programmes. Pre-launch.',
+        bullets: [
+          'Designed and built the website: sticky scroll product story, six-step stepper, bento “rules” grid and filterable FAQ.',
+          'Built the demo request form, partner waitlist and light/dark theme.',
+        ],
+      },
+      {
+        company: 'Zuwa', domain: 'zuwauy.vercel.app', role: 'Web Designer & Developer', dates: '2026',
+        meta: 'Nigerian fintech app for bill payments, a personal wallet and escrow-protected shopping. Pre-launch.',
+        bullets: [
+          'Designed and built the launch website: product hero, bill-payment feature cards, wallet and security sections.',
+          'Built interface previews in code (meter token, data top-up, auto-subscriptions) and the early-access sign-up flow.',
+        ],
+      },
+      {
+        company: 'Independent (DevHubFusionX)', role: 'Freelance Designer & Developer', dates: '2020 – Present',
+        meta: 'Remote · Contract work with startups and small businesses, alongside full-time roles.',
+        bullets: ['Websites and product work for restaurants, cleaning companies and stores.'],
+      },
+    ],
+    skills: [
+      { label: 'Product & UX', text: 'Product strategy, end-to-end UX, user research (interviews, usability testing), information architecture' },
+      { label: 'Design', text: 'Design systems, UI and visual design, interaction design, prototyping (Figma)' },
+      { label: 'Collaboration', text: 'Cross-functional work with product, engineering and marketing; design–engineering handoff; written, async communication' },
+    ],
+    languages: 'English',
+  },
+
+  about: {
+    statement: 'I make complex software feel simple to use.',
+    lead: 'I care about the moment someone opens a product and immediately understands what to do next.',
+    facts: [
+      { label: 'Experience', value: '5+ years · 20+ projects shipped' },
+      { label: 'Focus', value: 'Product design & full-stack development' },
+      { label: 'Industries', value: 'Logistics, fintech, B2B software' },
+      { label: 'Location', value: 'Lagos, Nigeria · Available worldwide' },
+    ],
+    sections: [
+      {
+        label: 'Why I design',
+        heading: 'Products people depend on',
+        paragraphs: [
+          'I’m drawn to products where a confusing screen has a real cost: a failed payment, a missed appointment, a lost customer.',
+          'That’s where clear design matters most, and where I do my best work.',
+        ],
+      },
+      {
+        label: 'What I believe',
+        heading: 'Complexity is not the enemy. Confusion is.',
+        paragraphs: [
+          'Some products are complex because the work is complex. My job isn’t to hide that. It’s to organise it so people always know where they are and what to do next.',
+        ],
+      },
+    ],
+    beliefsIntro: 'Each of these changed a decision I made, and each one paid off.',
+    beliefs: [
+      { claim: 'Complexity can’t always be removed. It has to be organised.', text: 'Short story of how this belief shaped a project decision.', project: 'nemvol' },
+      { claim: 'The support queue is a better brief than a brainstorm.', text: 'Short story of how this belief shaped a project decision.', project: 'nemvol' },
+      { claim: 'A design system is a way of working, not a Figma file.', text: 'Short story of how this belief shaped a project decision.', project: 'darafort' },
+      { claim: 'Earn trust before you ask for anything.', text: 'Short story of how this belief shaped a project decision.', project: 'brdgr' },
+    ],
+    timeline: [
+      { company: 'Nemvol', role: 'Frontend Web Developer', dates: 'Present', place: 'Nigeria', text: 'Fast, responsive web apps, interactive UI components and design-system work, including the studio’s own website.', project: 'nemvol' },
+      { company: 'Darafort', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Lagos', text: 'Designed and built the website, freight-rate calculator and DaraOS platform pages.', project: 'darafort' },
+      { company: 'Brdgr', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Remote', text: 'Designed and built the website for a B2B partnership platform, including the demo request and partner waitlist.', project: 'brdgr' },
+      { company: 'Zuwa', role: 'Web Designer & Developer', dates: '2026', place: 'Remote', text: 'Designed and built the launch website for a fintech app: bills, a personal wallet and escrow-protected shopping.', project: 'zuwa' },
+      { company: 'Independent (DevHubFusionX)', role: 'Freelance Designer & Developer', dates: '2020 – Present', place: 'Remote', text: 'Websites and product work for small businesses.' },
+    ],
+  },
+}
+
+// Case studies. `base` = dark panel colour, `glow` = soft light behind the screenshot,
+// `accent` = colour used for labels on the case study page.
+export const projects = [
+  {
+    slug: 'nemvol',
+    company: 'Nemvol',
+    role: 'Frontend web developer',
+    sector: 'Product studio',
+    years: '2026',
+    status: 'Live',
+    title: 'A website that makes a new product studio feel like a safe bet',
+    summary: 'Nemvol builds websites and mobile apps for founders, with a working product in 8–12 weeks and full code ownership. I built the frontend of its website: a cinematic hero, a scroll-led story of founder pain points, a showcase of real products and an enquiry flow that does half the briefing.',
+    stats: [
+      { value: '8–12 wks', label: 'Delivery promise, made obvious' },
+      { value: '5', label: 'Live products showcased' },
+    ],
+    base: '#05070d',
+    glow: '#2563eb',
+    accent: '#2563eb',
+    image: '/img/nemvol/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://www.nemvol.com',
+    meta: [
+      { label: 'Role', value: 'Frontend Web Developer' },
+      { label: 'Client', value: 'Nemvol Limited' },
+      { label: 'Built with', value: 'Vite, Tailwind CSS' },
+      { label: 'Scope', value: 'Home, products, services, about, contact' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Selling speed without sounding like every agency',
+        sections: [
+          {
+            label: 'The brief',
+            heading: 'Founders have been burned before',
+            paragraphs: [
+              'Nemvol’s customers are founders who have usually tried the two obvious options already: an agency that took months, or a freelancer who disappeared halfway through. The studio’s promise is the opposite of both: weekly working demos, launch in 8–12 weeks and 100% code ownership from day one.',
+              'The website had to make that promise believable in the first few seconds, then answer the doubts a founder would bring to a sales call before they ever book one.',
+            ],
+            image: '/img/nemvol/home-hero.jpg',
+            imageAlt: 'Nemvol home page hero on a dark background with a blue light streak',
+          },
+          {
+            label: 'Structure',
+            heading: 'Every section answers one doubt',
+            paragraphs: [
+              'The home page reads like a conversation: the problem founders recognise, what Nemvol does about it, proof that it works, then a single clear way to get in touch.',
+              '“Why founders come to us” names three common failures. As you scroll, one pain point comes into focus while the others blur, so the reader takes them in one at a time instead of skimming a wall of text.',
+            ],
+            image: '/img/nemvol/home-why-2.jpg',
+            imageAlt: 'The “Why founders come to us” section with one pain point in focus',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'From first impression to enquiry',
+        sections: [
+          {
+            label: 'Services',
+            heading: 'Four services you can read in ten seconds',
+            paragraphs: [
+              'Discovery Sprint, MVP Express, Launch & Grow and Dedicated Tech Team sit in a numbered list, each with its timeframe first. A founder can see how long things take before reading anything else.',
+            ],
+            image: '/img/nemvol/home-services.jpg',
+            imageAlt: 'Numbered list of Nemvol’s four services',
+          },
+          {
+            label: 'Proof',
+            heading: 'Real products instead of promises',
+            paragraphs: [
+              'The products section shows live work as large, browser-style previews: a fintech app with escrow payments, a dating app, a facility-management booking site, a photography portfolio and a cold-chain logistics platform. A founder’s testimonial follows, with the numbers that matter to the next founder: 10 weeks to launch and full ownership of the code.',
+            ],
+            image: '/img/nemvol/home-products-3.jpg',
+            imageAlt: 'Product showcase cards for Lucis and Darafort',
+          },
+          {
+            label: 'Contact',
+            heading: 'An enquiry form that does half the briefing',
+            paragraphs: [
+              'The contact page asks which service the founder is after and what they want to achieve, and promises a reply from a senior tech lead within 24 hours. A “Copy AI Brief Prompt” helper gives founders a ready-made prompt to turn a rough idea into a clear brief before they write.',
+            ],
+            image: '/img/nemvol/contact.jpg',
+            imageAlt: 'Nemvol contact page with the enquiry form',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'darafort',
+    company: 'Darafort',
+    role: 'Web designer & developer',
+    sector: 'Cold-chain logistics',
+    years: '2026',
+    status: 'Live',
+    title: 'Making cold-chain logistics in Nigeria easy to trust and easy to book',
+    summary: 'Darafort moves medicines, frozen food and fresh produce across Nigeria in temperature-controlled trucks. I designed and built its website: a story-led home page, an instant freight-rate calculator, pages for its DaraOS platform and a contact form that qualifies enterprise leads.',
+    stats: [
+      { value: '36', label: 'States covered by the network' },
+      { value: '800', label: 'Trucks presented (300 reefer, 500 dry)' },
+    ],
+    base: '#031a3a',
+    glow: '#0056b8',
+    accent: '#0056B8',
+    image: '/img/darafort/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://darafort.com',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Client', value: 'Darafort, Lagos' },
+      { label: 'Built with', value: 'Vite, Tailwind CSS' },
+      { label: 'Scope', value: 'Website, rate calculator, platform pages' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Logistics where a warm truck means lost stock',
+        sections: [
+          {
+            label: 'The business',
+            heading: 'Goods that spoil if the cold chain breaks',
+            paragraphs: [
+              'Darafort runs a network of refrigerated and dry trucks across all 36 Nigerian states, with temperature monitoring to ±0.1°C, live GPS tracking and its own operations software, DaraOS. Its customers move vaccines, insulin, frozen food and fresh produce: cargo where one temperature spike can mean the whole load is lost.',
+              'Its buyers are operations and procurement teams at pharma companies, food businesses and health agencies. They need to see scale, reliability and clear prices before they will talk to sales.',
+            ],
+            image: '/img/darafort/home-hero.jpg',
+            imageAlt: 'Darafort home page hero: “The Digital Infrastructure Powering Africa’s Cold Chain”',
+          },
+          {
+            label: 'The story',
+            heading: 'Problem first, then the solution',
+            paragraphs: [
+              'Right after the hero and a strip of client logos (UNICEF, WHO, Emzor, Newrest), the home page names the three problems every buyer already knows: fragmented truck supply, temperature blind spots and opaque pricing. A blue “Dara Solution” card answers all three at once.',
+            ],
+            image: '/img/darafort/home-how-it-works.jpg',
+            imageAlt: '“The problem today” section with three numbered challenges',
+          },
+        ],
+      },
+      {
+        label: 'Key features',
+        heading: 'From first look to booked demo',
+        sections: [
+          {
+            label: 'Use cases',
+            heading: 'One panel per kind of cargo',
+            paragraphs: [
+              'Pharmaceutical, refrigerated, cold-chain, enterprise and urban distribution each get an image panel that expands when chosen, so a buyer goes straight to their own case instead of reading about everyone else’s.',
+            ],
+            image: '/img/darafort/home-services.jpg',
+            imageAlt: 'Expanding “Use cases” panels',
+          },
+          {
+            label: 'Pricing',
+            heading: 'Instant prices instead of a sales call',
+            paragraphs: [
+              'The booking calculator turns a destination city and truck size (5 to 30 tonnes) into an instant rate, and lists the popular corridors. Pricing that used to need a phone call is now a few taps.',
+            ],
+            image: '/img/darafort/booking-calculator.jpg',
+            imageAlt: 'Freight rate calculator page',
+          },
+          {
+            label: 'Platform',
+            heading: 'DaraOS, shown rather than described',
+            paragraphs: [
+              'The platform page opens with a live-looking operations dashboard built in code, not a static picture: active shipments, fleet use, on-time rate, temperature compliance and a temperature alert. Buyers see what they would get before booking a demo.',
+            ],
+            image: '/img/darafort/platform.jpg',
+            imageAlt: 'DaraOS platform page with an operations dashboard',
+          },
+          {
+            label: 'Leads',
+            heading: 'A contact form that qualifies the lead',
+            paragraphs: [
+              'The contact page asks for the things the sales team needs on the first call: origin region, monthly volume and type of requirement. The site also has an English/French switch, a customer login, a newsletter sign-up and structured data so search engines can show its FAQs and services.',
+            ],
+            image: '/img/darafort/contact.jpg',
+            imageAlt: 'Darafort contact page with the enquiry form',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'brdgr',
+    company: 'Brdgr',
+    role: 'Web designer & developer',
+    sector: 'B2B partnership platform',
+    years: '2026',
+    status: 'Pre-launch',
+    title: 'A website that explains a complex B2B platform one rule at a time',
+    summary: 'Brdgr helps prop firms, brokers and fintechs run partner programmes: recruit vetted affiliates, sign terms before any tracking link exists, track every conversion and pay from a ledger both sides can audit. I designed and built its website, which turns a two-sided platform with a lot of rules into a story a buyer can follow in one scroll.',
+    stats: [
+      { value: '6', label: 'Steps, from recruit to pay, each explained on the page' },
+      { value: '2', label: 'Audiences served: companies and partners' },
+    ],
+    base: '#0b1224',
+    glow: '#0364ff',
+    accent: '#0364FF',
+    image: '/img/brdgr/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://www.getbrdgr.com',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Client', value: 'BRDGR Solutions Ltd' },
+      { label: 'Built with', value: 'Next.js' },
+      { label: 'Scope', value: 'Website, demo request, partner waitlist' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Partnerships run on trust, and usually on spreadsheets',
+        sections: [
+          {
+            label: 'The business',
+            heading: 'Two sides who don’t fully trust each other',
+            paragraphs: [
+              'Companies in performance industries pay affiliates, introducing brokers and creators for the customers they bring in. Today the terms live in chat threads, tracking is patchy and every payout turns into a negotiation.',
+              'Brdgr puts the whole deal in one place: terms are signed before a tracking link exists, contact details stay masked until both sides agree, and every payout moves through a ledger (Pending, Held, Confirmed, Paid) that either side can check.',
+            ],
+            image: '/img/brdgr/home-hero.jpg',
+            imageAlt: 'Brdgr home page hero: “Every partner deal, signed, tracked, and paid.”',
+          },
+          {
+            label: 'The problem',
+            heading: 'Show the mess before selling the fix',
+            paragraphs: [
+              '“Why it breaks” walks through a partnership from day 1 to day 30 as a row of cards: the terms that live in a thread, the link that goes live before anyone signs, the payout where the two sides are a thousand dollars apart. Buyers recognise their own month before they see the product.',
+            ],
+            image: '/img/brdgr/home-problem.jpg',
+            imageAlt: '“Why it breaks” card carousel',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'Making a rules-heavy product easy to follow',
+        sections: [
+          {
+            label: 'The desk',
+            heading: 'Scroll the story, the screen changes with it',
+            paragraphs: [
+              'The product section sticks in place while three short steps scroll past: the company desk, the brief before the link, and conversions with a clear state. Each step swaps in the matching product screen, so the copy and the interface always line up.',
+            ],
+            image: '/img/brdgr/home-desk-1.jpg',
+            imageAlt: '“The company desk” step with the dashboard screen',
+          },
+          {
+            label: 'How it works',
+            heading: 'Six steps, one at a time',
+            paragraphs: [
+              'Recruit, Vet, Match, Contract, Track and Pay sit in a tabbed stepper. Each step shows what you do, what Brdgr does and what the step produces, so the order of the process explains itself: nothing can happen before the step that comes first.',
+            ],
+            image: '/img/brdgr/home-how-it-works.jpg',
+            imageAlt: 'Six-step “How it works” stepper',
+          },
+          {
+            label: 'The rules',
+            heading: 'Rules the platform keeps, shown as interface',
+            paragraphs: [
+              'Four bento cards turn the platform’s guarantees into small pieces of UI: the ledger’s payment states, masked contact details, a signed server-to-server conversion and a checklist that keeps a campaign locked until both sides have signed.',
+            ],
+            image: '/img/brdgr/home-enforces.jpg',
+            imageAlt: '“What the platform enforces” bento grid',
+          },
+          {
+            label: 'Conversion',
+            heading: 'One ask for each audience',
+            paragraphs: [
+              'Companies get “Request a demo”, with a short form that asks for their role (prop firm, broker and so on). Partners get “Join the partner waitlist”. The site also has a light and dark theme, a filterable FAQ and sign-in with Google or Apple.',
+            ],
+            image: '/img/brdgr/request-demo.jpg',
+            imageAlt: 'Brdgr demo request form',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'zuwa',
+    company: 'Zuwa',
+    role: 'Web designer & developer',
+    sector: 'Fintech · Bills & escrow',
+    years: '2026',
+    status: 'Pre-launch',
+    title: 'A launch site that makes a money app feel safe before it ships',
+    summary: 'Zuwa is a Nigerian money app: pay for airtime, data, TV and electricity in seconds, get a personal account number, track spending, and buy and sell with escrow protection. I designed and built its launch website, which has to win early sign-ups for an app that isn’t out yet, so it shows the product working and explains the safety rules plainly.',
+    stats: [
+      { value: '4', label: 'Bill types shown working: power, data, TV and subscriptions' },
+      { value: '3', label: 'Layers of protection explained: verified tiers, 2-factor, escrow' },
+    ],
+    base: '#0d2b20',
+    glow: '#1f8a5b',
+    accent: '#0B5E42',
+    image: '/img/zuwa/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://zuwauy.vercel.app',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Client', value: 'Zuwa' },
+      { label: 'Audience', value: 'Everyday users in Nigeria' },
+      { label: 'Scope', value: 'Launch website, early-access sign-up' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'One app for bills, money and safe shopping',
+        sections: [
+          {
+            label: 'The product',
+            heading: 'Pay bills. Shop safely.',
+            paragraphs: [
+              'Zuwa puts three everyday jobs in one app: paying bills, holding money in your own account, and buying from other people without the risk of being scammed. The hero says that in four words and backs it with three promises: bank-grade security, verified accounts and escrow protection.',
+              'The app is not out yet, so the site’s job is early access. Every section ends in the same ask, and a light pop-up invites people to join the community.',
+            ],
+            image: '/img/zuwa/home-hero.jpg',
+            imageAlt: 'Zuwa home page hero: “Pay bills. Shop safely.” with the app on a phone',
+          },
+          {
+            label: 'Bills',
+            heading: 'Show the result, not the feature list',
+            paragraphs: [
+              '“Data, airtime and power. Done before your kettle boils.” Instead of icons, each card shows what the person actually gets: a prepaid meter token ready to copy, a data plan with a 0% fee, a TV renewal receipt and an auto-subscription that renews on the 1st of the month.',
+            ],
+            image: '/img/zuwa/home-bills.jpg',
+            imageAlt: 'Bill-payment cards with a meter token and data top-up',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'Making a money app easy to trust',
+        sections: [
+          {
+            label: 'Wallet',
+            heading: 'Your own account number, your spending in sight',
+            paragraphs: [
+              'The wallet section explains four features in four cards: a personal account number you can fund from any Nigerian bank app, ₦25 fixed withdrawals, an automatic spending tracker, and budget alerts at 50%, 80% and 100% of a monthly limit.',
+            ],
+            image: '/img/zuwa/home-wallet.jpg',
+            imageAlt: 'Wallet section with four feature cards',
+          },
+          {
+            label: 'Security',
+            heading: 'The safety rules, said plainly',
+            paragraphs: [
+              '“Built to keep your money safe.” Three panels with progress bars cover the rules people worry about: tiered accounts verified against BVN and NIN (₦50,000 to ₦25,000,000 a day), a separate login and transaction PIN plus Face ID, and marketplace escrow that only pays the seller after the buyer confirms delivery.',
+            ],
+            image: '/img/zuwa/home-security.jpg',
+            imageAlt: 'Security section with tier limits, 2-factor and escrow panels',
+          },
+          {
+            label: 'Sign-up',
+            heading: 'One clear ask at the end',
+            paragraphs: [
+              'The closing banner shows the app’s home screen (wallet balance, quick bill buttons and a flash-sale strip) next to “Zuwaa, your partner in everyday money.” and a single “Join for early access” button, with a note that iOS and Android are coming soon.',
+            ],
+            image: '/img/zuwa/home-cta.jpg',
+            imageAlt: 'Closing early-access banner with the app’s home screen',
+          },
+        ],
+      },
+    ],
+  },
+]
+
+// Websites you built. status: 'live' or 'wip'
+export const websites = [
+  { name: 'Nemvol', kind: 'Product studio — websites & mobile apps', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
+  { name: 'Darafort', kind: 'Cold-chain logistics, Lagos', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
+  { name: 'Brdgr', kind: 'B2B partnership platform', status: 'live', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
+  { name: 'Zuwa', kind: 'Fintech app — bills, wallet & escrow', status: 'live', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
+  { name: 'blynQe', kind: 'Dating app — values-based matching', status: 'live', href: 'https://blynqe.online', base: '#2a1f2b', image: '/img/blynqe/home-hero.jpg' },
+  { name: 'BillAfrique', kind: 'Bill payments platform, Nigeria', status: 'live', href: 'https://billafrique.com', base: '#0f3d2e', image: '/img/billafrique/home-hero.jpg' },
+]
