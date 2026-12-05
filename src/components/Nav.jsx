@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { site } from '../data/site'
 import { useResume } from './ResumeModal'
 import { lockScroll } from '../lib/smoothScroll'
+import LogoMark from './LogoMark'
 
 const links = [
   { to: '/about', label: 'About' },
@@ -97,14 +98,14 @@ export default function Nav() {
 }
 
 function Logo({ size = 'sm' }) {
-  const s = size === 'lg' ? 'h-11 w-11 text-[15px]' : 'h-8 w-8 text-[13px]'
+  const s = size === 'lg' ? 'h-11 w-11' : 'h-8 w-8'
   return (
     <Link
       to="/"
       aria-label={`${site.name}, home`}
-      className={`grid place-items-center rounded-full bg-ink font-display font-bold leading-none text-white no-underline ${s}`}
+      className={`grid place-items-center rounded-full bg-ink text-white no-underline transition-transform duration-300 hover:scale-105 ${s}`}
     >
-      {site.initials}
+      <LogoMark className="h-[56%] w-[56%]" />
     </Link>
   )
 }

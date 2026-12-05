@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#18181b"/><text x="32" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#fff">FA</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #18181b } .f { fill: #fff } .dot { fill: #b0512e }
+    @media (prefers-color-scheme: dark) { .bg { fill: #fff } .f { fill: #18181b } .dot { fill: #c25a33 } }
+  </style>
+  <rect class="bg" width="64" height="64" rx="15"/>
+  <path class="f" d="M18.5 13H45.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H30v5.5h12.5a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H30v10a1.5 1.5 0 0 1-1.5 1.5h-10a1.5 1.5 0 0 1-1.5-1.5v-35a1.5 1.5 0 0 1 1.5-1.5Z"/>
+  <rect class="dot" x="35" y="43" width="8" height="8" rx="1.6"/>
+</svg>
