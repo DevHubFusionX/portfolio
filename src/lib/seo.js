@@ -60,6 +60,7 @@ export function seoPages() {
       path: '/',
       title: `${site.name} — Designer & Full-Stack Developer`,
       description: clip(`Product designer and full-stack developer in Lagos, working worldwide. I design and build fast, clear websites and web apps. Case studies: ${listNames(projectNames)}.`),
+      social: 'Designer and full-stack developer in Lagos. Fast, clear websites and web apps. See the case studies →',
       image: ogImage,
       type: 'profile',
       jsonld: [website, person],
@@ -69,6 +70,7 @@ export function seoPages() {
       path: '/about',
       title: `About ${site.name} — Designer & Developer`,
       description: clip(`${site.about.lead} ${site.resume.summary}`),
+      social: 'Designer and full-stack developer with 5+ years and 20+ projects shipped. Based in Lagos, working worldwide.',
       image: ogImage,
       type: 'profile',
       jsonld: [
@@ -82,6 +84,7 @@ export function seoPages() {
       path: '/projects',
       title: `Projects and case studies — ${site.name}`,
       description: clip(`Case studies and websites designed and built by ${site.name}: ${listNames(projectNames)}, plus live sites like ${listNames(websites.map((w) => w.name).filter((n) => !projectNames.includes(n)))}.`),
+      social: clip(`Case studies for ${listNames(projectNames)}, plus live sites like ${listNames(websites.map((w) => w.name).filter((n) => !projectNames.includes(n)))}.`, 125),
       image: ogImage,
       type: 'website',
       jsonld: [
@@ -99,6 +102,7 @@ export function seoPages() {
       path: `/projects/${p.slug}`,
       title: `${p.company} case study — ${site.name}`,
       description: clip(p.summary),
+      social: clip(`${p.title}. A case study by ${site.name}.`, 125),
       image: p.image || ogImage,
       type: 'article',
       jsonld: [
@@ -144,6 +148,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function headTags(page) {
   const url = page.noindex ? null : abs(page.path === '/' ? '/' : page.path)
   const img = abs(page.image)
+  const social = page.social || clip(page.description, 125) // link previews show ~125 characters
   const x = site.socials.find((s) => s.label === 'X')?.href.split('/').pop()
   const tags = [
     `<title>${esc(page.title)}</title>`,
@@ -154,7 +159,7 @@ export function headTags(page) {
     `<meta property="og:site_name" content="${esc(site.name)}" />`,
     `<meta property="og:type" content="${page.type}" />`,
     `<meta property="og:title" content="${esc(page.title)}" />`,
-    `<meta property="og:description" content="${esc(page.description)}" />`,
+    `<meta property="og:description" content="${esc(social)}" />`,
     url && `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${img}" />`,
     `<meta property="og:image:alt" content="${esc(page.title)}" />`,
@@ -163,7 +168,7 @@ export function headTags(page) {
     x && `<meta name="twitter:site" content="@${x}" />`,
     x && `<meta name="twitter:creator" content="@${x}" />`,
     `<meta name="twitter:title" content="${esc(page.title)}" />`,
-    `<meta name="twitter:description" content="${esc(page.description)}" />`,
+    `<meta name="twitter:description" content="${esc(social)}" />`,
     `<meta name="twitter:image" content="${img}" />`,
     page.jsonld && `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': page.jsonld }).replace(/</g, '\\u003c')}</script>`,
   ]
