@@ -8,6 +8,7 @@ import LogoMark from './LogoMark'
 const links = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 const linkCls = ({ isActive }) =>
@@ -57,7 +58,6 @@ export default function Nav() {
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} className={linkCls}>{l.label}</NavLink>
           ))}
-          <a href="#contact" className={linkCls({ isActive: false })}>Contact</a>
           <button
             type="button"
             onClick={openResume}
@@ -116,7 +116,7 @@ function MobileMenu({ open, onClose }) {
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Projects', to: '/projects' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Contact', to: '/contact' },
     { label: 'Resume', href: site.resumeUrl, resume: true },
   ]
   const linkClass =

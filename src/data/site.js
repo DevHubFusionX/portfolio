@@ -42,6 +42,68 @@ export const site = {
     moreLink: { label: 'Nemvol', project: 'nemvol' },
   },
 
+  // "Work with me" page (/contact): project brief form + how I work + FAQ
+  contact: {
+    // Free key from https://web3forms.com (sent to your email). Empty = the form opens the
+    // visitor's email app with the brief written out instead.
+    web3formsKey: 'da11bfea-69b5-4365-9e39-8a338b943917',
+    heading: 'Let’s build something people understand at first glance.',
+    intro:
+      'Tell me about your project and I’ll reply with questions, a plan and a clear quote. Websites, web apps and redesigns for startups and growing businesses, in Nigeria and worldwide.',
+    projectTypes: ['Website', 'Landing page', 'Web app or platform', 'Redesign', 'Design only (UI/UX)', 'Something else'],
+    budgets: [
+      'Under ₦500k (about $350)',
+      '₦500k – ₦1.5m ($350 – $1,000)',
+      '₦1.5m – ₦5m ($1,000 – $3,500)',
+      '₦5m+ ($3,500+)',
+      'Not sure yet',
+    ],
+    timelines: ['As soon as possible', 'Within a month', '1 – 3 months', 'Flexible'],
+    steps: [
+      { title: 'Brief and call', text: 'You send the form, I read it and we have a short call about your goals, your users and what success looks like.' },
+      { title: 'Plan and quote', text: 'You get a written plan: pages and features, timeline and a fixed price. No surprises later.' },
+      { title: 'Design', text: 'I design the key screens first so you can see and react to the real thing early, then the rest of the site.' },
+      { title: 'Build', text: 'I build it fast and responsive, with working previews you can open on your own phone as it comes together.' },
+      { title: 'Launch and support', text: 'I handle the launch, domain and search basics, then stay on hand for fixes and improvements.' },
+    ],
+    durations: [
+      { label: 'Landing page', value: '1 – 2 weeks' },
+      { label: 'Business website', value: '2 – 4 weeks' },
+      { label: 'Web app or platform', value: '6 – 12 weeks' },
+      { label: 'Redesign', value: '2 – 6 weeks' },
+    ],
+    faqs: [
+      {
+        q: 'How much does a website cost?',
+        a: 'It depends on the number of pages, the features (bookings, payments, dashboards, logins) and whether the content is ready. Pick a budget range in the form and I’ll reply with a fixed quote for your exact project.',
+      },
+      {
+        q: 'How long will my project take?',
+        a: 'A landing page usually takes 1–2 weeks, a business website 2–4 weeks and a web app 6–12 weeks. The plan you get before we start has the exact timeline.',
+      },
+      {
+        q: 'Do I own the website and the code?',
+        a: 'Yes. Once the project is paid for, the design, the code and the domain are yours.',
+      },
+      {
+        q: 'Do you work with clients outside Nigeria?',
+        a: 'Yes. I’m based in Lagos and work remotely with clients worldwide, over email, WhatsApp and video calls.',
+      },
+      {
+        q: 'What do you need from me to start?',
+        a: 'Your goals, your logo or brand if you have one, the text and photos you have, and examples of sites you like. If something is missing, I’ll help you put it together.',
+      },
+      {
+        q: 'What technology do you use?',
+        a: 'Mostly React and Next.js for the front end, Node.js and TypeScript for the back end, and Vercel for hosting, so the sites are fast and easy to maintain.',
+      },
+      {
+        q: 'Do you help after launch?',
+        a: 'Yes. I fix any issues after launch and can stay on for updates, new features and improvements.',
+      },
+    ],
+  },
+
   // ID badge hanging in the hero
   badge: {
     dept: 'Design pass',

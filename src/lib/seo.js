@@ -98,6 +98,28 @@ export function seoPages() {
       ],
       priority: '0.8',
     },
+    {
+      path: '/contact',
+      title: `Work with ${site.name} — Start a project`,
+      description: clip(`Hire ${site.name} to design and build your website or web app. Send a project brief, see how the process works and get answers on cost and timelines.`),
+      social: 'Send a project brief and get a clear plan and quote. Websites and web apps, Lagos and worldwide.',
+      image: ogImage,
+      type: 'website',
+      jsonld: [
+        {
+          '@type': 'ContactPage',
+          url: abs('/contact'),
+          name: `Work with ${site.name}`,
+          about: { '@id': `${origin}/#person` },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: site.contact.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        },
+        crumbs([['Home', '/'], ['Work with me', '/contact']]),
+      ],
+      priority: '0.9',
+    },
     ...projects.map((p) => ({
       path: `/projects/${p.slug}`,
       title: `${p.company} case study — ${site.name}`,
