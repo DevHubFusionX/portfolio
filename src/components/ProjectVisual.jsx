@@ -1,6 +1,8 @@
+import { imgProps } from '../lib/img'
+
 // Dark coloured panel with a soft glow and a screenshot floating inside.
 // If no image is set, shows a placeholder mock-up (desktop or phone).
-export default function ProjectVisual({ project, className = '' }) {
+export default function ProjectVisual({ project, className = '', priority = false }) {
   const { base, glow, image, device = 'desktop', company } = project
   return (
     <div
@@ -9,13 +11,13 @@ export default function ProjectVisual({ project, className = '' }) {
     >
       {image ? (
         <img
-          src={image}
+          {...imgProps(image, device === 'phone' ? '(min-width: 768px) 30vw, 60vw' : '(min-width: 768px) 60vw, 100vw')}
           alt={`${company} product screens`}
-          loading="lazy"
+          {...(priority ? { fetchPriority: 'high' } : { loading: 'lazy' })}
           className={`absolute max-w-none transition-transform duration-[900ms] ease-settle ${
             device === 'phone'
               ? 'left-1/2 top-[9%] h-[112%] w-auto -translate-x-1/2 group-hover:-translate-y-[1.5%]'
-              : 'left-[6%] top-[6%] w-[104%] group-hover:-translate-x-[1%] group-hover:-translate-y-[1%]'
+              : 'left-[6%] top-[6%] h-auto w-[104%] group-hover:-translate-x-[1%] group-hover:-translate-y-[1%]'
           }`}
         />
       ) : device === 'phone' ? (

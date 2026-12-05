@@ -1,0 +1,184 @@
+{
+  "/img/billafrique/home-hero.jpg": {
+    "src": "/img/billafrique/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/billafrique/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/blynqe/home-hero.jpg": {
+    "src": "/img/blynqe/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/blynqe/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/brdgr/home-desk-1.jpg": {
+    "src": "/img/brdgr/home-desk-1.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/brdgr/home-desk-1-720.webp",
+    "smallWidth": 720
+  },
+  "/img/brdgr/home-enforces.jpg": {
+    "src": "/img/brdgr/home-enforces.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/brdgr/home-enforces-720.webp",
+    "smallWidth": 720
+  },
+  "/img/brdgr/home-hero.jpg": {
+    "src": "/img/brdgr/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/brdgr/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/brdgr/home-how-it-works.jpg": {
+    "src": "/img/brdgr/home-how-it-works.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/brdgr/home-how-it-works-720.webp",
+    "smallWidth": 720
+  },
+  "/img/brdgr/home-problem.jpg": {
+    "src": "/img/brdgr/home-problem.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/brdgr/home-problem-720.webp",
+    "smallWidth": 720
+  },
+  "/img/brdgr/request-demo.jpg": {
+    "src": "/img/brdgr/request-demo.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/brdgr/request-demo-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort/booking-calculator.jpg": {
+    "src": "/img/darafort/booking-calculator.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort/booking-calculator-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort/contact.jpg": {
+    "src": "/img/darafort/contact.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort/contact-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort/home-hero.jpg": {
+    "src": "/img/darafort/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort/home-how-it-works.jpg": {
+    "src": "/img/darafort/home-how-it-works.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort/home-how-it-works-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort/home-services.jpg": {
+    "src": "/img/darafort/home-services.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort/home-services-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort/platform.jpg": {
+    "src": "/img/darafort/platform.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort/platform-720.webp",
+    "smallWidth": 720
+  },
+  "/img/me-about.webp": {
+    "src": "/img/me-about.webp",
+    "width": 1100,
+    "height": 1100,
+    "small": "/img/me-about-720.webp",
+    "smallWidth": 720
+  },
+  "/img/me-portrait.webp": {
+    "src": "/img/me-portrait.webp",
+    "width": 900,
+    "height": 822,
+    "small": "/img/me-portrait-720.webp",
+    "smallWidth": 720
+  },
+  "/img/nemvol/contact.jpg": {
+    "src": "/img/nemvol/contact.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/nemvol/contact-720.webp",
+    "smallWidth": 720
+  },
+  "/img/nemvol/home-hero.jpg": {
+    "src": "/img/nemvol/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/nemvol/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/nemvol/home-products-3.jpg": {
+    "src": "/img/nemvol/home-products-3.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/nemvol/home-products-3-720.webp",
+    "smallWidth": 720
+  },
+  "/img/nemvol/home-services.jpg": {
+    "src": "/img/nemvol/home-services.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/nemvol/home-services-720.webp",
+    "smallWidth": 720
+  },
+  "/img/nemvol/home-why-2.jpg": {
+    "src": "/img/nemvol/home-why-2.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/nemvol/home-why-2-720.webp",
+    "smallWidth": 720
+  },
+  "/img/zuwa/home-bills.jpg": {
+    "src": "/img/zuwa/home-bills.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/zuwa/home-bills-720.webp",
+    "smallWidth": 720
+  },
+  "/img/zuwa/home-cta.jpg": {
+    "src": "/img/zuwa/home-cta.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/zuwa/home-cta-720.webp",
+    "smallWidth": 720
+  },
+  "/img/zuwa/home-hero.jpg": {
+    "src": "/img/zuwa/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/zuwa/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/zuwa/home-security.jpg": {
+    "src": "/img/zuwa/home-security.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/zuwa/home-security-720.webp",
+    "smallWidth": 720
+  },
+  "/img/zuwa/home-wallet.jpg": {
+    "src": "/img/zuwa/home-wallet.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/zuwa/home-wallet-720.webp",
+    "smallWidth": 720
+  }
+}

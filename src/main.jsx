@@ -1,19 +1,25 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import App from './App'
+import { Analytics } from '@vercel/analytics/react'
+import App, { loadPageFor } from './App'
 import './index.css'
 import { initSmoothScroll } from './lib/smoothScroll'
 
 initSmoothScroll()
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-)
+// Get this page's code first, so the loading screen lifts onto a finished page
+loadPageFor(location.pathname).then(() => {
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+      {/* Visitor stats (Vercel Web Analytics): no cookies, counts pages and where people came from */}
+      <Analytics />
+    </StrictMode>,
+  )
 
-// Tell the loading screen (in index.html) that the app is on screen
-requestAnimationFrame(() => { window.__appMounted = true })
+  // Tell the loading screen (in index.html) that the app is on screen
+  requestAnimationFrame(() => requestAnimationFrame(() => { window.__appMounted = true }))
+})

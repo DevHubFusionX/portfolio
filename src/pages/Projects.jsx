@@ -46,6 +46,7 @@ export default function Projects() {
       </InView>
 
       <section className="px-[clamp(20px,4vw,56px)] pb-[clamp(3rem,7vw,6rem)] pt-[clamp(1rem,3vw,2rem)]">
+        <h2 className="sr-only">Case studies</h2>
         <CasesStack projects={projects} numbered />
       </section>
 

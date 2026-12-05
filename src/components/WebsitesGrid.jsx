@@ -1,5 +1,6 @@
 import InView from './InView'
 import { websites } from '../data/site'
+import { imgProps } from '../lib/img'
 
 export default function WebsitesGrid() {
   return (
@@ -36,7 +37,7 @@ export default function WebsitesGrid() {
                   // The whole screenshot (16:10) sits framed inside the card, nothing cropped
                   <span className="absolute inset-0 flex items-center justify-center p-[6%]">
                     <img
-                      src={w.image}
+                      {...imgProps(w.image, '(min-width: 768px) 45vw, 100vw')}
                       alt={`${w.name} website`}
                       loading="lazy"
                       className="block h-auto max-h-full w-full rounded-[clamp(6px,.8vw,10px)] object-contain shadow-[0_30px_60px_-30px_rgba(0,0,0,.75)] ring-1 ring-white/10 transition-transform duration-[900ms] ease-settle group-hover:scale-[1.025]"

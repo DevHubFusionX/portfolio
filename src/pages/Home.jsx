@@ -10,6 +10,7 @@ import CapabilityBlocks from '../components/CapabilityBlocks'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useInView } from '../hooks/useInView'
 import { site, projects } from '../data/site'
+import images from '../data/images.json'
 import { useResume } from '../components/ResumeModal'
 
 const gutter = 'px-[clamp(20px,4vw,56px)]'
@@ -212,7 +213,7 @@ function Statement() {
 
           <InView as="div" className="reveal mt-[clamp(2rem,4vh,2.8rem)] flex items-center gap-3">
             {site.photo ? (
-              <img src={site.photo} alt={site.name} width="44" height="44" className="h-11 w-11 rounded-[10px] object-cover" />
+              <img src={images[site.photo]?.small || site.photo} alt={site.name} width="44" height="44" loading="lazy" className="h-11 w-11 rounded-[10px] object-cover" />
             ) : (
               <span className="grid h-11 w-11 place-items-center rounded-[10px] bg-ink font-display text-sm font-bold text-white">{site.initials}</span>
             )}

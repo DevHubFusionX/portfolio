@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import InView from '../components/InView'
 import ProjectVisual from '../components/ProjectVisual'
+import { imgProps } from '../lib/img'
 import { wrap, Label, Row, h2, p, Facts } from '../components/Grid12'
 import NotFound from './NotFound'
 import { projects } from '../data/site'
@@ -64,7 +65,7 @@ export default function CaseStudy() {
         {/* Big screenshot in a dark rounded frame */}
         <div className="reveal mx-auto mt-[clamp(1.8rem,4vw,2.8rem)] w-full max-w-[1400px] px-[clamp(.75rem,2vw,1.5rem)]" style={{ '--d': '.25s' }}>
           <div className="group">
-            <ProjectVisual project={proj} className="aspect-[4/3] rounded-[clamp(1.3rem,2.4vw,2rem)] md:aspect-[16/9]" />
+            <ProjectVisual project={proj} priority className="aspect-[4/3] rounded-[clamp(1.3rem,2.4vw,2rem)] md:aspect-[16/9]" />
           </div>
         </div>
       </InView>
@@ -95,7 +96,7 @@ export default function CaseStudy() {
                   </Row>
                   {s.image && (
                     <div className="reveal mt-[clamp(1.8rem,4vw,2.8rem)] overflow-hidden rounded-[clamp(1.3rem,2.4vw,2rem)] p-[clamp(1.6rem,4.4vw,4rem)]" style={{ background: proj.base }}>
-                      <img src={s.image} alt={s.imageAlt ?? ''} loading="lazy" className="block h-auto w-full rounded-[clamp(.6rem,1.2vw,1rem)] shadow-[0_40px_90px_-40px_rgba(0,0,0,.8)]" />
+                      <img {...imgProps(s.image, '(min-width: 1024px) 70vw, 100vw')} alt={s.imageAlt ?? ''} loading="lazy" className="block h-auto w-full rounded-[clamp(.6rem,1.2vw,1rem)] shadow-[0_40px_90px_-40px_rgba(0,0,0,.8)]" />
                     </div>
                   )}
                 </div>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import InView from '../components/InView'
 import { wrap, Label, Row, h2, p, Facts } from '../components/Grid12'
 import { site, projects } from '../data/site'
+import { imgProps } from '../lib/img'
 
 const sec = 'pt-[clamp(4rem,8vw,6.2rem)]'
 
@@ -29,7 +30,7 @@ export default function About() {
           </div>
           <figure className="reveal relative m-0 mt-10 aspect-[4/5] overflow-hidden rounded-[clamp(1.2rem,2.2vw,1.8rem)] bg-[#e7e7ea] md:col-span-4 md:col-start-9 md:mt-0" style={{ '--d': '.25s' }}>
             {site.aboutPhoto || site.photo ? (
-              <img src={site.aboutPhoto || site.photo} alt={site.name} className="block h-full w-full object-cover object-[48%_30%]" />
+              <img {...imgProps(site.aboutPhoto || site.photo, '(min-width: 768px) 34vw, 100vw')} alt={site.name} className="block h-full w-full object-cover object-[48%_30%]" />
             ) : (
               <span className="absolute inset-0 grid place-items-center font-display text-7xl font-extrabold text-ink/20">{site.initials}</span>
             )}

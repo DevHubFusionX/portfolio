@@ -4,7 +4,7 @@
 @theme {
   --color-paper: #ffffff;
   --color-ink: #18181b;
-  --color-dim: #6e6e76;
+  --color-dim: #63636b; /* ≥4.5:1 on white and on the grey well */
   --color-mute: #c4c4cb;
   --color-hairline: rgba(24, 24, 27, 0.12);
   --color-well: #f0f0f2;

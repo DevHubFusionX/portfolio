@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
+import { imgProps } from '../lib/img'
 
 /**
  * ID badge on a retractable lanyard.
@@ -214,7 +215,7 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
                 {/* Photo */}
                 <div className="relative aspect-[1/0.8] overflow-hidden bg-gradient-to-b from-[#c9ccd3] to-[#e9eaee]">
                   {site.photo ? (
-                    <img src={site.photo} alt="" draggable="false" className="absolute inset-0 h-full w-full object-cover object-[50%_22%]" />
+                    <img {...imgProps(site.photo, '340px')} fetchPriority="high" alt="" draggable="false" className="absolute inset-0 h-full w-full object-cover object-[50%_22%]" />
                   ) : (
                     <span className="absolute inset-0 grid place-items-center pt-4 font-display text-6xl font-extrabold tracking-[-.05em] text-white/80">
                       {site.initials}

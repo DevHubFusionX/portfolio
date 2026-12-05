@@ -30,6 +30,16 @@ const sans = "font-['Open_Sans',system-ui,sans-serif]"
 const heading = `m-0 mt-7 font-['Open_Sans',sans-serif] text-[12px] font-bold uppercase tracking-[.12em] text-[#1f73c4]`
 const link = 'text-[#1f63c4] no-underline hover:underline'
 
+// The resume's own typefaces are only fetched the first time it opens
+function loadResumeFonts() {
+  if (document.getElementById('resume-fonts')) return
+  const l = document.createElement('link')
+  l.id = 'resume-fonts'
+  l.rel = 'stylesheet'
+  l.href = 'https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap'
+  document.head.appendChild(l)
+}
+
 // Saved as e.g. "Franklin-Anyanwu-Resume.pdf" (the file is built with `npm run resume`)
 const pdfName = `${site.name.trim().replace(/\s+/g, '-')}-Resume.pdf`
 
@@ -40,6 +50,7 @@ function ResumeModal({ open, onClose }) {
   // Lock page scroll, close on Escape, move focus in and back out
   useEffect(() => {
     if (!open) return
+    loadResumeFonts()
     const before = document.activeElement
     const unlock = lockScroll()
     panelRef.current?.scrollTo(0, 0)
