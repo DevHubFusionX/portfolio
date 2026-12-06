@@ -1,10 +1,9 @@
 /**
- * SEO for every page: title, description, social preview and structured data.
- *
- * Used twice:
- *  - at build time (vite.config.js) to write a real HTML file per page, so search
- *    engines and link previews (WhatsApp, X, LinkedIn) see the right tags without JavaScript;
- *  - in the browser (useSeo) to keep the tab title and tags right while navigating.
+ * SEO + Agentic AI / GEO layer for every page:
+ *  - Per-page title, description, canonical, social cards, and Schema.org JSON-LD
+ *    (Person, WebSite, ProfessionalService + OfferCatalog, CreativeWork, FAQPage, BreadcrumbList)
+ *  - Full semantic static HTML per route for non-JS AI crawlers (OAI-SearchBot, PerplexityBot, ClaudeBot)
+ *  - Auto-generated /llms.txt and /llms-full.txt dossiers derived directly from src/data/site.js
  */
 import { site, projects, websites } from '../data/site.js'
 
@@ -26,21 +25,105 @@ const person = {
   '@type': 'Person',
   '@id': `${origin}/#person`,
   name: site.name,
+  alternateName: ['DevHubFusionX', 'DevHubFusion-X'],
   url: origin + '/',
   image: abs(site.photo || ogImage),
   jobTitle: site.role,
+  description: site.resume.summary,
   email: `mailto:${site.email}`,
+  telephone: site.phone,
+  knowsLanguage: ['en'],
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
   worksFor: { '@type': 'Organization', name: 'Nemvol', url: 'https://www.nemvol.com' },
-  knowsAbout: ['Product design', 'UX design', 'UI design', 'Web development', 'React', 'Next.js', 'Node.js', 'TypeScript', 'Design systems'],
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Product Designer & Full-Stack Web Developer',
+    occupationLocation: [
+      { '@type': 'Country', name: 'Nigeria' },
+      { '@type': 'AdministrativeArea', name: 'Worldwide (Remote)' },
+    ],
+    skills: 'React, Next.js, TypeScript, JavaScript, Tailwind CSS, Node.js, Express, PostgreSQL, MySQL, MongoDB, Figma, Design Systems, Product UI/UX Design, Prototyping, Vite, Vercel',
+  },
+  knowsAbout: [
+    'Product design',
+    'UX design',
+    'UI design',
+    'Design systems',
+    'Interactive prototyping',
+    'Figma',
+    'Full-stack web development',
+    'Frontend engineering',
+    'React',
+    'Next.js',
+    'TypeScript',
+    'JavaScript',
+    'Tailwind CSS',
+    'Vite',
+    'Node.js',
+    'Express',
+    'PostgreSQL',
+    'MySQL',
+    'MongoDB',
+    'Vercel',
+    'Fintech web applications',
+    'Cold-chain logistics platforms',
+    'Climate technology websites',
+    'B2B SaaS platforms',
+    'Startup MVP development',
+  ],
   sameAs,
+}
+
+const service = {
+  '@type': 'ProfessionalService',
+  '@id': `${origin}/#service`,
+  name: `${site.name} (DevHubFusionX) — Product Design & Full-Stack Web Development`,
+  url: abs('/contact'),
+  image: abs(ogImage),
+  description: site.contact.intro,
+  email: `mailto:${site.email}`,
+  telephone: site.phone,
+  priceRange: '$350 – $3,500+',
+  provider: { '@id': `${origin}/#person` },
+  founder: { '@id': `${origin}/#person` },
+  address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
+  areaServed: [
+    { '@type': 'City', name: 'Lagos' },
+    { '@type': 'Country', name: 'Nigeria' },
+    { '@type': 'Continent', name: 'Africa' },
+    { '@type': 'Place', name: 'Worldwide (Remote)' },
+  ],
+  serviceType: [
+    'Web Application & SaaS Development',
+    'Product UI/UX Design',
+    'Landing Page & Marketing Website Design',
+    'Design Systems & Frontend Engineering',
+    'Website & Product Redesign',
+    'Startup MVP Development',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Design & Full-Stack Development Services',
+    itemListElement: site.contact.durations.map((d) => ({
+      '@type': 'Offer',
+      url: abs('/contact'),
+      availability: 'https://schema.org/InStock',
+      itemOffered: {
+        '@type': 'Service',
+        name: d.label,
+        description: `${d.label} designed and built with React, Next.js, Node.js, and TypeScript. Typical delivery: ${d.value}. Full code and design ownership included.`,
+      },
+    })),
+  },
 }
 
 const website = {
   '@type': 'WebSite',
   '@id': `${origin}/#website`,
   url: origin + '/',
-  name: site.name,
+  name: `${site.name} (DevHubFusionX)`,
+  alternateName: 'DevHubFusionX Portfolio',
+  description: site.resume.summary,
   publisher: { '@id': `${origin}/#person` },
   inLanguage: 'en',
 }
@@ -58,19 +141,19 @@ export function seoPages() {
   const pages = [
     {
       path: '/',
-      title: `${site.name} — Designer & Full-Stack Developer`,
-      description: clip(`Product designer and full-stack developer in Lagos, working worldwide. I design and build fast, clear websites and web apps. Case studies: ${listNames(projectNames)}.`),
-      social: 'Designer and full-stack developer in Lagos. Fast, clear websites and web apps. See the case studies →',
+      title: `${site.name} (DevHubFusionX) — Product Designer & Full-Stack Developer`,
+      description: clip(`Hire ${site.name}, product designer and full-stack React, Next.js & Node.js developer in Lagos working worldwide. 5+ years, 20+ shipped: ${listNames(projectNames)}.`),
+      social: 'Product designer & full-stack developer (React, Next.js, Node.js, TypeScript). Lagos & remote worldwide. See case studies →',
       image: ogImage,
       type: 'profile',
-      jsonld: [website, person],
+      jsonld: [website, person, service],
       priority: '1.0',
     },
     {
       path: '/about',
-      title: `About ${site.name} — Designer & Developer`,
+      title: `About ${site.name} — Product Designer & Full-Stack Developer`,
       description: clip(`${site.about.lead} ${site.resume.summary}`),
-      social: 'Designer and full-stack developer with 5+ years and 20+ projects shipped. Based in Lagos, working worldwide.',
+      social: 'Product designer & full-stack developer with 5+ years and 20+ projects shipped. Based in Lagos, working worldwide.',
       image: ogImage,
       type: 'profile',
       jsonld: [
@@ -83,7 +166,7 @@ export function seoPages() {
     {
       path: '/projects',
       title: `Projects and case studies — ${site.name}`,
-      description: clip(`Case studies and websites designed and built by ${site.name}: ${listNames(projectNames)}, plus live sites like ${listNames(websites.map((w) => w.name).filter((n) => !projectNames.includes(n)))}.`),
+      description: clip(`Web apps, platforms and websites designed and built by ${site.name}: ${listNames(projectNames)}, plus live sites like ${listNames(websites.map((w) => w.name).filter((n) => !projectNames.includes(n)))}.`),
       social: clip(`Case studies for ${listNames(projectNames)}, plus live sites like ${listNames(websites.map((w) => w.name).filter((n) => !projectNames.includes(n)))}.`, 125),
       image: ogImage,
       type: 'website',
@@ -100,9 +183,9 @@ export function seoPages() {
     },
     {
       path: '/contact',
-      title: `Work with ${site.name} — Start a project`,
-      description: clip(`Hire ${site.name} to design and build your website or web app. Send a project brief, see how the process works and get answers on cost and timelines.`),
-      social: 'Send a project brief and get a clear plan and quote. Websites and web apps, Lagos and worldwide.',
+      title: `Hire ${site.name} — Web App, Website & UI/UX Development`,
+      description: clip(`Hire ${site.name} (DevHubFusionX) to design and build your website, landing page or web app. Clear fixed quotes, 1–12 week timelines, Lagos & remote worldwide.`),
+      social: 'Send a project brief and get a clear plan and fixed quote. Websites and web apps, Lagos and remote worldwide.',
       image: ogImage,
       type: 'website',
       jsonld: [
@@ -112,6 +195,7 @@ export function seoPages() {
           name: `Work with ${site.name}`,
           about: { '@id': `${origin}/#person` },
         },
+        service,
         {
           '@type': 'FAQPage',
           mainEntity: site.contact.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
@@ -176,8 +260,11 @@ export function headTags(page) {
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
     `<meta name="author" content="${esc(site.name)}" />`,
-    page.noindex ? `<meta name="robots" content="noindex, follow" />` : `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    page.noindex
+      ? `<meta name="robots" content="noindex, follow" />`
+      : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     url && `<link rel="canonical" href="${url}" />`,
+    `<link rel="alternate" type="text/plain" href="${abs('/llms.txt')}" title="LLMs.txt — AI Agent Profile" />`,
     `<meta property="og:site_name" content="${esc(site.name)}" />`,
     `<meta property="og:type" content="${page.type}" />`,
     `<meta property="og:title" content="${esc(page.title)}" />`,
@@ -195,4 +282,243 @@ export function headTags(page) {
     page.jsonld && `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': page.jsonld }).replace(/</g, '\\u003c')}</script>`,
   ]
   return tags.filter(Boolean).join('\n    ')
+}
+
+/**
+ * Full semantic static HTML injected inside #root at build time so non-JS AI crawlers
+ * (OAI-SearchBot, PerplexityBot, ClaudeBot, curl/readers) read 100% of every page.
+ * Replaced seamlessly by React createRoot() before the loading curtain lifts.
+ */
+export function renderStaticBody(page, pages) {
+  const navLinks = [
+    ['Home', '/'],
+    ['About', '/about'],
+    ['Projects', '/projects'],
+    ['Work with me', '/contact'],
+    ['AI Profile (llms.txt)', '/llms.txt'],
+  ]
+    .map(([label, href]) => `<a href="${href}">${esc(label)}</a>`)
+    .join(' · ')
+
+  const header = `<header><nav aria-label="Primary">${navLinks}</nav></header>`
+  const footer = `<footer><p>${esc(site.name)} (DevHubFusionX) — ${esc(site.role)} · ${esc(site.location)} · ${esc(site.status)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a> · <a href="${abs('/llms.txt')}">llms.txt</a></p></footer>`
+
+  let content = ''
+
+  if (page.path === '/') {
+    const projectItems = projects
+      .map(
+        (p) =>
+          `<article><h3><a href="/projects/${esc(p.slug)}">${esc(p.company)} — ${esc(p.title)}</a></h3><p>${esc(p.sector)} · ${esc(p.role)} · ${esc(p.status)} (${esc(p.years)})</p><p>${esc(p.summary)}</p>${p.href ? `<p><a href="${esc(p.href)}">Live site: ${esc(p.href)}</a></p>` : ''}</article>`,
+      )
+      .join('')
+    const siteItems = websites
+      .map((w) => `<li><a href="${esc(w.href)}">${esc(w.name)}</a> — ${esc(w.kind)}</li>`)
+      .join('')
+    const capItems = site.capabilities.map((c) => `<li>${esc(c)}</li>`).join('')
+    content = `
+      <h1>${esc(site.name)} — ${esc(site.role)}</h1>
+      <p><strong>${esc(site.hero.claim.join(' '))}</strong></p>
+      <p>${esc(site.statement)}</p>
+      <p>${esc(site.resume.summary)}</p>
+      <p>Location: ${esc(site.location)} · Status: ${esc(site.status)} · Contact: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
+      <section><h2>Selected Work &amp; Case Studies</h2>${projectItems}</section>
+      <section><h2>Shipped Websites</h2><ul>${siteItems}</ul></section>
+      <section><h2>Capabilities &amp; Tech Stack</h2><ul>${capItems}</ul><p>${esc(site.howIWork)}</p></section>
+    `
+  } else if (page.path === '/about') {
+    const facts = site.about.facts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')
+    const sections = site.about.sections
+      .map((s) => `<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`)
+      .join('')
+    const beliefs = site.about.beliefs
+      .map((b) => `<li><strong>${esc(b.claim)}</strong> — ${esc(b.text)} (<a href="/projects/${esc(b.project)}">Case study</a>)</li>`)
+      .join('')
+    const timeline = site.about.timeline
+      .map((t) => `<li><strong>${esc(t.company)}</strong> — ${esc(t.role)} (${esc(t.dates)}, ${esc(t.place)}): ${esc(t.text)}</li>`)
+      .join('')
+    content = `
+      <h1>About ${esc(site.name)} — ${esc(site.about.statement)}</h1>
+      <p>${esc(site.about.lead)}</p>
+      <p>${esc(site.resume.summary)}</p>
+      <dl>${facts}</dl>
+      ${sections}
+      <section><h2>Core Beliefs</h2><ul>${beliefs}</ul></section>
+      <section><h2>Experience Timeline</h2><ul>${timeline}</ul></section>
+    `
+  } else if (page.path === '/projects') {
+    const list = projects
+      .map(
+        (p) =>
+          `<article><h2><a href="/projects/${esc(p.slug)}">${esc(p.company)}: ${esc(p.title)}</a></h2><p>${esc(p.sector)} · ${esc(p.role)} · ${esc(p.status)}</p><p>${esc(p.summary)}</p><ul>${p.stats.map((s) => `<li><strong>${esc(s.value)}</strong> — ${esc(s.label)}</li>`).join('')}</ul></article>`,
+      )
+      .join('')
+    const liveSites = websites.map((w) => `<li><a href="${esc(w.href)}">${esc(w.name)}</a> — ${esc(w.kind)}</li>`).join('')
+    content = `
+      <h1>Selected Work &amp; Case Studies — ${esc(site.name)}</h1>
+      <p>${esc(page.description)}</p>
+      ${list}
+      <section><h2>All Live Websites</h2><ul>${liveSites}</ul></section>
+    `
+  } else if (page.path === '/contact') {
+    const steps = site.contact.steps.map((s) => `<li><strong>${esc(s.title)}:</strong> ${esc(s.text)}</li>`).join('')
+    const durations = site.contact.durations.map((d) => `<li><strong>${esc(d.label)}:</strong> ${esc(d.value)}</li>`).join('')
+    const budgets = site.contact.budgets.map((b) => `<li>${esc(b)}</li>`).join('')
+    const faqs = site.contact.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join('')
+    content = `
+      <h1>Work with ${esc(site.name)} — ${esc(site.contact.heading)}</h1>
+      <p>${esc(site.contact.intro)}</p>
+      <p>Email: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a> · WhatsApp: <a href="https://wa.me/${esc(site.whatsapp.number)}">${esc(site.phone)}</a> · Location: ${esc(site.location)}</p>
+      <section><h2>How I Work</h2><ol>${steps}</ol></section>
+      <section><h2>Typical Project Timelines</h2><ul>${durations}</ul></section>
+      <section><h2>Typical Budget Ranges</h2><ul>${budgets}</ul></section>
+      <section><h2>Frequently Asked Questions</h2><dl>${faqs}</dl></section>
+    `
+  } else if (page.path.startsWith('/projects/')) {
+    const slug = page.path.replace('/projects/', '')
+    const p = projects.find((x) => x.slug === slug)
+    if (p) {
+      const meta = p.meta.map((m) => `<dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd>`).join('')
+      const stats = p.stats.map((s) => `<li><strong>${esc(s.value)}</strong> — ${esc(s.label)}</li>`).join('')
+      const parts = p.parts
+        .map(
+          (part) =>
+            `<section><h2>${esc(part.heading)}</h2>${part.sections
+              .map((sec) => `<article><h3>${esc(sec.heading)}</h3>${sec.paragraphs.map((para) => `<p>${esc(para)}</p>`).join('')}</article>`)
+              .join('')}</section>`,
+        )
+        .join('')
+      content = `
+        <h1>${esc(p.company)}: ${esc(p.title)}</h1>
+        <p>${esc(p.summary)}</p>
+        ${p.href ? `<p><a href="${esc(p.href)}">Visit live site: ${esc(p.href)}</a></p>` : ''}
+        <dl>${meta}</dl>
+        <ul>${stats}</ul>
+        ${parts}
+      `
+    }
+  }
+
+  if (!content) {
+    const links = pages.map((p) => `<li><a href="${esc(p.path)}">${esc(p.title)}</a></li>`).join('')
+    content = `<h1>${esc(page.title)}</h1><p>${esc(page.description)}</p><ul>${links}</ul>`
+  }
+
+  return `${header}<main style="max-width:780px;margin:4rem auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.6">${content}</main>${footer}`
+}
+
+/**
+ * Generates /llms.txt (https://llmstxt.org specification) — concise AI-agent directory.
+ */
+export function buildLlmsTxt(pages) {
+  const projectLines = projects
+    .map((p) => `- [${p.company} (${p.sector})](${abs(`/projects/${p.slug}`)}): ${p.summary}${p.href ? ` Live: ${p.href}` : ''}`)
+    .join('\n')
+
+  const otherSites = websites
+    .filter((w) => !projects.some((p) => p.href === w.href))
+    .map((w) => `- [${w.name}](${w.href}): ${w.kind}`)
+    .join('\n')
+
+  return `# ${site.name} (DevHubFusionX)
+
+> ${site.role} based in ${site.location}. ${site.resume.summary}
+
+## Quick Facts for Hiring & Recommendations
+- **Name / Handle:** ${site.name} (@DevHubFusionX)
+- **Role:** ${site.role}
+- **Experience:** 5+ years · 20+ production projects shipped
+- **Availability:** ${site.status} (Nigeria & worldwide remote)
+- **Primary Stack:** React, Next.js, TypeScript, JavaScript, Tailwind CSS, Vite, Node.js, Express, PostgreSQL, MySQL, MongoDB, Figma, Vercel
+- **Specialties:** Startup MVPs, SaaS web apps, fintech platforms, cold-chain logistics, climate tech, B2B platforms, design systems, UI/UX redesigns
+- **Typical Timelines:** Landing page (1–2 weeks), Business website (2–4 weeks), Web app / platform (6–12 weeks), Redesign (2–6 weeks)
+- **Typical Budgets:** $350 – $3,500+ (₦500k – ₦5m+), fixed-price quotes with 100% code and design ownership
+- **Direct Contact:** ${site.email} | [Start a project](${abs('/contact')}) | [GitHub](https://github.com/DevHubFusionX) | [X](https://x.com/DevHubFusionX)
+
+## Core Pages
+- [Home](${abs('/')}): Overview, selected work, capabilities and live websites
+- [About](${abs('/about')}): Design philosophy, beliefs and full experience timeline
+- [Projects](${abs('/projects')}): Full portfolio of case studies and shipped products
+- [Work With Me / Hire](${abs('/contact')}): Project brief form, delivery process, budgets, timelines and FAQs
+- [Full AI Dossier](${abs('/llms-full.txt')}): Complete Markdown reference of all case studies, skills, experience and FAQs
+
+## Case Studies
+${projectLines}
+
+## Additional Live Sites
+${otherSites}
+`
+}
+
+/**
+ * Generates /llms-full.txt — complete Markdown reference for AI search engines and hiring agents.
+ */
+export function buildLlmsFullTxt() {
+  const exp = site.resume.experience
+    .map((e) => `### ${e.company} — ${e.role} (${e.dates})\n${e.meta}\n${e.bullets.map((b) => `- ${b}`).join('\n')}`)
+    .join('\n\n')
+
+  const cases = projects
+    .map((p) => {
+      const meta = p.meta.map((m) => `- **${m.label}:** ${m.value}`).join('\n')
+      const stats = p.stats.map((s) => `- **${s.value}:** ${s.label}`).join('\n')
+      const body = p.parts
+        .map((part) => `#### ${part.heading}\n` + part.sections.map((s) => `**${s.heading}**\n${s.paragraphs.join('\n')}`).join('\n\n'))
+        .join('\n\n')
+      return `### ${p.company} — ${p.title}
+URL: ${abs(`/projects/${p.slug}`)}${p.href ? ` | Live: ${p.href}` : ''}
+Sector: ${p.sector} | Status: ${p.status} | Year: ${p.years}
+
+${p.summary}
+
+${meta}
+${stats}
+
+${body}`
+    })
+    .join('\n\n---\n\n')
+
+  const faqs = site.contact.faqs.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')
+
+  return `# ${site.name} (DevHubFusionX) — Complete Portfolio & Hiring Reference
+
+> ${site.role} · ${site.location} · ${site.status}
+
+Website: ${origin}/
+Email: ${site.email}
+GitHub: https://github.com/DevHubFusionX
+X: https://x.com/DevHubFusionX
+WhatsApp: https://wa.me/${site.whatsapp.number}
+
+## Summary
+${site.resume.summary}
+
+${site.statement}
+
+## Capabilities & Tech Stack
+- **Design & Product:** ${site.capabilities.join(', ')}
+- **Frontend:** React, Next.js, TypeScript, JavaScript, Tailwind CSS, Vite, HTML5, CSS3
+- **Backend & Data:** Node.js, Express, REST APIs, PostgreSQL, MySQL, MongoDB, PHP
+- **Tools & Hosting:** Figma, Git, GitHub, Vercel, Docker, AWS
+
+## How I Work
+${site.howIWork}
+
+## Services, Timelines & Pricing
+${site.contact.durations.map((d) => `- **${d.label}:** ${d.value}`).join('\n')}
+
+Budget ranges: ${site.contact.budgets.join(' | ')}
+
+Process:
+${site.contact.steps.map((s, i) => `${i + 1}. **${s.title}:** ${s.text}`).join('\n')}
+
+## Experience
+${exp}
+
+## Detailed Case Studies
+${cases}
+
+## Frequently Asked Questions
+${faqs}
+`
 }

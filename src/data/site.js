@@ -212,10 +212,26 @@ export const site = {
     ],
     beliefsIntro: 'Each of these changed a decision I made, and each one paid off.',
     beliefs: [
-      { claim: 'Complexity can’t always be removed. It has to be organised.', text: 'Short story of how this belief shaped a project decision.', project: 'nemvol' },
-      { claim: 'The support queue is a better brief than a brainstorm.', text: 'Short story of how this belief shaped a project decision.', project: 'nemvol' },
-      { claim: 'A design system is a way of working, not a Figma file.', text: 'Short story of how this belief shaped a project decision.', project: 'darafort' },
-      { claim: 'Earn trust before you ask for anything.', text: 'Short story of how this belief shaped a project decision.', project: 'brdgr' },
+      {
+        claim: 'Complexity can’t always be removed. It has to be organised.',
+        text: 'Founders arrive at Nemvol carrying agency burnout and half-formed scopes. Organising the site into pain points, four timed services, live product proofs and a guided brief turned a noisy pitch into a clear sequence.',
+        project: 'nemvol',
+      },
+      {
+        claim: 'The support queue is a better brief than a brainstorm.',
+        text: 'Instead of writing generic studio copy for Nemvol, every section answers the exact doubts founders raise before signing: delivery speed (8–12 weeks), weekly demos and 100% code ownership.',
+        project: 'nemvol',
+      },
+      {
+        claim: 'A design system is a way of working, not a Figma file.',
+        text: 'Across Darafort’s cold-chain logistics site and Darafort Climate’s Technology and Infrastructure pages, shared tokens and components kept freight calculators, DaraOS previews and impact pages consistent as scope grew.',
+        project: 'darafort',
+      },
+      {
+        claim: 'Earn trust before you ask for anything.',
+        text: 'Brdgr asks companies and affiliates to run real payouts on a new platform. Walking visitors through signed terms, masked contacts and auditable ledger states before asking for a demo made the conversion step feel earned.',
+        project: 'brdgr',
+      },
     ],
     timeline: [
       { company: 'Nemvol', role: 'Frontend Web Developer', dates: 'Present', place: 'Nigeria', text: 'Fast, responsive web apps, interactive UI components and design-system work, including the studio’s own website.', project: 'nemvol' },

@@ -3,26 +3,54 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { seoPages, notFoundSeo, headTags, abs } from './src/lib/seo.js'
+import {
+  seoPages,
+  notFoundSeo,
+  headTags,
+  abs,
+  renderStaticBody,
+  buildLlmsTxt,
+  buildLlmsFullTxt,
+} from './src/lib/seo.js'
 
 const HEAD = /<!--seo:head-->[\s\S]*?<!--\/seo:head-->/
+const ROOT = '<div id="root"></div>'
 const BODY = '<!--seo:body-->'
-
-// Plain-HTML summary of a page, shown only when JavaScript is off (and read by simple crawlers)
-function noscript(page, pages) {
-  const links = pages.map((p) => `<li><a href="${p.path}">${p.title.split(' — ')[0]}</a></li>`).join('')
-  return `<noscript><main style="max-width:680px;margin:6rem auto;padding:0 20px;font-family:system-ui,sans-serif"><h1>${page.title}</h1><p>${page.description}</p><ul>${links}</ul></main></noscript>`
-}
 
 function render(html, page, pages) {
   return html
     .replace(HEAD, `<!--seo:head-->\n    ${headTags(page)}\n    <!--/seo:head-->`)
-    .replace(BODY, noscript(page, pages))
+    .replace(ROOT, `<div id="root">${renderStaticBody(page, pages)}</div>`)
+    .replace(BODY, '')
+}
+
+function buildRobotsTxt() {
+  const aiBots = [
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'GPTBot',
+    'PerplexityBot',
+    'ClaudeBot',
+    'anthropic-ai',
+    'Google-Extended',
+    'Applebot-Extended',
+  ]
+  return [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    ...aiBots.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']),
+    `Sitemap: ${abs('/sitemap.xml')}`,
+    `# AI agent profile: ${abs('/llms.txt')}`,
+    `# Full AI dossier: ${abs('/llms-full.txt')}`,
+    '',
+  ].join('\n')
 }
 
 /**
- * SEO at build time: one HTML file per page with its own title, description,
- * social preview and structured data, plus sitemap.xml, robots.txt and 404.html.
+ * SEO + Agentic AI / GEO at build time:
+ *  - one static HTML file per route with its own head tags, JSON-LD and full semantic body
+ *  - sitemap.xml, AI-friendly robots.txt, llms.txt, llms-full.txt and 404.html
  */
 function seo() {
   let outDir = 'dist'
@@ -36,7 +64,8 @@ function seo() {
         if (ctx.bundle) return html // build output is written per page below
         const pages = seoPages()
         const path = (ctx.originalUrl || '/').split('?')[0].replace(/\/+$/, '') || '/'
-        return render(html, pages.find((p) => p.path === path) || notFoundSeo, pages)
+        const page = pages.find((p) => p.path === path) || notFoundSeo
+        return html.replace(HEAD, `<!--seo:head-->\n    ${headTags(page)}\n    <!--/seo:head-->`)
       },
     },
     writeBundle() {
@@ -56,7 +85,9 @@ function seo() {
           .map((p) => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`)
           .join('\n')}\n</urlset>\n`,
       )
-      writeFileSync(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`)
+      writeFileSync(join(outDir, 'robots.txt'), buildRobotsTxt())
+      writeFileSync(join(outDir, 'llms.txt'), buildLlmsTxt(pages))
+      writeFileSync(join(outDir, 'llms-full.txt'), buildLlmsFullTxt())
     },
   }
 }
