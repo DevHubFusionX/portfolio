@@ -55,6 +55,55 @@
     "small": "/img/brdgr/request-demo-720.webp",
     "smallWidth": 720
   },
+  "/img/darafort-climate/home-daraos.jpg": {
+    "src": "/img/darafort-climate/home-daraos.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort-climate/home-daraos-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort-climate/home-hero.jpg": {
+    "src": "/img/darafort-climate/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort-climate/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort-climate/home-industries.jpg": {
+    "src": "/img/darafort-climate/home-industries.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort-climate/home-industries-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort-climate/home-pillars.jpg": {
+    "src": "/img/darafort-climate/home-pillars.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort-climate/home-pillars-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort-climate/home-problem-solution.jpg": {
+    "src": "/img/darafort-climate/home-problem-solution.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort-climate/home-problem-solution-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort-climate/infrastructure-hub.jpg": {
+    "src": "/img/darafort-climate/infrastructure-hub.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort-climate/infrastructure-hub-720.webp",
+    "smallWidth": 720
+  },
+  "/img/darafort-climate/infrastructure-impact.jpg": {
+    "src": "/img/darafort-climate/infrastructure-impact.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/darafort-climate/infrastructure-impact-720.webp",
+    "smallWidth": 720
+  },
   "/img/darafort/booking-calculator.jpg": {
     "src": "/img/darafort/booking-calculator.webp",
     "width": 1440,

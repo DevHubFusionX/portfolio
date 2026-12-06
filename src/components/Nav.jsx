@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { site } from '../data/site'
 import { useResume } from './ResumeModal'
@@ -19,14 +19,51 @@ const linkCls = ({ isActive }) =>
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const lastY = useRef(0)
+  const dirDelta = useRef(0)
   const { pathname } = useLocation()
   const openResume = useResume()
 
-  // Close the menu when the page changes
-  useEffect(() => setOpen(false), [pathname])
+  // Close the menu and reveal the nav when the page changes
+  useEffect(() => {
+    setOpen(false)
+    setHidden(false)
+    lastY.current = window.scrollY
+    dirDelta.current = 0
+  }, [pathname])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    lastY.current = window.scrollY
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY)
+      const delta = y - lastY.current
+      lastY.current = y
+
+      setScrolled(y > 24)
+
+      if (y <= 80) {
+        dirDelta.current = 0
+        setHidden(false)
+        return
+      }
+
+      if (delta === 0) return
+
+      // Accumulate movement in the current direction to filter micro-jitter
+      if ((delta > 0 && dirDelta.current < 0) || (delta < 0 && dirDelta.current > 0)) {
+        dirDelta.current = delta
+      } else {
+        dirDelta.current += delta
+      }
+
+      if (dirDelta.current > 12) {
+        setHidden(true)
+      } else if (dirDelta.current < -6) {
+        setHidden(false)
+      }
+    }
+
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -47,10 +84,18 @@ export default function Nav() {
   return (
     <>
       {/* ───── Desktop: centred capsule ───── */}
-      <header className="fixed inset-x-0 top-[18px] z-50 hidden justify-center px-[clamp(20px,4vw,56px)] md:flex">
+      <header
+        className={`pointer-events-none fixed inset-x-0 top-[18px] z-50 hidden justify-center px-[clamp(20px,4vw,56px)] will-change-[transform,opacity,filter] transition-[transform,opacity,filter] motion-reduce:transition-none md:flex ${
+          hidden
+            ? '-translate-y-[calc(100%+28px)] scale-[0.94] opacity-0 blur-[4px] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]'
+            : 'translate-y-0 scale-100 opacity-100 blur-0 duration-[550ms] ease-rise'
+        }`}
+      >
         <nav
           aria-label="Primary"
           className={`flex items-center gap-1.5 rounded-full border border-hairline bg-white/90 p-1.5 backdrop-blur-md transition-shadow duration-300 ${
+            hidden ? 'pointer-events-none' : 'pointer-events-auto'
+          } ${
             scrolled ? 'shadow-[0_6px_24px_rgba(24,24,27,.08)]' : ''
           }`}
         >
@@ -69,7 +114,13 @@ export default function Nav() {
       </header>
 
       {/* ───── Mobile: full-width bar + full-screen menu ───── */}
-      <header className="fixed inset-x-0 top-3 z-50 px-3 md:hidden">
+      <header
+        className={`fixed inset-x-0 top-3 z-50 px-3 will-change-[transform,opacity,filter] transition-[transform,opacity,filter] motion-reduce:transition-none md:hidden ${
+          hidden && !open
+            ? 'pointer-events-none -translate-y-[calc(100%+24px)] scale-[0.96] opacity-0 blur-[4px] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]'
+            : 'translate-y-0 scale-100 opacity-100 blur-0 duration-[550ms] ease-rise'
+        }`}
+      >
         <div
           className={`flex items-center justify-between rounded-full bg-white p-1.5 transition-shadow duration-300 ${
             open ? '' : 'border border-hairline'

@@ -34,6 +34,7 @@ export const site = {
     proof: [
       { label: 'Nemvol, product studio', project: 'nemvol' },
       { label: 'Darafort, cold-chain logistics', project: 'darafort' },
+      { label: 'Darafort Climate, clean cold-chain infra', project: 'darafort-climate' },
       { label: 'Brdgr, partnership platform', project: 'brdgr' },
       { label: 'Zuwa, bills & escrow app', project: 'zuwa' },
     ],
@@ -412,6 +413,110 @@ export const projects = [
     ],
   },
   {
+    slug: 'darafort-climate',
+    company: 'Darafort Climate',
+    role: 'Web designer & developer',
+    sector: 'Climate infrastructure',
+    years: '2026',
+    status: 'Live',
+    title: 'Explaining solar cold-chain infrastructure so buyers and partners trust it fast',
+    summary: 'Dara Climate Technologies pairs off-grid solar refrigeration, electric refrigerated transit and live IoT telemetry under DaraOS. I designed and built its two-part climate site — Technology and Infrastructure — turning a complex hardware-plus-software network into a clear story with live hub visuals and measurable climate impact.',
+    stats: [
+      { value: '99%', label: 'Optimal temperature reliability across climate hubs' },
+      { value: '5+', label: 'Mission-critical industries served across Africa' },
+    ],
+    base: '#08142b',
+    glow: '#0056b8',
+    accent: '#0056B8',
+    image: '/img/darafort-climate/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://climate.darafort.com',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Client', value: 'Darafort, Lagos' },
+      { label: 'Built with', value: 'React, Vite, Tailwind CSS' },
+      { label: 'Scope', value: 'Technology & Infrastructure pages, DaraOS & impact UI' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Clean energy, intelligent refrigeration and electric transit in one story',
+        sections: [
+          {
+            label: 'The mission',
+            heading: 'Building Africa’s climate-smart cold chain',
+            paragraphs: [
+              'Darafort’s climate division replaces diesel-heavy cold rooms and fragmented transport with off-grid solar refrigeration, electric refrigerated mobility and continuous IoT telemetry under DaraOS.',
+              'The hero opens with an atmospheric sky backdrop, a floating glass navigation pill separating Technology and Infrastructure, and two direct actions: ship cargo immediately or explore the operating system.',
+            ],
+            image: '/img/darafort-climate/home-hero.jpg',
+            imageAlt: 'Darafort Climate home page hero: “Building Africa’s Climate-Smart Cold Chain.”',
+          },
+          {
+            label: 'Problem & shift',
+            heading: 'Fragmented operations vs. unified intelligence',
+            paragraphs: [
+              'Before pitching features, the page diagrams the operational gap side by side: disconnected cooling, transport and monitoring on the left contrasted against one unified intelligence layer on the right.',
+            ],
+            image: '/img/darafort-climate/home-problem-solution.jpg',
+            imageAlt: 'Side-by-side diagram contrasting Fragmented Operations with Unified Intelligence',
+          },
+          {
+            label: 'Core pillars',
+            heading: 'Move temperature-sensitive products smarter',
+            paragraphs: [
+              'A deep royal-blue showcase breaks the hardware and software stack into three scannable pillars — Solar Cooling, Real-Time Visibility and Zero-Emission Transit — each paired with emerald status indicators and clear outcomes.',
+            ],
+            image: '/img/darafort-climate/home-pillars.jpg',
+            imageAlt: 'Three frosted pillars for Solar Cooling, Real-Time Visibility and Zero-Emission Transit',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'From operating system to measurable climate impact',
+        sections: [
+          {
+            label: 'DaraOS',
+            heading: 'The intelligence connecting everything',
+            paragraphs: [
+              'Six modular capability cards present the DaraOS orchestration layer at a glance: Booking & Dispatch, IoT Monitoring, Route Optimisation, Cold Storage Management, Data & Analytics and Fleet Integration.',
+            ],
+            image: '/img/darafort-climate/home-daraos.jpg',
+            imageAlt: 'DaraOS six-card platform intelligence grid on royal blue',
+          },
+          {
+            label: 'Industries',
+            heading: 'Built for what can’t afford to fail',
+            paragraphs: [
+              'An editorial photography bento highlights the five sectors relying on unbroken cold chains — pharmaceuticals, food and agriculture, FMCG, hospitality and distributors — anchored by a four-column proof strip.',
+            ],
+            image: '/img/darafort-climate/home-industries.jpg',
+            imageAlt: 'Target industries photography grid and four headline metrics',
+          },
+          {
+            label: 'Climate hubs',
+            heading: 'Live hub operations shown as interface',
+            paragraphs: [
+              'On the Infrastructure page, a high-contrast bento turns operational promises into tangible UI: live cold-room telemetry feeds (CAM-01 · Lagos Cold Hub at +3.8°C), a 99% optimal temperature reliability gauge, instant cold dispatch and real-time impact analytics.',
+            ],
+            image: '/img/darafort-climate/infrastructure-hub.jpg',
+            imageAlt: 'Climate Hub Operations bento UI with telemetry feed and 99% optimal temperature gauge',
+          },
+          {
+            label: 'Impact',
+            heading: 'Turning commercial activity into climate impact',
+            paragraphs: [
+              'The closing metrics section translates every shipment into auditable environmental outcomes: 100% cargo integrity maintained, on-site solar energy consumed, electric kilometres driven, diesel displaced and temperature excursions prevented.',
+            ],
+            image: '/img/darafort-climate/infrastructure-impact.jpg',
+            imageAlt: 'Measurable climate impact cards showing cargo integrity, solar energy and diesel displaced',
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'brdgr',
     company: 'Brdgr',
     role: 'Web designer & developer',
@@ -598,6 +703,7 @@ export const projects = [
 export const websites = [
   { name: 'Nemvol', kind: 'Product studio — websites & mobile apps', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
   { name: 'Darafort', kind: 'Cold-chain logistics, Lagos', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
+  { name: 'Darafort Climate', kind: 'Solar cold-chain & climate infrastructure', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
   { name: 'Brdgr', kind: 'B2B partnership platform', status: 'live', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
   { name: 'Zuwa', kind: 'Fintech app — bills, wallet & escrow', status: 'live', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
   { name: 'blynQe', kind: 'Dating app — values-based matching', status: 'live', href: 'https://blynqe.online', base: '#2a1f2b', image: '/img/blynqe/home-hero.jpg' },

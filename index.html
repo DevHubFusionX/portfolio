@@ -83,9 +83,6 @@
         transition: transform .7s cubic-bezier(.7, 0, .3, 1);
         transition-delay: calc(var(--i) * 20ms);
       }
-      .ld-bar { height: 1px; margin-bottom: 14px; background: rgba(255,255,255,.14); overflow: hidden; }
-      .ld-bar i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
-      #loader.out .ld-bar { opacity: 0; transition: opacity .3s; }
       @media (prefers-reduced-motion: reduce) {
         #loader { transition: opacity .4s; }
         #loader.out-2 { opacity: 0; }
@@ -104,7 +101,6 @@
       </div>
       <div aria-hidden="true">
         <p class="ld-name" data-name="Franklin Anyanwu"></p>
-        <div class="ld-bar"><i></i></div>
         <div class="ld-row">
           <span>Loading</span>
           <span class="ld-count">000</span>
@@ -116,7 +112,6 @@
         var root = document.documentElement
         var el = document.getElementById('loader')
         var nameEl = el.querySelector('.ld-name')
-        var bar = el.querySelector('.ld-bar i')
         var count = el.querySelector('.ld-count')
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -168,7 +163,6 @@
           var target = ready ? eased : Math.min(eased, 0.9)
           p += (target - p) * 0.2
           if (ready && t >= 1) p = 1
-          bar.style.setProperty('--p', p.toFixed(4))
           count.textContent = String(Math.round(p * 100)).padStart(3, '0')
           if (p === 1) return setTimeout(finish, reduce ? 0 : 200)
           requestAnimationFrame(tick)
