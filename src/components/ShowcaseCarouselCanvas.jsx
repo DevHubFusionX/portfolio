@@ -396,11 +396,7 @@ export default function ShowcaseCarouselCanvas({
       if (clickedIdx === activeSubRef) {
         s.onCenterCardClick()
       } else {
-        const twoPi = Math.PI * 2
-        const targetMod = -(clickedIdx / proj.sections.length) * twoPi
-        const curr = subTargetRotRef.current
-        const diff = ((((targetMod - curr) % twoPi) + twoPi + Math.PI) % twoPi) - Math.PI
-        subTargetRotRef.current = curr + diff
+        subTargetRotRef.current = -(clickedIdx / proj.sections.length) * Math.PI * 2
         subVelRef.current = 0
       }
     }
@@ -526,9 +522,11 @@ export default function ShowcaseCarouselCanvas({
         }
       } else {
         const proj = items[s.focusedIndex]
+        const count = proj ? proj.sections.length : 1
+        const minRot = -((count - 1) / count) * Math.PI * 2
         if (!dragActiveRef.current && Math.abs(subVelRef.current) > 0.0005) {
-          subTargetRotRef.current += subVelRef.current * dt
-          subVelRef.current *= Math.exp(-5.4 * dt)
+          subTargetRotRef.current = MathUtils.clamp(subTargetRotRef.current + subVelRef.current * dt, minRot, 0)
+          subVelRef.current *= Math.exp(-7 * dt)
         }
 
         subGroup.rotation.y = damp(subGroup.rotation.y, subTargetRotRef.current, 8.5, dt)

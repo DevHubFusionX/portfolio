@@ -53,6 +53,7 @@ export default function ShowcaseCarouselCTA() {
   const dragActiveRef = useRef(false)
   const dragDistRef = useRef(0)
   const pointerStartRef = useRef({ x: 0, lastX: 0, lastTime: 0 })
+  const overscrollRef = useRef(0)
   const unlockScrollRef = useRef(null)
 
   const [mount3D, setMount3D] = useState(false)
@@ -84,21 +85,41 @@ export default function ShowcaseCarouselCTA() {
     return () => io.disconnect()
   }, [mount3D])
 
-  // Lock page scroll while zoomed into a project so mouse wheel scrolls its sections
+  // Align stage into full view if user clicked early, then lock background scroll cleanly
   useEffect(() => {
     if (!isZoomed) {
       unlockScrollRef.current?.()
       unlockScrollRef.current = null
       return
     }
-    if (!unlockScrollRef.current) {
+    let timer = 0
+    const el = sectionRef.current
+    const r = el?.getBoundingClientRect()
+    const needsAlign = r && (r.top > 4 || r.bottom < window.innerHeight - 4)
+
+    if (needsAlign) {
+      const targetY =
+        r.top > 4
+          ? r.top + window.scrollY
+          : r.top + window.scrollY + r.height - window.innerHeight
+      scrollToTarget(Math.round(targetY))
+      timer = window.setTimeout(() => {
+        if (!unlockScrollRef.current) unlockScrollRef.current = lockScroll()
+      }, 480)
+    } else if (!unlockScrollRef.current) {
       unlockScrollRef.current = lockScroll()
+    }
+
+    return () => {
+      if (timer) window.clearTimeout(timer)
     }
   }, [isZoomed])
 
   useEffect(() => () => unlockScrollRef.current?.(), [])
 
   const exitZoom = useCallback(() => {
+    overscrollRef.current = 0
+    dragVelRef.current = 0
     setFocusedIndex(null)
     setHoveredSub(null)
     setActiveSubIndex(0)
@@ -107,6 +128,8 @@ export default function ShowcaseCarouselCTA() {
   }, [])
 
   const selectProject = useCallback((idx) => {
+    overscrollRef.current = 0
+    dragVelRef.current = 0
     subTargetRotRef.current = 0
     subVelRef.current = 0
     setActiveSubIndex(0)
@@ -118,12 +141,9 @@ export default function ShowcaseCarouselCTA() {
     (dir) => {
       if (!isZoomed) return
       const count = currentProject.sections.length
-      const nextIdx = (activeSubIndex + dir + count) % count
-      const twoPi = Math.PI * 2
-      const targetMod = -(nextIdx / count) * twoPi
-      const curr = subTargetRotRef.current
-      const diff = ((((targetMod - curr) % twoPi) + twoPi + Math.PI) % twoPi) - Math.PI
-      subTargetRotRef.current = curr + diff
+      const nextIdx = clamp(activeSubIndex + dir, 0, count - 1)
+      overscrollRef.current = 0
+      subTargetRotRef.current = -(nextIdx / count) * Math.PI * 2
       subVelRef.current = 0
     },
     [isZoomed, currentProject, activeSubIndex],
@@ -166,20 +186,46 @@ export default function ShowcaseCarouselCTA() {
     return () => window.removeEventListener('keydown', onKey)
   }, [isZoomed, exitZoom, stepSection])
 
-  // Wheel scrolls only the zoomed project's sections while zoomed in
+  // Capture wheel globally while zoomed: smooth bounded section scroll + auto-exit past edges
   useEffect(() => {
-    const el = stageRef.current
-    if (!el || !isZoomed) return
+    if (!isZoomed) return
+    const count = currentProject.sections.length
+    const minRot = -((count - 1) / count) * Math.PI * 2
+
     const onWheel = (e) => {
       e.preventDefault()
       e.stopPropagation()
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX
-      subTargetRotRef.current -= delta * 0.0024
-      subVelRef.current = clamp(-delta * 0.008, -4.5, 4.5)
+      if (!delta) return
+
+      const atStart = subTargetRotRef.current >= -0.02 && delta < 0
+      const atEnd = subTargetRotRef.current <= minRot + 0.02 && delta > 0
+
+      if (atStart || atEnd) {
+        overscrollRef.current += Math.abs(delta)
+        if (overscrollRef.current > 180) exitZoom()
+        return
+      }
+
+      overscrollRef.current = 0
+      subVelRef.current = 0
+      const step = clamp(-delta * 0.0014, -0.18, 0.18)
+      subTargetRotRef.current = clamp(subTargetRotRef.current + step, minRot, 0)
     }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
-  }, [isZoomed])
+
+    const onDocPointerDown = (e) => {
+      if (stageRef.current && !stageRef.current.contains(e.target)) {
+        exitZoom()
+      }
+    }
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    document.addEventListener('pointerdown', onDocPointerDown, true)
+    return () => {
+      window.removeEventListener('wheel', onWheel, { capture: true })
+      document.removeEventListener('pointerdown', onDocPointerDown, true)
+    }
+  }, [isZoomed, currentProject, exitZoom])
 
   const onPointerDown = (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return
@@ -201,13 +247,16 @@ export default function ShowcaseCarouselCTA() {
       const dt = Math.max((now - pointerStartRef.current.lastTime) / 1000, 0.008)
       dragDistRef.current += Math.abs(dx)
 
-      const angleStep = dx * 0.0048
+      const angleStep = dx * 0.0046
       if (isZoomed) {
-        subTargetRotRef.current += angleStep
-        subVelRef.current = clamp(angleStep / dt, -5.5, 5.5)
+        const count = currentProject.sections.length
+        const minRot = -((count - 1) / count) * Math.PI * 2
+        overscrollRef.current = 0
+        subTargetRotRef.current = clamp(subTargetRotRef.current + angleStep, minRot, 0)
+        subVelRef.current = clamp(angleStep / dt, -2.4, 2.4)
       } else {
         dragOffsetRef.current += angleStep
-        dragVelRef.current = clamp(angleStep / dt, -5.5, 5.5)
+        dragVelRef.current = clamp(angleStep / dt, -3.2, 3.2)
       }
 
       pointerStartRef.current.lastX = e.clientX
@@ -228,7 +277,7 @@ export default function ShowcaseCarouselCTA() {
       window.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('pointercancel', onPointerUp)
     }
-  }, [isZoomed])
+  }, [isZoomed, currentProject])
 
   const cursorCls = dragging
     ? 'cursor-grabbing'
