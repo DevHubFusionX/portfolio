@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { site } from '../data/site'
 import { useResume } from './ResumeModal'
 import { lockScroll } from '../lib/smoothScroll'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import LogoMark from './LogoMark'
 
 const links = [
@@ -20,10 +21,16 @@ export default function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
+  const desktop = useMediaQuery('(min-width: 768px)')
   const lastY = useRef(0)
   const dirDelta = useRef(0)
   const { pathname } = useLocation()
   const openResume = useResume()
+
+  // Close mobile menu if viewport widens to desktop so scroll never stays locked
+  useEffect(() => {
+    if (desktop && open) setOpen(false)
+  }, [desktop, open])
 
   // Close the menu and reveal the nav when the page changes
   useEffect(() => {

@@ -32,14 +32,24 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
     hist: [], // recent pointer samples for the release fling
   })
 
+  const wakeRef = useRef(() => {})
+
   useEffect(() => {
     const st = s.current
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce) { st.x = 0; st.y = 0; st.a = rest }
 
-    let raf
+    let raf = 0
     let prev = performance.now()
+    const startLoop = () => {
+      if (raf) return
+      prev = performance.now()
+      raf = requestAnimationFrame(tick)
+    }
+    wakeRef.current = startLoop
+
     const tick = (now) => {
+      raf = 0
       // Hold still behind the loading screen, then drop in once it lifts
       const waiting = document.documentElement.classList.contains('is-loading')
       const dt = waiting ? 0 : Math.min((now - prev) / 1000, 0.032)
@@ -74,8 +84,21 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
       if (!st.drag && st.side >= 360 && Math.abs(st.f - st.side) < 1) { st.side -= 360; st.f -= 360 }
 
       // Settle completely when nearly still
-      if (!st.drag && Math.abs(st.x) + Math.abs(st.y) < 0.05 && Math.abs(st.vx) + Math.abs(st.vy) < 0.05) {
+      let settled = false
+      if (
+        !st.drag &&
+        !waiting &&
+        Math.abs(st.x) + Math.abs(st.y) < 0.05 &&
+        Math.abs(st.vx) + Math.abs(st.vy) < 0.05 &&
+        Math.abs(st.a - target) < 0.04 &&
+        Math.abs(st.va) < 0.05 &&
+        Math.abs(st.f - fTarget) < 0.05 &&
+        Math.abs(st.vf) < 0.05
+      ) {
         st.x = 0; st.y = 0; st.vx = 0; st.vy = 0
+        st.a = target; st.va = 0
+        st.f = fTarget; st.vf = 0
+        settled = true
       }
 
       // Draw: card hangs from its clasp at (x, strap + y)
@@ -88,10 +111,18 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
       pathL.current?.setAttribute('d', `M ${-ANCHOR_SPREAD} ${TOP} L ${cx - 4} ${cy + 6}`)
       pathR.current?.setAttribute('d', `M ${ANCHOR_SPREAD} ${TOP} L ${cx + 4} ${cy + 6}`)
 
-      raf = requestAnimationFrame(tick)
+      // Sleep RAF once physics settle (unless still waiting for loader); wakes on pointer drag
+      if (waiting || !settled) {
+        raf = requestAnimationFrame(tick)
+      }
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+
+    startLoop()
+    window.addEventListener('site:ready', startLoop)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('site:ready', startLoop)
+    }
   }, [strap, TOP, rest])
 
   // Pointer position relative to the anchor (top centre of the component)
@@ -110,6 +141,7 @@ export default function Badge({ strap = 150, width = 280, className = '', top = 
     st.down = { x: p.x, y: p.y, t: performance.now(), target: e.target }
     st.vx = st.vy = 0
     e.currentTarget.setPointerCapture(e.pointerId)
+    wakeRef.current()
   }
   const onMove = (e) => {
     const st = s.current

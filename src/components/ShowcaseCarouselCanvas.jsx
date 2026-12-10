@@ -401,8 +401,24 @@ export default function ShowcaseCarouselCanvas({
       }
     }
 
+    const onContextLost = (e) => {
+      e.preventDefault()
+      if (rafId) {
+        cancelAnimationFrame(rafId)
+        rafId = 0
+      }
+    }
+    const onContextRestored = () => {
+      if (visible && !rafId && !disposed) {
+        lastTime = performance.now()
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
     renderer.domElement.addEventListener('pointermove', updatePointer, { passive: true })
     renderer.domElement.addEventListener('click', handleCanvasClick)
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost)
+    renderer.domElement.addEventListener('webglcontextrestored', onContextRestored)
 
     // Animation loop (paused automatically when scrolled away or tab hidden)
     let rafId = 0
@@ -592,6 +608,8 @@ export default function ShowcaseCarouselCanvas({
       io.disconnect()
       renderer.domElement.removeEventListener('pointermove', updatePointer)
       renderer.domElement.removeEventListener('click', handleCanvasClick)
+      renderer.domElement.removeEventListener('webglcontextlost', onContextLost)
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored)
       treeGeo.dispose()
       subGeo.dispose()
       trunkGeo.dispose()

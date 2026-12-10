@@ -60,18 +60,18 @@ export function lockScroll() {
 }
 
 /** Scroll to an element, a selector, or a number (px). */
-export function scrollToTarget(target, { immediate = false } = {}) {
+export function scrollToTarget(target, { immediate = false, duration = 1.3 } = {}) {
   const run = () => {
     const el = typeof target === 'string' ? document.querySelector(target) : target
     if (el == null) return
     if (typeof el === 'number') {
-      if (lenis) lenis.scrollTo(el, { immediate, force: true })
+      if (lenis) lenis.scrollTo(el, { immediate, force: true, duration: immediate ? 0 : duration })
       else window.scrollTo({ top: el, behavior: immediate ? 'auto' : 'smooth' })
       return
     }
     // Lenis already honours the element's scroll-margin-top (e.g. scroll-mt-24)
     if (lenis) {
-      lenis.scrollTo(el, { immediate, force: true, duration: immediate ? 0 : 1.3 })
+      lenis.scrollTo(el, { immediate, force: true, duration: immediate ? 0 : duration })
     } else {
       el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth' })
     }

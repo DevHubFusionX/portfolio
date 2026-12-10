@@ -102,10 +102,10 @@ export default function ShowcaseCarouselCTA() {
         r.top > 4
           ? r.top + window.scrollY
           : r.top + window.scrollY + r.height - window.innerHeight
-      scrollToTarget(Math.round(targetY))
+      scrollToTarget(Math.round(targetY), { duration: 0.42 })
       timer = window.setTimeout(() => {
         if (!unlockScrollRef.current) unlockScrollRef.current = lockScroll()
-      }, 480)
+      }, 460)
     } else if (!unlockScrollRef.current) {
       unlockScrollRef.current = lockScroll()
     }

@@ -55,6 +55,17 @@ export default function CasesStack({ projects, numbered = false }) {
   }
   const showCursor = (on) => cursorRef.current?.classList.toggle('on', on)
 
+  useEffect(() => {
+    if (!fine) return
+    const hide = () => cursorRef.current?.classList.remove('on')
+    window.addEventListener('scroll', hide, { passive: true })
+    window.addEventListener('blur', hide)
+    return () => {
+      window.removeEventListener('scroll', hide)
+      window.removeEventListener('blur', hide)
+    }
+  }, [fine])
+
   return (
     <>
       <div ref={listRef} className="mx-auto max-w-[1180px]">
