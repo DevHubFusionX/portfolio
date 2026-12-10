@@ -45,7 +45,7 @@ export default function CaseStudy() {
               className="reveal group mt-7 inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-[13px] text-[15px] font-semibold leading-none text-white no-underline transition-colors hover:bg-[var(--accent)]"
               style={{ '--d': '.18s' }}
             >
-              Visit the live site
+              {proj.isPreview ? 'View live preview' : 'Visit the live site'}
               <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
             </a>
           )}

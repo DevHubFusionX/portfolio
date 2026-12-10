@@ -16,8 +16,8 @@ export default function WebsitesGrid() {
               ({String(websites.length).padStart(2, '0')})
             </span>
           </h2>
-          <p className="reveal m-0 max-w-[30ch] text-base leading-[1.45] text-dim" style={{ '--d': '.15s' }}>
-            Sites I designed and built recently. Open one to see the real thing.
+          <p className="reveal m-0 max-w-[32ch] text-base leading-[1.45] text-dim" style={{ '--d': '.15s' }}>
+            Live products and previews I designed and built recently. Open one to inspect it.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export default function WebsitesGrid() {
                     w.status === 'live' ? 'text-live' : 'text-[#a8742a]'
                   }`}
                 >
-                  {w.status === 'live' ? 'Live' : 'In progress'}
+                  {w.status === 'live' ? 'Live' : w.status === 'preview' ? 'Preview' : 'In progress'}
                 </span>
               </span>
               <span className="mt-[5px] block text-sm leading-[1.4] text-[#8b8b93]">{w.kind}</span>

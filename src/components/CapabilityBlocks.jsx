@@ -20,7 +20,12 @@ export default function CapabilityBlocks() {
           what i do
         </p>
 
-        <Block title="Capabilities" first d={0.18}>
+        <Block title="Tech stack" first d={0.12}>
+          <p className="m-0 font-mono text-[13.5px] leading-[1.9] tracking-[.01em] text-ink md:text-[14.5px]">
+            {site.techStack.join(' · ')}
+          </p>
+        </Block>
+        <Block title="Capabilities" d={0.22}>
           <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-x-6 p-0">
             {site.capabilities.map((c, k) => (
               <li key={c} className={`py-[.85rem] text-[15px] leading-[1.6] text-dim md:py-4 md:text-base ${k > 1 ? 'border-t border-hairline' : ''}`}>

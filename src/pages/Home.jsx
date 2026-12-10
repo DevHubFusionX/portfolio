@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import InView from '../components/InView'
 import StatusPill from '../components/StatusPill'
@@ -13,9 +13,13 @@ import { site, projects } from '../data/site'
 import images from '../data/images.json'
 import { useResume } from '../components/ResumeModal'
 
+const ShowcaseCarouselCTA = lazy(() => import('../components/ShowcaseCarouselCTA'))
+
 const gutter = 'px-[clamp(20px,4vw,56px)]'
 
 export default function Home() {
+  const desktop = useMediaQuery('(min-width: 768px)')
+
   return (
     <>
       <Hero />
@@ -23,6 +27,11 @@ export default function Home() {
       <Cases />
       <WebsitesGrid />
       <CapabilityBlocks />
+      {desktop && (
+        <Suspense fallback={null}>
+          <ShowcaseCarouselCTA />
+        </Suspense>
+      )}
     </>
   )
 }
@@ -97,32 +106,46 @@ function Hero() {
               </Link>
             ))}
           </nav>
-          <p className="m-0 mt-[clamp(26px,4vh,40px)]">
+          <div className="mt-[clamp(26px,4vh,40px)] flex flex-wrap items-center gap-6">
+            <Link
+              to="/contact"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold leading-none text-white no-underline transition-colors hover:bg-rose"
+            >
+              Start a project <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
             <a
               href="#projects"
-              className="group inline-flex items-baseline gap-3 text-[17px] font-medium leading-none text-ink no-underline"
+              className="group inline-flex items-baseline gap-2.5 text-[16px] font-medium leading-none text-ink no-underline"
             >
               <span className="border-b border-ink/30 pb-1 transition-colors group-hover:border-ink">See selected work</span>
               <span aria-hidden="true" className="border-b border-ink/30 pb-1 transition-transform duration-300 ease-settle group-hover:translate-y-[3px]">↓</span>
             </a>
-          </p>
+          </div>
         </div>
       </div>
 
-      {/* Mobile top: short claim + right-aligned intro */}
+      {/* Mobile top: short claim + CTA + right-aligned intro */}
       <div className={`settle pt-[84px] md:hidden ${gutter}`} style={{ '--d': '.3s' }}>
         <p className="m-0 max-w-[24ch] font-display text-[clamp(19px,5.6vw,23px)] font-medium leading-[1.2] tracking-[-.025em]">
           {site.hero.claim.join(' ')}
         </p>
-        <p className="m-0 ml-auto mt-5 max-w-[26ch] text-right text-[15px] leading-[1.45] text-dim">
-          {site.hero.more}{' '}
-          {site.hero.moreLink && (
-            <Link to={`/projects/${site.hero.moreLink.project}`} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-              {site.hero.moreLink.label}
-            </Link>
-          )}
-          .
-        </p>
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <Link
+            to="/contact"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[13.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-rose"
+          >
+            Start a project <span aria-hidden="true">→</span>
+          </Link>
+          <p className="m-0 max-w-[22ch] text-right text-[14px] leading-[1.4] text-dim">
+            {site.hero.more}{' '}
+            {site.hero.moreLink && (
+              <Link to={`/projects/${site.hero.moreLink.project}`} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                {site.hero.moreLink.label}
+              </Link>
+            )}
+            .
+          </p>
+        </div>
       </div>
 
       {/* Mobile: the card on its own, no lanyard */}
@@ -256,6 +279,46 @@ function Cases() {
       </InView>
 
       <CasesStack projects={projects} />
+
+      {/* Verified delivery outcomes + direct CTA after case studies */}
+      <InView as="div" className="mx-auto mt-[clamp(3rem,6vw,4.5rem)] max-w-[1180px] border-t border-hairline pt-[clamp(2rem,4vw,3rem)]">
+        <div className="reveal grid gap-6 md:grid-cols-3 md:gap-8">
+          {site.deliveryProof.map((item) => (
+            <div key={item.source} className="border-l border-hairline pl-4">
+              <p className="m-0 font-display text-[clamp(1.6rem,2.4vw,2.1rem)] font-semibold leading-none tracking-[-.03em] text-ink">
+                {item.metric}
+              </p>
+              <p className="m-0 mt-2 font-mono text-[10.5px] uppercase tracking-[.1em] text-dim">{item.source}</p>
+              <p className="m-0 mt-2 text-[14.5px] leading-[1.5] text-dim">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="reveal mt-[clamp(2rem,4vw,3rem)] flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-panel px-6 py-6 md:px-8 md:py-7" style={{ '--d': '.12s' }}>
+          <div>
+            <p className="m-0 font-display text-[clamp(1.25rem,2vw,1.65rem)] font-medium leading-tight tracking-[-.03em] text-ink">
+              Have a product or website to ship?
+            </p>
+            <p className="m-0 mt-1.5 text-[14.5px] text-dim">
+              Share your brief for a clear timeline, scope and fixed quote.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              to="/projects"
+              className="border-b border-ink/25 pb-0.5 text-[14.5px] font-medium text-ink no-underline transition-colors hover:border-ink"
+            >
+              All projects <span aria-hidden="true">↗</span>
+            </Link>
+            <Link
+              to="/contact"
+              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-rose"
+            >
+              Start a project <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </div>
+      </InView>
     </section>
   )
 }

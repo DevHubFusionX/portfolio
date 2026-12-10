@@ -6,11 +6,67 @@
     "small": "/img/billafrique/home-hero-720.webp",
     "smallWidth": 720
   },
+  "/img/billafrique/home-section-1.jpg": {
+    "src": "/img/billafrique/home-section-1.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/billafrique/home-section-1-720.webp",
+    "smallWidth": 720
+  },
+  "/img/billafrique/home-section-2.jpg": {
+    "src": "/img/billafrique/home-section-2.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/billafrique/home-section-2-720.webp",
+    "smallWidth": 720
+  },
+  "/img/billafrique/home-section-3.jpg": {
+    "src": "/img/billafrique/home-section-3.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/billafrique/home-section-3-720.webp",
+    "smallWidth": 720
+  },
+  "/img/billafrique/home-section-4.jpg": {
+    "src": "/img/billafrique/home-section-4.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/billafrique/home-section-4-720.webp",
+    "smallWidth": 720
+  },
   "/img/blynqe/home-hero.jpg": {
     "src": "/img/blynqe/home-hero.webp",
     "width": 1440,
     "height": 900,
     "small": "/img/blynqe/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/blynqe/home-section-1.jpg": {
+    "src": "/img/blynqe/home-section-1.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/blynqe/home-section-1-720.webp",
+    "smallWidth": 720
+  },
+  "/img/blynqe/home-section-2.jpg": {
+    "src": "/img/blynqe/home-section-2.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/blynqe/home-section-2-720.webp",
+    "smallWidth": 720
+  },
+  "/img/blynqe/home-section-3.jpg": {
+    "src": "/img/blynqe/home-section-3.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/blynqe/home-section-3-720.webp",
+    "smallWidth": 720
+  },
+  "/img/blynqe/home-section-4.jpg": {
+    "src": "/img/blynqe/home-section-4.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/blynqe/home-section-4-720.webp",
     "smallWidth": 720
   },
   "/img/brdgr/home-desk-1.jpg": {
@@ -186,6 +242,13 @@
     "width": 1440,
     "height": 900,
     "small": "/img/nemvol/home-services-720.webp",
+    "smallWidth": 720
+  },
+  "/img/nemvol/home-testimonials.jpg": {
+    "src": "/img/nemvol/home-testimonials.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/nemvol/home-testimonials-720.webp",
     "smallWidth": 720
   },
   "/img/nemvol/home-why-2.jpg": {

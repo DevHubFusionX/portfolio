@@ -106,6 +106,7 @@ function ResumeModal({ open, onClose }) {
               {site.phone && <> · <a className="text-inherit no-underline" href={`tel:${site.phone.replace(/\s/g, '')}`} tabIndex={open ? 0 : -1}>{site.phone}</a></>}
               <br />
               <a className={link} href={site.url} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>{domain}</a>
+              {r.github && <> · <a className={link} href={r.github.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>{r.github.label}</a></>}
               {r.linkedin && <> · <a className={link} href={r.linkedin.href} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>{r.linkedin.label}</a></>}
               {' · '}{site.location}
             </p>

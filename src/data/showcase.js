@@ -1,0 +1,139 @@
+import images from './images.json'
+import { projects, websites } from './site'
+
+const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]))
+const byName = Object.fromEntries(websites.map((w) => [w.name, w]))
+
+const full = (raw) => images[raw]?.src || raw
+const small = (raw) => images[raw]?.small || full(raw)
+
+/**
+ * Projects for the desktop 3D Carousel Tree:
+ * - Outer tree uses lightweight 720px WebP covers (~12-20 KB each) for instant GPU upload.
+ * - Clicking any project zooms in and loads full 1440px WebP section screenshots on demand.
+ */
+export const showcaseTree = [
+  {
+    id: 'nemvol',
+    title: bySlug.nemvol?.company || 'Nemvol',
+    sector: bySlug.nemvol?.sector || 'Product studio',
+    summary: 'Studio website, scroll-led founder story, service tiers and live product showcase.',
+    accent: bySlug.nemvol?.accent || '#2563eb',
+    to: '/projects/nemvol',
+    cover: small('/img/nemvol/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/nemvol/home-hero.jpg' },
+      { label: 'Founder pain points', raw: '/img/nemvol/home-why-2.jpg' },
+      { label: 'Four timed services', raw: '/img/nemvol/home-services.jpg' },
+      { label: 'Product showcase', raw: '/img/nemvol/home-products-3.jpg' },
+      { label: 'Founder testimonial', raw: '/img/nemvol/home-testimonials.jpg' },
+      { label: 'Enquiry brief flow', raw: '/img/nemvol/contact.jpg' },
+    ],
+  },
+  {
+    id: 'darafort',
+    title: bySlug.darafort?.company || 'Darafort',
+    sector: bySlug.darafort?.sector || 'Cold-chain logistics',
+    summary: '36-state cold-chain network with instant freight-rate calculator and DaraOS pages.',
+    accent: bySlug.darafort?.accent || '#0056B8',
+    to: '/projects/darafort',
+    cover: small('/img/darafort/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/darafort/home-hero.jpg' },
+      { label: 'The problem today', raw: '/img/darafort/home-how-it-works.jpg' },
+      { label: 'Cargo use cases', raw: '/img/darafort/home-services.jpg' },
+      { label: 'Freight-rate calculator', raw: '/img/darafort/booking-calculator.jpg' },
+      { label: 'DaraOS platform UI', raw: '/img/darafort/platform.jpg' },
+      { label: 'Enterprise lead form', raw: '/img/darafort/contact.jpg' },
+    ],
+  },
+  {
+    id: 'darafort-climate',
+    title: bySlug['darafort-climate']?.company || 'Darafort Climate',
+    sector: bySlug['darafort-climate']?.sector || 'Climate infrastructure',
+    summary: 'Solar refrigeration, electric transit and live hub telemetry across two core pages.',
+    accent: '#0ea5e9',
+    to: '/projects/darafort-climate',
+    cover: small('/img/darafort-climate/home-hero.jpg'),
+    sections: [
+      { label: 'Technology hero', raw: '/img/darafort-climate/home-hero.jpg' },
+      { label: 'Problem & shift', raw: '/img/darafort-climate/home-problem-solution.jpg' },
+      { label: 'Core climate pillars', raw: '/img/darafort-climate/home-pillars.jpg' },
+      { label: 'DaraOS intelligence', raw: '/img/darafort-climate/home-daraos.jpg' },
+      { label: 'Target industries', raw: '/img/darafort-climate/home-industries.jpg' },
+      { label: 'Climate hub operations', raw: '/img/darafort-climate/infrastructure-hub.jpg' },
+      { label: 'Measurable impact', raw: '/img/darafort-climate/infrastructure-impact.jpg' },
+    ],
+  },
+  {
+    id: 'brdgr',
+    title: bySlug.brdgr?.company || 'Brdgr',
+    sector: bySlug.brdgr?.sector || 'B2B partnership platform',
+    summary: 'Two-sided affiliate & broker ledger explained through sticky screens and a 6-step stepper.',
+    accent: bySlug.brdgr?.accent || '#0364FF',
+    to: '/projects/brdgr',
+    cover: small('/img/brdgr/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/brdgr/home-hero.jpg' },
+      { label: 'Why partnerships break', raw: '/img/brdgr/home-problem.jpg' },
+      { label: 'The company desk', raw: '/img/brdgr/home-desk-1.jpg' },
+      { label: 'Six-step stepper', raw: '/img/brdgr/home-how-it-works.jpg' },
+      { label: 'Platform rules bento', raw: '/img/brdgr/home-enforces.jpg' },
+      { label: 'Demo request form', raw: '/img/brdgr/request-demo.jpg' },
+    ],
+  },
+  {
+    id: 'zuwa',
+    title: bySlug.zuwa?.company || 'Zuwa',
+    sector: bySlug.zuwa?.sector || 'Fintech · Bills & escrow',
+    summary: 'Launch website for a Nigerian money app covering bills, wallets and escrow safety.',
+    accent: '#10b981',
+    to: '/projects/zuwa',
+    cover: small('/img/zuwa/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/zuwa/home-hero.jpg' },
+      { label: 'Instant bill cards', raw: '/img/zuwa/home-bills.jpg' },
+      { label: 'Wallet & budgets', raw: '/img/zuwa/home-wallet.jpg' },
+      { label: 'Tiers & escrow safety', raw: '/img/zuwa/home-security.jpg' },
+      { label: 'Early-access banner', raw: '/img/zuwa/home-cta.jpg' },
+    ],
+  },
+  {
+    id: 'blynqe',
+    title: byName.blynQe?.name || 'blynQe',
+    sector: 'Dating app',
+    summary: 'Values-based matching product website built around clear onboarding and trust.',
+    accent: '#a855f7',
+    href: byName.blynQe?.href || 'https://blynqe.online',
+    cover: small('/img/blynqe/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/blynqe/home-hero.jpg' },
+      { label: 'Values matching', raw: '/img/blynqe/home-section-1.jpg' },
+      { label: 'Profile discovery', raw: '/img/blynqe/home-section-2.jpg' },
+      { label: 'Compatibility flow', raw: '/img/blynqe/home-section-3.jpg' },
+      { label: 'Launch CTA', raw: '/img/blynqe/home-section-4.jpg' },
+    ],
+  },
+  {
+    id: 'billafrique',
+    title: byName.BillAfrique?.name || 'BillAfrique',
+    sector: 'Bill payments platform',
+    summary: 'Nigerian utility & bill-payment platform designed for fast, transparent checkout.',
+    accent: '#2f8f5b',
+    href: byName.BillAfrique?.href || 'https://billafrique.com',
+    cover: small('/img/billafrique/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/billafrique/home-hero.jpg' },
+      { label: 'Bills overview', raw: '/img/billafrique/home-section-1.jpg' },
+      { label: 'Utility payments', raw: '/img/billafrique/home-section-2.jpg' },
+      { label: 'Instant receipts', raw: '/img/billafrique/home-section-3.jpg' },
+      { label: 'Merchant & CTA', raw: '/img/billafrique/home-section-4.jpg' },
+    ],
+  },
+].map((item) => ({
+  ...item,
+  sections: item.sections.map((s) => ({
+    label: s.label,
+    image: full(s.raw),
+  })),
+}))

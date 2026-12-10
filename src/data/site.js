@@ -21,9 +21,10 @@ export const site = {
   photo: '/img/me-portrait.webp', // hero badge + small avatar
   aboutPhoto: '/img/me-about.webp', // About page portrait
   socials: [
-    { label: 'WhatsApp', href: 'https://wa.me/2348030531624' },
-    { label: 'X', href: 'https://x.com/DevHubFusionX' },
     { label: 'GitHub', href: 'https://github.com/DevHubFusionX' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/devhubfusionx' },
+    { label: 'X', href: 'https://x.com/DevHubFusionX' },
+    { label: 'WhatsApp', href: 'https://wa.me/2348030531624' },
     { label: 'TikTok', href: 'https://tiktok.com/@DevHubFusionX' },
   ],
 
@@ -124,6 +125,15 @@ export const site = {
     'User research', 'Data visualisation', 'Mobile apps', 'Web design',
     'Information architecture', 'Design engineering (HTML, CSS, React)',
   ],
+  techStack: [
+    'Next.js', 'React', 'TypeScript', 'Node.js', 'Tailwind CSS',
+    'Figma', 'Three.js', 'PostgreSQL', 'MongoDB', 'Vercel',
+  ],
+  deliveryProof: [
+    { metric: '8–12 wks', source: 'Nemvol · Product Studio', detail: 'Weekly working demos, production web builds and 100% client code ownership.' },
+    { metric: '36 states', source: 'Darafort · Cold-Chain Logistics', detail: 'Instant freight-rate calculator, DaraOS platform UI and enterprise lead qualification.' },
+    { metric: '99% temp', source: 'Darafort Climate · Clean Infra', detail: 'Two-part solar cooling and electric transit showcase with live hub telemetry UI.' },
+  ],
   howIWork:
     'I work best close to engineering, with direct access to user data. I’m in sprint planning, reading the analytics, and making trade-off calls with PMs. My best work came from owning a product over time, not one-off handoffs.',
   mentoringText:
@@ -132,12 +142,13 @@ export const site = {
   // Shown in the resume modal (Resume button in the menu)
   resume: {
     headline: 'Product Designer & Full-Stack Developer · Web apps, platforms and automation',
-    linkedin: { label: 'github.com/DevHubFusionX', href: 'https://github.com/DevHubFusionX' },
+    linkedin: { label: 'linkedin.com/in/devhubfusionx', href: 'https://www.linkedin.com/in/devhubfusionx' },
+    github: { label: 'github.com/DevHubFusionX', href: 'https://github.com/DevHubFusionX' },
     summary:
-      'Designer and full-stack developer with 5+ years and 20+ projects shipped, based in Lagos and working with clients worldwide. I design and build fast web apps, business platforms and automated workflows with React, Next.js, Node.js and TypeScript, from the first screen to the production launch.',
+      'Product designer and full-stack developer with 5+ years and 20+ projects shipped, based in Lagos and working with clients worldwide. I design and build fast web apps, business platforms and automated workflows with React, Next.js, Node.js and TypeScript, from the first screen to the production launch.',
     experience: [
       {
-        company: 'Nemvol', domain: 'nemvol.com', role: 'Frontend Web Developer', dates: 'Present',
+        company: 'Nemvol', domain: 'nemvol.com', role: 'Web Designer & Developer', dates: 'Present',
         meta: 'Product studio building websites and mobile apps for founders, delivered in 8–12 weeks.',
         bullets: [
           'Build fast, responsive web applications and interactive UI components.',
@@ -234,7 +245,7 @@ export const site = {
       },
     ],
     timeline: [
-      { company: 'Nemvol', role: 'Frontend Web Developer', dates: 'Present', place: 'Nigeria', text: 'Fast, responsive web apps, interactive UI components and design-system work, including the studio’s own website.', project: 'nemvol' },
+      { company: 'Nemvol', role: 'Web Designer & Developer', dates: 'Present', place: 'Nigeria', text: 'Fast, responsive web apps, interactive UI components and design-system work, including the studio’s own website.', project: 'nemvol' },
       { company: 'Darafort', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Lagos', text: 'Designed and built the website, freight-rate calculator and DaraOS platform pages.', project: 'darafort' },
       { company: 'Brdgr', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Remote', text: 'Designed and built the website for a B2B partnership platform, including the demo request and partner waitlist.', project: 'brdgr' },
       { company: 'Zuwa', role: 'Web Designer & Developer', dates: '2026', place: 'Remote', text: 'Designed and built the launch website for a fintech app: bills, a personal wallet and escrow-protected shopping.', project: 'zuwa' },
@@ -249,7 +260,7 @@ export const projects = [
   {
     slug: 'nemvol',
     company: 'Nemvol',
-    role: 'Frontend web developer',
+    role: 'Web designer & developer',
     sector: 'Product studio',
     years: '2026',
     status: 'Live',
@@ -266,7 +277,7 @@ export const projects = [
     device: 'desktop',
     href: 'https://www.nemvol.com',
     meta: [
-      { label: 'Role', value: 'Frontend Web Developer' },
+      { label: 'Role', value: 'Web Designer & Developer' },
       { label: 'Client', value: 'Nemvol Limited' },
       { label: 'Built with', value: 'Vite, Tailwind CSS' },
       { label: 'Scope', value: 'Home, products, services, about, contact' },
@@ -540,6 +551,7 @@ export const projects = [
     years: '2026',
     status: 'Pre-launch',
     title: 'A website that explains a complex B2B platform one rule at a time',
+    seoDescription: 'Brdgr case study: B2B partnership platform designed and built for prop firms, brokers and fintechs to contract, track and pay affiliates.',
     summary: 'Brdgr helps prop firms, brokers and fintechs run partner programmes: recruit vetted affiliates, sign terms before any tracking link exists, track every conversion and pay from a ledger both sides can audit. I designed and built its website, which turns a two-sided platform with a lot of rules into a story a buyer can follow in one scroll.',
     stats: [
       { value: '6', label: 'Steps, from recruit to pay, each explained on the page' },
@@ -633,8 +645,10 @@ export const projects = [
     role: 'Web designer & developer',
     sector: 'Fintech · Bills & escrow',
     years: '2026',
-    status: 'Pre-launch',
+    status: 'Pre-launch · Preview',
+    isPreview: true,
     title: 'A launch site that makes a money app feel safe before it ships',
+    seoDescription: 'Zuwa case study: launch website for a Nigerian fintech app covering instant bill payments, personal wallets and escrow-protected shopping.',
     summary: 'Zuwa is a Nigerian money app: pay for airtime, data, TV and electricity in seconds, get a personal account number, track spending, and buy and sell with escrow protection. I designed and built its launch website, which has to win early sign-ups for an app that isn’t out yet, so it shows the product working and explains the safety rules plainly.',
     stats: [
       { value: '4', label: 'Bill types shown working: power, data, TV and subscriptions' },
@@ -715,13 +729,13 @@ export const projects = [
   },
 ]
 
-// Websites you built. status: 'live' or 'wip'
+// Websites & web apps. status: 'live', 'preview', or 'wip'
 export const websites = [
-  { name: 'Nemvol', kind: 'Product studio — websites & mobile apps', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
-  { name: 'Darafort', kind: 'Cold-chain logistics, Lagos', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
-  { name: 'Darafort Climate', kind: 'Solar cold-chain & climate infrastructure', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
-  { name: 'Brdgr', kind: 'B2B partnership platform', status: 'live', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
-  { name: 'Zuwa', kind: 'Fintech app — bills, wallet & escrow', status: 'live', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
-  { name: 'blynQe', kind: 'Dating app — values-based matching', status: 'live', href: 'https://blynqe.online', base: '#2a1f2b', image: '/img/blynqe/home-hero.jpg' },
-  { name: 'BillAfrique', kind: 'Bill payments platform, Nigeria', status: 'live', href: 'https://billafrique.com', base: '#0f3d2e', image: '/img/billafrique/home-hero.jpg' },
+  { name: 'Nemvol', kind: 'Product studio building founder websites & mobile apps with 8–12 week delivery.', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
+  { name: 'Darafort', kind: 'Cold-chain logistics network across all 36 Nigerian states with live freight rates.', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
+  { name: 'Darafort Climate', kind: 'Solar refrigeration & electric cold-chain infrastructure powered by DaraOS.', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
+  { name: 'Brdgr', kind: 'B2B partnership & affiliate ledger platform for vetting, contracting and payouts.', status: 'wip', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
+  { name: 'Zuwa', kind: 'Nigerian fintech app for instant bill payments, personal wallets and escrow shopping.', status: 'preview', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
+  { name: 'blynQe', kind: 'Values-based dating app built around guided onboarding, paced introductions and safe first meet-ups.', status: 'live', href: 'https://blynqe.online', base: '#2a1f2b', image: '/img/blynqe/home-hero.jpg' },
+  { name: 'BillAfrique', kind: 'Nigerian utility & bill-payment hub for electricity tokens, broadband, airtime and instant meter lookup.', status: 'live', href: 'https://billafrique.com', base: '#0f3d2e', image: '/img/billafrique/home-hero.jpg' },
 ]
