@@ -65,7 +65,7 @@ export const showcaseTree = [
       { label: 'Measurable impact', raw: '/img/darafort-climate/infrastructure-impact.jpg' },
     ],
   },
-  {
+  /* {
     id: 'brdgr',
     title: bySlug.brdgr?.company || 'Brdgr',
     sector: bySlug.brdgr?.sector || 'B2B partnership platform',
@@ -81,7 +81,7 @@ export const showcaseTree = [
       { label: 'Platform rules bento', raw: '/img/brdgr/home-enforces.jpg' },
       { label: 'Demo request form', raw: '/img/brdgr/request-demo.jpg' },
     ],
-  },
+  }, */
   {
     id: 'zuwa',
     title: bySlug.zuwa?.company || 'Zuwa',

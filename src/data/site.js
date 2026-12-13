@@ -36,7 +36,7 @@ export const site = {
       { label: 'Nemvol, product studio', project: 'nemvol' },
       { label: 'Darafort, cold-chain logistics', project: 'darafort' },
       { label: 'Darafort Climate, clean cold-chain infra', project: 'darafort-climate' },
-      { label: 'Brdgr, partnership platform', project: 'brdgr' },
+      // { label: 'Brdgr, partnership platform', project: 'brdgr' },
       { label: 'Zuwa, bills & escrow app', project: 'zuwa' },
     ],
     // Short intro (shown on phones under the claim)
@@ -247,7 +247,7 @@ export const site = {
     timeline: [
       { company: 'Nemvol', role: 'Web Designer & Developer', dates: 'Present', place: 'Nigeria', text: 'Fast, responsive web apps, interactive UI components and design-system work, including the studio’s own website.', project: 'nemvol' },
       { company: 'Darafort', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Lagos', text: 'Designed and built the website, freight-rate calculator and DaraOS platform pages.', project: 'darafort' },
-      { company: 'Brdgr', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Remote', text: 'Designed and built the website for a B2B partnership platform, including the demo request and partner waitlist.', project: 'brdgr' },
+      { company: 'Brdgr', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Remote', text: 'Designed and built the website for a B2B partnership platform, including the demo request and partner waitlist.' /* , project: 'brdgr' */ },
       { company: 'Zuwa', role: 'Web Designer & Developer', dates: '2026', place: 'Remote', text: 'Designed and built the launch website for a fintech app: bills, a personal wallet and escrow-protected shopping.', project: 'zuwa' },
       { company: 'Independent (DevHubFusionX)', role: 'Freelance Designer & Developer', dates: '2020 – Present', place: 'Remote', text: 'Websites and product work for small businesses.' },
     ],
@@ -543,7 +543,7 @@ export const projects = [
       },
     ],
   },
-  {
+  /* {
     slug: 'brdgr',
     company: 'Brdgr',
     role: 'Web designer & developer',
@@ -638,7 +638,7 @@ export const projects = [
         ],
       },
     ],
-  },
+  }, */
   {
     slug: 'zuwa',
     company: 'Zuwa',
@@ -734,7 +734,7 @@ export const websites = [
   { name: 'Nemvol', kind: 'Product studio building founder websites & mobile apps with 8–12 week delivery.', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
   { name: 'Darafort', kind: 'Cold-chain logistics network across all 36 Nigerian states with live freight rates.', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
   { name: 'Darafort Climate', kind: 'Solar refrigeration & electric cold-chain infrastructure powered by DaraOS.', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
-  { name: 'Brdgr', kind: 'B2B partnership & affiliate ledger platform for vetting, contracting and payouts.', status: 'wip', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
+  // { name: 'Brdgr', kind: 'B2B partnership & affiliate ledger platform for vetting, contracting and payouts.', status: 'wip', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
   { name: 'Zuwa', kind: 'Nigerian fintech app for instant bill payments, personal wallets and escrow shopping.', status: 'preview', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
   { name: 'blynQe', kind: 'Values-based dating app built around guided onboarding, paced introductions and safe first meet-ups.', status: 'live', href: 'https://blynqe.online', base: '#2a1f2b', image: '/img/blynqe/home-hero.jpg' },
   { name: 'BillAfrique', kind: 'Nigerian utility & bill-payment hub for electricity tokens, broadband, airtime and instant meter lookup.', status: 'live', href: 'https://billafrique.com', base: '#0f3d2e', image: '/img/billafrique/home-hero.jpg' },
