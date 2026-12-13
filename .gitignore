@@ -7,4 +7,4 @@ dist
 public/personnal/
 
 .vercel
-.env*
+config.bat
