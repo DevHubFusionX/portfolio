@@ -267,7 +267,7 @@ function Cases() {
         <SectionTitle lines={['Selected', 'work']} count={String(projects.length).padStart(2, '0')} />
         <div className="reveal max-w-[300px] pb-[.6em]" style={{ '--d': '.25s' }}>
           <p className="m-0 text-base leading-[1.45] text-dim">
-            {projects.length} projects, from a product studio to logistics and B2B software.
+            {projects.length} projects across logistics, energy, fintech and a product studio.
           </p>
           <Link
             to="/projects"

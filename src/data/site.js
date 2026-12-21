@@ -33,11 +33,11 @@ export const site = {
     claim: ['I design products', 'people can’t afford', 'to get wrong.'],
     // Proof links under the claim (each opens a case study)
     proof: [
-      { label: 'Darafort, cold-chain logistics', project: 'darafort' },
+      { label: 'Darafort, freight rates on the page', project: 'darafort' },
       { label: 'Dremcell, solar load calculator', project: 'dremcell' },
-      { label: 'Zuwa, bills & escrow app', project: 'zuwa' },
-      { label: 'Darafort Climate, clean cold-chain infra', project: 'darafort-climate' },
-      { label: 'Nemvol, product studio', project: 'nemvol' },
+      { label: 'Zuwa, fintech launch site', project: 'zuwa' },
+      { label: 'Darafort Climate, solar cold-chain site', project: 'darafort-climate' },
+      { label: 'Nemvol, studio website', project: 'nemvol' },
       // { label: 'Brdgr, partnership platform', project: 'brdgr' },
     ],
     // Short intro (shown on phones under the claim)
@@ -119,11 +119,11 @@ export const site = {
 
   // Words light up one by one as you scroll
   statement:
-    'I design and build fast, clear websites for businesses with something complicated to explain: a product studio, a cold-chain logistics network and a B2B partnership platform.',
+    'I design and build websites for businesses where a confusing step costs money: a freight quote, a solar system, a bill payment, or the decision to hire a studio.',
 
   capabilities: [
     'Product strategy', 'Design systems', 'UX and UI design', 'Prototyping',
-    'User research', 'Data visualisation', 'Mobile apps', 'Web design',
+    'User research', 'Calculators & quote tools', 'Mobile apps', 'Web design',
     'Information architecture', 'Design engineering (HTML, CSS, React)',
   ],
   techStack: [
@@ -133,10 +133,10 @@ export const site = {
   deliveryProof: [
     { metric: '8–12 wks', source: 'Nemvol · Product Studio', detail: 'Weekly working demos, production web builds and 100% client code ownership.' },
     { metric: '36 states', source: 'Darafort · Cold-Chain Logistics', detail: 'Instant freight-rate calculator, DaraOS platform UI and enterprise lead qualification.' },
-    { metric: '99% temp', source: 'Darafort Climate · Clean Infra', detail: 'Two-part solar cooling and electric transit showcase with live hub telemetry UI.' },
+    { metric: '36 + FCT', source: 'Dremcell · Solar Energy', detail: 'Solar load calculator with sun hours for every state, PDF spec sheets and WhatsApp booking.' },
   ],
   howIWork:
-    'I work best close to engineering, with direct access to user data. I’m in sprint planning, reading the analytics, and making trade-off calls with PMs. My best work came from owning a product over time, not one-off handoffs.',
+    'I design the key screens first, then build them. You get a working preview on your own phone before the rest of the site exists. Scope, timeline and price are written down before I start, and you own the design and the code when it is paid for.',
   mentoringText:
     'I mentor early-career designers through portfolio reviews, mock interviews and career sessions, and run workshops for design students.',
 
@@ -198,6 +198,7 @@ export const site = {
       },
     ],
     skills: [
+      { label: 'Engineering', text: 'React, Next.js, TypeScript, Node.js, REST APIs, PostgreSQL, MongoDB, authentication, payments, Vercel' },
       { label: 'Product & UX', text: 'Product strategy, end-to-end UX, user research (interviews, usability testing), information architecture' },
       { label: 'Design', text: 'Design systems, UI and visual design, interaction design, prototyping (Figma)' },
       { label: 'Collaboration', text: 'Cross-functional work with product, engineering and marketing; design–engineering handoff; written, async communication' },
@@ -211,7 +212,7 @@ export const site = {
     facts: [
       { label: 'Experience', value: '5+ years · 20+ projects shipped' },
       { label: 'Focus', value: 'Product design & full-stack development' },
-      { label: 'Industries', value: 'Logistics, fintech, B2B software' },
+      { label: 'Industries', value: 'Logistics, energy, fintech' },
       { label: 'Location', value: 'Lagos, Nigeria · Available worldwide' },
     ],
     sections: [
@@ -250,7 +251,7 @@ export const site = {
       },
       {
         claim: 'Earn trust before you ask for anything.',
-        text: 'Before asking homeowners or business owners to book a site survey on Dremcell, the interactive solar load calculator lets them size their own appliances, test blackout runtime and sanity-check quotes — so the enquiry step feels earned.',
+        text: 'Before asking homeowners or business owners to book a site survey on Dremcell, the interactive solar load calculator lets them size their own appliances, test blackout runtime and sanity-check quotes, so the enquiry step feels earned.',
         project: 'dremcell',
       },
     ],
@@ -276,7 +277,7 @@ const projectSource = [
     years: '2026',
     status: 'Live',
     title: 'A website that makes a new product studio feel like a safe bet',
-    summary: 'Nemvol builds websites and mobile apps for founders, with a working product in 8–12 weeks and full code ownership. I built the frontend of its website: a cinematic hero, a scroll-led story of founder pain points, a showcase of real products and an enquiry flow that does half the briefing.',
+    summary: 'Nemvol builds websites and mobile apps for founders, with a working product in 8–12 weeks and full code ownership. I built the frontend of its website: the hero, a scroll-led story of founder pain points, a showcase of real products and an enquiry flow that does half the briefing.',
     stats: [
       { value: '8–12 wks', label: 'Delivery promise, made obvious' },
       { value: '5', label: 'Live products showcased' },
@@ -307,6 +308,13 @@ const projectSource = [
             ],
             image: '/img/nemvol/home-hero.jpg',
             imageAlt: 'Nemvol home page hero on a dark background with a blue light streak',
+          },
+          {
+            label: 'The decision',
+            heading: 'Name the failure before the services',
+            paragraphs: [
+              'I did not open with a services menu. Founders who have already been burned need to recognise the failure first. The home page names three of those failures and brings one into focus at a time. The four services come after that, each with its timeframe before the description.',
+            ],
           },
           {
             label: 'Structure',
@@ -404,6 +412,13 @@ const projectSource = [
             image: '/img/darafort/home-how-it-works.jpg',
             imageAlt: '“The problem today” section with three numbered challenges',
           },
+          {
+            label: 'The decision',
+            heading: 'Show the rate, and still qualify the unusual job',
+            paragraphs: [
+              'I did not hide the price behind a demo request. A destination and a truck size return a rate on the page, which is enough for a standard lane. The contact form still asks for origin, monthly volume and cargo type, so a job that does not fit those corridors reaches sales with the facts they need.',
+            ],
+          },
         ],
       },
       {
@@ -458,10 +473,10 @@ const projectSource = [
     years: '2026',
     status: 'Live',
     title: 'Explaining solar cold-chain infrastructure so buyers and partners trust it fast',
-    summary: 'Dara Climate Technologies pairs off-grid solar refrigeration, electric refrigerated transit and live IoT telemetry under DaraOS. I designed and built its two-part climate site — Technology and Infrastructure — turning a complex hardware-plus-software network into a clear story with live hub visuals and measurable climate impact.',
+    summary: 'Dara Climate Technologies pairs off-grid solar refrigeration, electric refrigerated transit and live IoT telemetry under DaraOS. I designed and built its two-part climate site, Technology and Infrastructure, so buyers and partners can follow a hardware-and-software network without a sales deck.',
     stats: [
-      { value: '99%', label: 'Optimal temperature reliability across climate hubs' },
-      { value: '5+', label: 'Mission-critical industries served across Africa' },
+      { value: '2', label: 'Sites in one system: Technology and Infrastructure' },
+      { value: '6', label: 'DaraOS modules explained on one screen' },
     ],
     base: '#08142b',
     glow: '#0056b8',
@@ -485,7 +500,7 @@ const projectSource = [
             heading: 'Building Africa’s climate-smart cold chain',
             paragraphs: [
               'Darafort’s climate division replaces diesel-heavy cold rooms and fragmented transport with off-grid solar refrigeration, electric refrigerated mobility and continuous IoT telemetry under DaraOS.',
-              'The hero opens with an atmospheric sky backdrop, a floating glass navigation pill separating Technology and Infrastructure, and two direct actions: ship cargo immediately or explore the operating system.',
+              'Two kinds of visitor land here: shippers who want to move cargo now, and partners evaluating the technology. The hero gives each one their own button, one to ship cargo and one to explore the operating system, so neither has to read the other’s story first.',
             ],
             image: '/img/darafort-climate/home-hero.jpg',
             imageAlt: 'Darafort Climate home page hero: “Building Africa’s Climate-Smart Cold Chain.”',
@@ -494,7 +509,7 @@ const projectSource = [
             label: 'Problem & shift',
             heading: 'Fragmented operations vs. unified intelligence',
             paragraphs: [
-              'Before pitching features, the page diagrams the operational gap side by side: disconnected cooling, transport and monitoring on the left contrasted against one unified intelligence layer on the right.',
+              'Before any features, the page shows the gap side by side: cooling, transport and monitoring running as three separate systems on the left, and as one connected layer on the right. Buyers see their current setup before they see the product.',
             ],
             image: '/img/darafort-climate/home-problem-solution.jpg',
             imageAlt: 'Side-by-side diagram contrasting Fragmented Operations with Unified Intelligence',
@@ -503,7 +518,7 @@ const projectSource = [
             label: 'Core pillars',
             heading: 'Move temperature-sensitive products smarter',
             paragraphs: [
-              'A deep royal-blue showcase breaks the hardware and software stack into three scannable pillars — Solar Cooling, Real-Time Visibility and Zero-Emission Transit — each paired with emerald status indicators and clear outcomes.',
+              'The stack is split into three pillars, Solar Cooling, Real-Time Visibility and Zero-Emission Transit, each with one clear outcome, so a buyer can scan the whole offer in a few seconds.',
             ],
             image: '/img/darafort-climate/home-pillars.jpg',
             imageAlt: 'Three frosted pillars for Solar Cooling, Real-Time Visibility and Zero-Emission Transit',
@@ -518,7 +533,7 @@ const projectSource = [
             label: 'DaraOS',
             heading: 'The intelligence connecting everything',
             paragraphs: [
-              'Six modular capability cards present the DaraOS orchestration layer at a glance: Booking & Dispatch, IoT Monitoring, Route Optimisation, Cold Storage Management, Data & Analytics and Fleet Integration.',
+              'Six cards cover what the software does: booking and dispatch, IoT monitoring, route optimisation, cold storage management, data and analytics, and fleet integration. One grid answers “what does DaraOS actually do?” without a demo.',
             ],
             image: '/img/darafort-climate/home-daraos.jpg',
             imageAlt: 'DaraOS six-card platform intelligence grid on royal blue',
@@ -527,7 +542,7 @@ const projectSource = [
             label: 'Industries',
             heading: 'Built for what can’t afford to fail',
             paragraphs: [
-              'An editorial photography bento highlights the five sectors relying on unbroken cold chains — pharmaceuticals, food and agriculture, FMCG, hospitality and distributors — anchored by a four-column proof strip.',
+              'Each of the five sectors that depend on an unbroken cold chain gets its own photo: pharmaceuticals, food and agriculture, FMCG, hospitality and distributors. Four headline figures sit underneath, so a buyer finds their industry and the proof in one place.',
             ],
             image: '/img/darafort-climate/home-industries.jpg',
             imageAlt: 'Target industries photography grid and four headline metrics',
@@ -536,7 +551,7 @@ const projectSource = [
             label: 'Climate hubs',
             heading: 'Live hub operations shown as interface',
             paragraphs: [
-              'On the Infrastructure page, a high-contrast bento turns operational promises into tangible UI: live cold-room telemetry feeds (CAM-01 · Lagos Cold Hub at +3.8°C), a 99% optimal temperature reliability gauge, instant cold dispatch and real-time impact analytics.',
+              'The Infrastructure page shows hub operations as interface instead of claims: a live cold-room feed from the Lagos hub, a temperature-reliability gauge, cold dispatch and impact figures, built in code so they read like the real product.',
             ],
             image: '/img/darafort-climate/infrastructure-hub.jpg',
             imageAlt: 'Climate Hub Operations bento UI with telemetry feed and 99% optimal temperature gauge',
@@ -545,7 +560,7 @@ const projectSource = [
             label: 'Impact',
             heading: 'Turning commercial activity into climate impact',
             paragraphs: [
-              'The closing metrics section translates every shipment into auditable environmental outcomes: 100% cargo integrity maintained, on-site solar energy consumed, electric kilometres driven, diesel displaced and temperature excursions prevented.',
+              'The page ends by turning shipments into environmental figures: cargo kept intact, solar energy used on site, electric kilometres driven, diesel displaced and temperature excursions prevented. Partners and funders get the numbers they report on.',
             ],
             image: '/img/darafort-climate/infrastructure-impact.jpg',
             imageAlt: 'Measurable climate impact cards showing cargo integrity, solar energy and diesel displaced',
@@ -660,10 +675,10 @@ const projectSource = [
     isPreview: true,
     title: 'Turning solar sizing in Nigeria from guesswork into an honest interactive tool',
     seoDescription: 'Dremcell case study: solar installation website and interactive appliance load calculator designed and built for Nigerian homes and businesses.',
-    summary: 'Dremcell designs and installs solar, inverter and battery systems across Lagos, Ogun, Oyo and Abuja. I designed and built its website and flagship solar load calculator — letting homeowners and businesses pick their appliances, check real battery runtime, export a PDF spec sheet and book a free site survey on WhatsApp.',
+    summary: 'Dremcell designs and installs solar, inverter and battery systems across Lagos, Ogun, Oyo and Abuja. I designed and built its website and its solar load calculator, where homeowners and businesses pick their appliances, check how long the battery lasts at night, download a PDF spec sheet and book a free site survey on WhatsApp.',
     stats: [
-      { value: '300+', label: 'Installations highlighted across 4 Nigerian states' },
-      { value: '36 + FCT', label: 'States modelled in the live solar load calculator' },
+      { value: '1 min', label: 'To request a site survey on WhatsApp' },
+      { value: '36 + FCT', label: 'States with their own sun hours in the calculator' },
     ],
     base: '#0b241b',
     glow: '#2f8f5b',
@@ -687,7 +702,7 @@ const projectSource = [
             heading: 'Steady power without generator noise or fuel bills',
             paragraphs: [
               'Most Nigerian homeowners and shop owners looking into solar have heard two conflicting stories: systems that cost millions, or cheap inverter setups that die halfway through the night. Dremcell’s pitch is honest sizing by one in-house engineering team across Lagos, Ogun, Oyo and Abuja.',
-              'The hero states that plainly — “Steady power for your home and business” — paired with a direct path to book a free site survey, chat on WhatsApp, or calculate your own load first, anchored by a 300+ installations proof card.',
+              'The hero says it plainly, “Steady power for your home and business”, and offers three next steps: book a free site survey, chat on WhatsApp, or calculate your own load first.',
             ],
             image: '/img/dremcell/home-hero.jpg',
             imageAlt: 'Dremcell home page hero: “Steady power for your home and business.” over rooftop solar panels',
@@ -703,8 +718,8 @@ const projectSource = [
             label: 'The case for solar',
             heading: 'Comparing real monthly fuel spend, not vague promises',
             paragraphs: [
-              'Right below a hardware trust strip (Tier-1 Mono PERC panels, lithium and tubular batteries, pure sine-wave inverters and a 12-month workmanship warranty), a three-card bento frames solar around Nigerian power realities.',
-              'Instead of abstract eco claims, a dark-forest spend card compares typical monthly energy costs for a 3-bedroom home in Lagos: ₦180,000 on a petrol generator versus ₦120,000 on grid-plus-generator versus ₦0 fuel on Dremcell solar.',
+              'Under the hero, a strip lists the hardware and the 12-month workmanship warranty. Then three cards make the case for solar in Nigerian terms instead of eco slogans.',
+              'One card compares monthly energy spend for a 3-bedroom home in Lagos: ₦180,000 on a petrol generator, ₦120,000 on grid plus generator, and ₦0 on fuel with solar.',
             ],
             image: '/img/dremcell/home-why-solar.jpg',
             imageAlt: 'Hardware warranty strip and “Why go solar” bento with monthly fuel spend comparison',
@@ -713,7 +728,7 @@ const projectSource = [
             label: 'Services',
             heading: 'Four clear services from first panel to maintenance',
             paragraphs: [
-              'Home Solar Installation, Solar for Shops & Offices, Inverter & Battery Systems, and Maintenance & Repairs sit in a numbered editorial list beside real on-site technician photography, so buyers immediately see whether their property or existing setup fits.',
+              'Home solar, solar for shops and offices, inverter and battery systems, and maintenance and repairs sit in a numbered list next to photos of the team on site, so a visitor sees quickly whether their property or their existing setup fits.',
             ],
             image: '/img/dremcell/home-services.jpg',
             imageAlt: 'Two-column Services section listing Home Solar, Shops & Offices, Inverters and Maintenance',
@@ -728,8 +743,8 @@ const projectSource = [
             label: 'Load calculator',
             heading: 'Size your system or sanity-check an existing quote',
             paragraphs: [
-              'The flagship /calculator page turns complex electrical sizing into an interactive tool anyone can use. Visitors start from one-tap Nigerian property presets (Small flat, 3-bedroom home, Shop / office) or add appliances across seven categories, complete with compressor duty cycles and state-by-state sun hours across all 36 states and Abuja.',
-              'A live sticky panel updates the recommended inverter kVA, running-load percentage, lithium or tubular battery capacity, 550W panel array and estimated night runtime — with dual modes (“Size for me” and “Check a quote”), shareable links, a downloadable PDF spec sheet and one-tap WhatsApp handoff.',
+              'The calculator page turns electrical sizing into something anyone can do. Visitors start from a preset (small flat, 3-bedroom home, shop or office) or add appliances from seven categories. The maths accounts for how often fridges and air conditioners actually run, and for the sun hours in each state.',
+              'A panel beside the list updates as they go: inverter size, battery capacity, number of panels and how long the power lasts at night. “Size for me” builds a system; “Check a quote” tests one a buyer has already been offered. Results can be shared as a link, saved as a PDF or sent on WhatsApp.',
             ],
             image: '/img/dremcell/calculator.jpg',
             imageAlt: 'Interactive Dremcell solar load calculator showing appliance steppers and live 1.5 kVA setup recommendation',
@@ -738,7 +753,7 @@ const projectSource = [
             label: 'Recent work',
             heading: 'Real installations across Lagos, Ogun and Abuja',
             paragraphs: [
-              'On the About page, recent builds are shown with exact system capacities and locations — a 5kVA home system in Lekki, a lithium upgrade in Ikeja GRA, an estate backup system in Gwarinpa and rewiring work in Abeokuta — proving the team handles both fresh installs and rescues.',
+              'The About page lists recent jobs with system sizes and places: a 5kVA home system in Lekki, a lithium upgrade in Ikeja GRA, estate backup in Gwarinpa and rewiring in Abeokuta. It shows the team handles repairs and upgrades, not only new installs.',
             ],
             image: '/img/dremcell/about-installations.jpg',
             imageAlt: 'Recent installations grid showing systems in Lekki, Ikeja GRA, Gwarinpa and Abeokuta',
@@ -747,7 +762,7 @@ const projectSource = [
             label: 'Client proof',
             heading: 'Specific outcomes from homeowners and business owners',
             paragraphs: [
-              'Three client stories cover the buyers who worry most about downtime: a Lekki homeowner four months without buying petrol, an Ikeja pharmacy keeping vaccine and medicine fridges cold overnight, and an Abuja homeowner highlighting upfront load clarity and post-install check-ups.',
+              'Three client stories speak to the buyers most worried about downtime: a Lekki homeowner who has not bought petrol in four months, an Ikeja pharmacy keeping medicine fridges cold overnight, and an Abuja homeowner who valued knowing the load before paying.',
             ],
             image: '/img/dremcell/home-testimonials.jpg',
             imageAlt: 'Dark-forest client testimonials section featuring homeowners and an Ikeja pharmacy owner',
@@ -756,7 +771,7 @@ const projectSource = [
             label: 'Booking flow',
             heading: 'A one-minute survey request built around WhatsApp',
             paragraphs: [
-              'Nigerian solar buyers close deals on WhatsApp and phone calls, not slow email threads. The /contact survey form captures name, phone, area or estate, property type and preferred visit window, outlines the three-step follow-up process on the right, and compiles the request directly into WhatsApp for same-day confirmation.',
+              'Solar buyers in Nigeria close on WhatsApp and phone calls, not email. The survey form asks for name, phone, area, property type and a visit window, shows what happens next, and sends the request straight to WhatsApp.',
             ],
             image: '/img/dremcell/contact-survey.jpg',
             imageAlt: 'Free site survey booking form paired with a three-step “What happens next” guide',
