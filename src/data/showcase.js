@@ -65,6 +65,24 @@ export const showcaseTree = [
       { label: 'Measurable impact', raw: '/img/darafort-climate/infrastructure-impact.jpg' },
     ],
   },
+  {
+    id: 'dremcell',
+    title: bySlug.dremcell?.company || 'Dremcell',
+    sector: bySlug.dremcell?.sector || 'Solar energy & clean tech',
+    summary: 'Solar installation website, 36-state appliance load calculator, PDF spec export and WhatsApp survey flow.',
+    accent: '#65c941',
+    to: '/projects/dremcell',
+    cover: small('/img/dremcell/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/dremcell/home-hero.jpg' },
+      { label: 'Why go solar & fuel spend', raw: '/img/dremcell/home-why-solar.jpg' },
+      { label: 'Core solar services', raw: '/img/dremcell/home-services.jpg' },
+      { label: 'Interactive load calculator', raw: '/img/dremcell/calculator.jpg' },
+      { label: 'Recent installations', raw: '/img/dremcell/about-installations.jpg' },
+      { label: 'Client stories', raw: '/img/dremcell/home-testimonials.jpg' },
+      { label: 'Site survey booking', raw: '/img/dremcell/contact-survey.jpg' },
+    ],
+  },
   /* {
     id: 'brdgr',
     title: bySlug.brdgr?.company || 'Brdgr',
@@ -136,4 +154,11 @@ export const showcaseTree = [
     label: s.label,
     image: full(s.raw),
   })),
-}))
+})).sort((a, b) => {
+  const order = ['darafort', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol', 'brdgr', 'blynqe', 'billafrique']
+  const rank = (id) => {
+    const i = order.indexOf(id)
+    return i === -1 ? order.length : i
+  }
+  return rank(a.id) - rank(b.id)
+})

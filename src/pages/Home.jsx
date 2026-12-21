@@ -73,10 +73,12 @@ function Hero() {
     const measure = () => {
       const cs = getComputedStyle(el)
       const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)
-      const sizes = [...el.querySelectorAll('[data-word]')].map((w) => {
+        const cap = Math.max(52, vp.h * 0.092)
+        const sizes = [...el.querySelectorAll('[data-word]')].map((w) => {
         const ls = w.querySelectorAll('.l')
         const width = ls[ls.length - 1].getBoundingClientRect().right - ls[0].getBoundingClientRect().left
-        return (parseFloat(getComputedStyle(w).fontSize) * avail * 0.995) / width
+        const fitted = (parseFloat(getComputedStyle(w).fontSize) * avail * 0.995) / width
+        return Math.min(fitted, cap)
       })
       if (sizes.every((x) => x > 0 && Number.isFinite(x))) setFitSizes(sizes)
     }
@@ -84,13 +86,13 @@ function Hero() {
     document.fonts.ready.then(() => alive && measure())
     window.addEventListener('resize', measure)
     return () => { alive = false; window.removeEventListener('resize', measure) }
-  }, [desktop, name, vp.w])
+  }, [desktop, name, vp.w, vp.h])
 
   const strap = Math.round(Math.min(Math.max(vp.h * 0.15, 90), 170))
   const bw = Math.round(Math.min(Math.max(vp.w * 0.17, 250), 300))
 
   return (
-    <section id="hero" aria-label="Introduction" className="relative isolate flex h-[100svh] min-h-[620px] flex-col overflow-hidden md:min-h-[680px]">
+    <section id="hero" aria-label="Introduction" className="relative isolate flex min-h-[100svh] flex-col overflow-x-clip md:h-[100svh] md:min-h-[680px] md:overflow-hidden">
       {/* Desktop: badge hangs on a long lanyard from the top, right of centre */}
       {desktop && <Badge strap={strap} width={bw} className="absolute left-[72%] top-0 z-[6] -translate-x-1/2" />}
 
@@ -150,8 +152,8 @@ function Hero() {
 
       {/* Mobile: the card on its own, no lanyard */}
       {!desktop && (
-        <div className={`relative -mb-8 flex min-h-0 flex-1 justify-center pt-2 ${gutter}`}>
-          <Badge noStrap strap={0} width={262} scale={0.54} tilt={-4} className="relative z-[6]" />
+        <div className={`relative flex min-h-0 flex-1 items-center justify-center py-4 ${gutter}`}>
+          <Badge noStrap strap={0} width={262} scale={0.48} tilt={-4} className="relative z-[6]" />
         </div>
       )}
 
@@ -165,7 +167,7 @@ function Hero() {
           fontVariationSettings: "'opsz' 96",
           fontSize: desktop
             ? `min(19.5vw, ${Math.floor(215 / name.length)}vw)`
-            : `min(38vw, ${Math.floor(146 / Math.max(...words.map((w) => w.length)))}vw)`,
+            : 'min(18vw, 10.5vh)',
         }}
       >
         {words.map((w, wi) => (
@@ -267,7 +269,7 @@ function Cases() {
         <SectionTitle lines={['Selected', 'work']} count={String(projects.length).padStart(2, '0')} />
         <div className="reveal max-w-[300px] pb-[.6em]" style={{ '--d': '.25s' }}>
           <p className="m-0 text-base leading-[1.45] text-dim">
-            {projects.length} projects, from a product studio to logistics and B2B software.
+            {projects.length} projects across logistics, energy and fintech. Open one for the decision, not only the screens.
           </p>
           <Link
             to="/projects"

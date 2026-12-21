@@ -33,14 +33,14 @@ export const site = {
     claim: ['I design products', 'people can’t afford', 'to get wrong.'],
     // Proof links under the claim (each opens a case study)
     proof: [
-      { label: 'Nemvol, product studio', project: 'nemvol' },
-      { label: 'Darafort, cold-chain logistics', project: 'darafort' },
+      { label: 'Darafort, freight rate on the page', project: 'darafort' },
+      { label: 'Dremcell, solar load calculator', project: 'dremcell' },
+      { label: 'Zuwa, bills and escrow', project: 'zuwa' },
       { label: 'Darafort Climate, clean cold-chain infra', project: 'darafort-climate' },
-      // { label: 'Brdgr, partnership platform', project: 'brdgr' },
-      { label: 'Zuwa, bills & escrow app', project: 'zuwa' },
+      { label: 'Nemvol, product studio', project: 'nemvol' },
     ],
     // Short intro (shown on phones under the claim)
-    more: '5+ years designing and building web apps and platforms. Now building at',
+    more: 'Designing and building since 2020. Now building at',
     moreLink: { label: 'Nemvol', project: 'nemvol' },
   },
 
@@ -118,24 +118,22 @@ export const site = {
 
   // Words light up one by one as you scroll
   statement:
-    'I design and build fast, clear websites for businesses with something complicated to explain: a product studio, a cold-chain logistics network and a B2B partnership platform.',
+    'I design the screens and ship the code for businesses where a confusing step costs money: a freight quote, a solar system, a payment, or the decision to hire someone.',
 
   capabilities: [
-    'Product strategy', 'Design systems', 'UX and UI design', 'Prototyping',
-    'User research', 'Data visualisation', 'Mobile apps', 'Web design',
-    'Information architecture', 'Design engineering (HTML, CSS, React)',
+    'UX and UI design', 'Information architecture', 'Prototyping',
+    'Design systems', 'Web design', 'Design engineering (HTML, CSS, React)',
   ],
   techStack: [
-    'Next.js', 'React', 'TypeScript', 'Node.js', 'Tailwind CSS',
-    'Figma', 'Three.js', 'PostgreSQL', 'MongoDB', 'Vercel',
+    'React', 'Vite', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Figma', 'Vercel',
   ],
   deliveryProof: [
-    { metric: '8–12 wks', source: 'Nemvol · Product Studio', detail: 'Weekly working demos, production web builds and 100% client code ownership.' },
-    { metric: '36 states', source: 'Darafort · Cold-Chain Logistics', detail: 'Instant freight-rate calculator, DaraOS platform UI and enterprise lead qualification.' },
-    { metric: '99% temp', source: 'Darafort Climate · Clean Infra', detail: 'Two-part solar cooling and electric transit showcase with live hub telemetry UI.' },
+    { metric: 'Rate on the page', source: 'Darafort · Cold chain', detail: 'A destination and a truck size return a freight rate before anyone talks to sales.' },
+    { metric: 'Size it first', source: 'Dremcell · Solar', detail: 'A buyer tests appliance load and night runtime before booking a site survey.' },
+    { metric: 'Doubt, then brief', source: 'Nemvol · Product studio', detail: 'The page answers the objections founders usually save for a sales call, then asks for the brief.' },
   ],
   howIWork:
-    'I work best close to engineering, with direct access to user data. I’m in sprint planning, reading the analytics, and making trade-off calls with PMs. My best work came from owning a product over time, not one-off handoffs.',
+    'I design the key screens first, then build them. You get a working preview on your own phone before the rest of the site exists. Scope, timeline and price are written down before I start, and you own the design and the code when it’s paid for.',
   mentoringText:
     'I mentor early-career designers through portfolio reviews, mock interviews and career sessions, and run workshops for design students.',
 
@@ -145,7 +143,7 @@ export const site = {
     linkedin: { label: 'linkedin.com/in/devhubfusionx', href: 'https://www.linkedin.com/in/devhubfusionx' },
     github: { label: 'github.com/DevHubFusionX', href: 'https://github.com/DevHubFusionX' },
     summary:
-      'Product designer and full-stack developer with 5+ years and 20+ projects shipped, based in Lagos and working with clients worldwide. I design and build fast web apps, business platforms and automated workflows with React, Next.js, Node.js and TypeScript, from the first screen to the production launch.',
+      'Product designer and full-stack developer based in Lagos, working with clients worldwide since 2020. I design the screens and ship the code for products where a confusing step costs money: freight quotes, solar sizing, payments and the decision to hire. React, Next.js, Node.js and TypeScript, from the first screen to launch.',
     experience: [
       {
         company: 'Nemvol', domain: 'nemvol.com', role: 'Web Designer & Developer', dates: 'Present',
@@ -174,6 +172,15 @@ export const site = {
         ],
       },
       {
+        company: 'Dremcell', domain: 'dremcell.vercel.app', role: 'Web Designer & Developer (client project)', dates: '2026',
+        meta: 'Lagos · Solar, inverter and lithium battery installation company across Lagos, Ogun, Oyo and Abuja.',
+        bullets: [
+          'Designed and built the website: story-led home page, petrol-vs-solar monthly spend comparison, service pages and recent installations showcase.',
+          'Built the interactive solar load & quote calculator across all 36 Nigerian states + FCT, with live runtime estimates, shareable links and PDF spec sheet export.',
+          'Built the one-minute WhatsApp site-survey booking flow.',
+        ],
+      },
+      {
         company: 'Zuwa', domain: 'zuwauy.vercel.app', role: 'Web Designer & Developer', dates: '2026',
         meta: 'Nigerian fintech app for bill payments, a personal wallet and escrow-protected shopping. Pre-launch.',
         bullets: [
@@ -199,9 +206,9 @@ export const site = {
     statement: 'I make complex software feel simple to use.',
     lead: 'I care about the moment someone opens a product and immediately understands what to do next.',
     facts: [
-      { label: 'Experience', value: '5+ years · 20+ projects shipped' },
-      { label: 'Focus', value: 'Product design & full-stack development' },
-      { label: 'Industries', value: 'Logistics, fintech, B2B software' },
+      { label: 'Experience', value: 'Since 2020 · design and front-end build' },
+      { label: 'Focus', value: 'Screens and the code that ships them' },
+      { label: 'Industries', value: 'Logistics, energy, fintech' },
       { label: 'Location', value: 'Lagos, Nigeria · Available worldwide' },
     ],
     sections: [
@@ -224,6 +231,16 @@ export const site = {
     beliefsIntro: 'Each of these changed a decision I made, and each one paid off.',
     beliefs: [
       {
+        claim: 'Earn trust before you ask for anything.',
+        text: 'Before asking homeowners or business owners to book a site survey on Dremcell, the interactive solar load calculator lets them size their own appliances, test blackout runtime and sanity-check quotes — so the enquiry step feels earned.',
+        project: 'dremcell',
+      },
+      {
+        claim: 'A design system is a way of working, not a Figma file.',
+        text: 'Across Darafort’s cold-chain logistics site and Darafort Climate’s Technology and Infrastructure pages, shared tokens and components kept freight calculators, DaraOS previews and impact pages consistent as scope grew.',
+        project: 'darafort',
+      },
+      {
         claim: 'Complexity can’t always be removed. It has to be organised.',
         text: 'Founders arrive at Nemvol carrying agency burnout and half-formed scopes. Organising the site into pain points, four timed services, live product proofs and a guided brief turned a noisy pitch into a clear sequence.',
         project: 'nemvol',
@@ -233,20 +250,11 @@ export const site = {
         text: 'Instead of writing generic studio copy for Nemvol, every section answers the exact doubts founders raise before signing: delivery speed (8–12 weeks), weekly demos and 100% code ownership.',
         project: 'nemvol',
       },
-      {
-        claim: 'A design system is a way of working, not a Figma file.',
-        text: 'Across Darafort’s cold-chain logistics site and Darafort Climate’s Technology and Infrastructure pages, shared tokens and components kept freight calculators, DaraOS previews and impact pages consistent as scope grew.',
-        project: 'darafort',
-      },
-      {
-        claim: 'Earn trust before you ask for anything.',
-        text: 'Brdgr asks companies and affiliates to run real payouts on a new platform. Walking visitors through signed terms, masked contacts and auditable ledger states before asking for a demo made the conversion step feel earned.',
-        project: 'brdgr',
-      },
     ],
     timeline: [
       { company: 'Nemvol', role: 'Web Designer & Developer', dates: 'Present', place: 'Nigeria', text: 'Fast, responsive web apps, interactive UI components and design-system work, including the studio’s own website.', project: 'nemvol' },
       { company: 'Darafort', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Lagos', text: 'Designed and built the website, freight-rate calculator and DaraOS platform pages.', project: 'darafort' },
+      { company: 'Dremcell', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Lagos', text: 'Designed and built the solar installation website, interactive 36-state appliance load calculator and WhatsApp site-survey flow.', project: 'dremcell' },
       { company: 'Brdgr', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Remote', text: 'Designed and built the website for a B2B partnership platform, including the demo request and partner waitlist.' /* , project: 'brdgr' */ },
       { company: 'Zuwa', role: 'Web Designer & Developer', dates: '2026', place: 'Remote', text: 'Designed and built the launch website for a fintech app: bills, a personal wallet and escrow-protected shopping.', project: 'zuwa' },
       { company: 'Independent (DevHubFusionX)', role: 'Freelance Designer & Developer', dates: '2020 – Present', place: 'Remote', text: 'Websites and product work for small businesses.' },
@@ -256,7 +264,7 @@ export const site = {
 
 // Case studies. `base` = dark panel colour, `glow` = soft light behind the screenshot,
 // `accent` = colour used for labels on the case study page.
-export const projects = [
+const projectSource = [
   {
     slug: 'nemvol',
     company: 'Nemvol',
@@ -296,6 +304,13 @@ export const projects = [
             ],
             image: '/img/nemvol/home-hero.jpg',
             imageAlt: 'Nemvol home page hero on a dark background with a blue light streak',
+          },
+          {
+            label: 'The decision',
+            heading: 'Name the failure before the services',
+            paragraphs: [
+              'I did not open with a services menu. Founders who have already been burned need to recognise the failure first. The home page names three of those failures and brings one into focus at a time. The four services come after that, each with its timeframe before the description.',
+            ],
           },
           {
             label: 'Structure',
@@ -392,6 +407,13 @@ export const projects = [
             ],
             image: '/img/darafort/home-how-it-works.jpg',
             imageAlt: '“The problem today” section with three numbered challenges',
+          },
+          {
+            label: 'The decision',
+            heading: 'Show the rate, and still qualify the unusual job',
+            paragraphs: [
+              'I did not hide the price behind a demo request. A destination and a truck size return a rate on the page, which is enough for a standard lane. The contact form still asks for origin, monthly volume and cargo type, so a job that does not fit those corridors reaches sales with the facts they need.',
+            ],
           },
         ],
       },
@@ -640,6 +662,121 @@ export const projects = [
     ],
   }, */
   {
+    slug: 'dremcell',
+    company: 'Dremcell',
+    role: 'Web designer & developer',
+    sector: 'Solar energy & clean tech',
+    years: '2026',
+    status: 'Live · Preview',
+    isPreview: true,
+    title: 'Turning solar sizing in Nigeria from guesswork into an honest interactive tool',
+    seoDescription: 'Dremcell case study: solar installation website and interactive appliance load calculator designed and built for Nigerian homes and businesses.',
+    summary: 'Dremcell designs and installs solar, inverter and battery systems across Lagos, Ogun, Oyo and Abuja. I designed and built its website and flagship solar load calculator — letting homeowners and businesses pick their appliances, check real battery runtime, export a PDF spec sheet and book a free site survey on WhatsApp.',
+    stats: [
+      { value: '300+', label: 'Installations highlighted across 4 Nigerian states' },
+      { value: '36 + FCT', label: 'States modelled in the live solar load calculator' },
+    ],
+    base: '#0b241b',
+    glow: '#2f8f5b',
+    accent: '#2f8f5b',
+    image: '/img/dremcell/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://dremcell.vercel.app',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Client', value: 'Dremcell, Lagos' },
+      { label: 'Built with', value: 'React, Vite, Tailwind CSS' },
+      { label: 'Scope', value: 'Website, solar load calculator, PDF export & WhatsApp survey flow' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Making solar easy to understand before an engineer visits',
+        sections: [
+          {
+            label: 'The business',
+            heading: 'Steady power without generator noise or fuel bills',
+            paragraphs: [
+              'Most Nigerian homeowners and shop owners looking into solar have heard two conflicting stories: systems that cost millions, or cheap inverter setups that die halfway through the night. Dremcell’s pitch is honest sizing by one in-house engineering team across Lagos, Ogun, Oyo and Abuja.',
+              'The hero states that plainly — “Steady power for your home and business” — paired with a direct path to book a free site survey, chat on WhatsApp, or calculate your own load first, anchored by a 300+ installations proof card.',
+            ],
+            image: '/img/dremcell/home-hero.jpg',
+            imageAlt: 'Dremcell home page hero: “Steady power for your home and business.” over rooftop solar panels',
+          },
+          {
+            label: 'The decision',
+            heading: 'Let them size it before anyone visits the house',
+            paragraphs: [
+              'The hero could have led with “book a survey” alone. Buyers here have already heard two stories: systems that cost millions, and cheap inverters that die in the night. I put the calculator next to the survey ask, and again on its own page, so they can see a runtime before they let someone in. The WhatsApp form comes after, with the area, the property type and a visit window.',
+            ],
+          },
+          {
+            label: 'The case for solar',
+            heading: 'Comparing real monthly fuel spend, not vague promises',
+            paragraphs: [
+              'Right below a hardware trust strip (Tier-1 Mono PERC panels, lithium and tubular batteries, pure sine-wave inverters and a 12-month workmanship warranty), a three-card bento frames solar around Nigerian power realities.',
+              'Instead of abstract eco claims, a dark-forest spend card compares typical monthly energy costs for a 3-bedroom home in Lagos: ₦180,000 on a petrol generator versus ₦120,000 on grid-plus-generator versus ₦0 fuel on Dremcell solar.',
+            ],
+            image: '/img/dremcell/home-why-solar.jpg',
+            imageAlt: 'Hardware warranty strip and “Why go solar” bento with monthly fuel spend comparison',
+          },
+          {
+            label: 'Services',
+            heading: 'Four clear services from first panel to maintenance',
+            paragraphs: [
+              'Home Solar Installation, Solar for Shops & Offices, Inverter & Battery Systems, and Maintenance & Repairs sit in a numbered editorial list beside real on-site technician photography, so buyers immediately see whether their property or existing setup fits.',
+            ],
+            image: '/img/dremcell/home-services.jpg',
+            imageAlt: 'Two-column Services section listing Home Solar, Shops & Offices, Inverters and Maintenance',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'From self-serve load sizing to a booked site survey',
+        sections: [
+          {
+            label: 'Load calculator',
+            heading: 'Size your system or sanity-check an existing quote',
+            paragraphs: [
+              'The flagship /calculator page turns complex electrical sizing into an interactive tool anyone can use. Visitors start from one-tap Nigerian property presets (Small flat, 3-bedroom home, Shop / office) or add appliances across seven categories, complete with compressor duty cycles and state-by-state sun hours across all 36 states and Abuja.',
+              'A live sticky panel updates the recommended inverter kVA, running-load percentage, lithium or tubular battery capacity, 550W panel array and estimated night runtime — with dual modes (“Size for me” and “Check a quote”), shareable links, a downloadable PDF spec sheet and one-tap WhatsApp handoff.',
+            ],
+            image: '/img/dremcell/calculator.jpg',
+            imageAlt: 'Interactive Dremcell solar load calculator showing appliance steppers and live 1.5 kVA setup recommendation',
+          },
+          {
+            label: 'Recent work',
+            heading: 'Real installations across Lagos, Ogun and Abuja',
+            paragraphs: [
+              'On the About page, recent builds are shown with exact system capacities and locations — a 5kVA home system in Lekki, a lithium upgrade in Ikeja GRA, an estate backup system in Gwarinpa and rewiring work in Abeokuta — proving the team handles both fresh installs and rescues.',
+            ],
+            image: '/img/dremcell/about-installations.jpg',
+            imageAlt: 'Recent installations grid showing systems in Lekki, Ikeja GRA, Gwarinpa and Abeokuta',
+          },
+          {
+            label: 'Client proof',
+            heading: 'Specific outcomes from homeowners and business owners',
+            paragraphs: [
+              'Three client stories cover the buyers who worry most about downtime: a Lekki homeowner four months without buying petrol, an Ikeja pharmacy keeping vaccine and medicine fridges cold overnight, and an Abuja homeowner highlighting upfront load clarity and post-install check-ups.',
+            ],
+            image: '/img/dremcell/home-testimonials.jpg',
+            imageAlt: 'Dark-forest client testimonials section featuring homeowners and an Ikeja pharmacy owner',
+          },
+          {
+            label: 'Booking flow',
+            heading: 'A one-minute survey request built around WhatsApp',
+            paragraphs: [
+              'Nigerian solar buyers close deals on WhatsApp and phone calls, not slow email threads. The /contact survey form captures name, phone, area or estate, property type and preferred visit window, outlines the three-step follow-up process on the right, and compiles the request directly into WhatsApp for same-day confirmation.',
+            ],
+            image: '/img/dremcell/contact-survey.jpg',
+            imageAlt: 'Free site survey booking form paired with a three-step “What happens next” guide',
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'zuwa',
     company: 'Zuwa',
     role: 'Web designer & developer',
@@ -729,13 +866,24 @@ export const projects = [
   },
 ]
 
+// Lead with the tools (a quote, a calculator), then the launch sites.
+const projectOrder = ['darafort', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol']
+export const projects = [...projectSource].sort((a, b) => {
+  const rank = (slug) => {
+    const i = projectOrder.indexOf(slug)
+    return i === -1 ? projectOrder.length : i
+  }
+  return rank(a.slug) - rank(b.slug)
+})
+
 // Websites & web apps. status: 'live', 'preview', or 'wip'
 export const websites = [
-  { name: 'Nemvol', kind: 'Product studio building founder websites & mobile apps with 8–12 week delivery.', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
   { name: 'Darafort', kind: 'Cold-chain logistics network across all 36 Nigerian states with live freight rates.', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
-  { name: 'Darafort Climate', kind: 'Solar refrigeration & electric cold-chain infrastructure powered by DaraOS.', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
-  // { name: 'Brdgr', kind: 'B2B partnership & affiliate ledger platform for vetting, contracting and payouts.', status: 'wip', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
+  { name: 'Dremcell', kind: 'Solar installation company & interactive appliance load calculator across 4 Nigerian states.', status: 'preview', href: 'https://dremcell.vercel.app', base: '#0f3a2c', image: '/img/dremcell/home-hero.jpg' },
   { name: 'Zuwa', kind: 'Nigerian fintech app for instant bill payments, personal wallets and escrow shopping.', status: 'preview', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
+  { name: 'Darafort Climate', kind: 'Solar refrigeration & electric cold-chain infrastructure powered by DaraOS.', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
+  { name: 'Nemvol', kind: 'Product studio building founder websites & mobile apps with 8–12 week delivery.', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
+  // { name: 'Brdgr', kind: 'B2B partnership & affiliate ledger platform for vetting, contracting and payouts.', status: 'wip', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
   { name: 'blynQe', kind: 'Values-based dating app built around guided onboarding, paced introductions and safe first meet-ups.', status: 'live', href: 'https://blynqe.online', base: '#2a1f2b', image: '/img/blynqe/home-hero.jpg' },
   { name: 'BillAfrique', kind: 'Nigerian utility & bill-payment hub for electricity tokens, broadband, airtime and instant meter lookup.', status: 'live', href: 'https://billafrique.com', base: '#0f3d2e', image: '/img/billafrique/home-hero.jpg' },
 ]

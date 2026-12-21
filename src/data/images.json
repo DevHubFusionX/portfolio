@@ -202,6 +202,55 @@
     "small": "/img/darafort/platform-720.webp",
     "smallWidth": 720
   },
+  "/img/dremcell/about-installations.jpg": {
+    "src": "/img/dremcell/about-installations.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/dremcell/about-installations-720.webp",
+    "smallWidth": 720
+  },
+  "/img/dremcell/calculator.jpg": {
+    "src": "/img/dremcell/calculator.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/dremcell/calculator-720.webp",
+    "smallWidth": 720
+  },
+  "/img/dremcell/contact-survey.jpg": {
+    "src": "/img/dremcell/contact-survey.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/dremcell/contact-survey-720.webp",
+    "smallWidth": 720
+  },
+  "/img/dremcell/home-hero.jpg": {
+    "src": "/img/dremcell/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/dremcell/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/dremcell/home-services.jpg": {
+    "src": "/img/dremcell/home-services.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/dremcell/home-services-720.webp",
+    "smallWidth": 720
+  },
+  "/img/dremcell/home-testimonials.jpg": {
+    "src": "/img/dremcell/home-testimonials.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/dremcell/home-testimonials-720.webp",
+    "smallWidth": 720
+  },
+  "/img/dremcell/home-why-solar.jpg": {
+    "src": "/img/dremcell/home-why-solar.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/dremcell/home-why-solar-720.webp",
+    "smallWidth": 720
+  },
   "/img/me-about.webp": {
     "src": "/img/me-about.webp",
     "width": 1100,
