@@ -17,7 +17,7 @@ export default function WebsitesGrid() {
             </span>
           </h2>
           <p className="reveal m-0 max-w-[32ch] text-base leading-[1.45] text-dim" style={{ '--d': '.15s' }}>
-            The same work, open in a new tab. The case studies above are where the decisions are.
+            Live products and previews I designed and built recently. Open one to inspect it.
           </p>
         </div>
 

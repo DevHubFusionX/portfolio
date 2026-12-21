@@ -37,6 +37,9 @@ export default function CapabilityBlocks() {
         <Block title="How I work" d={0.34}>
           <p className="m-0 max-w-[62ch] text-base leading-[1.62] text-dim">{site.howIWork}</p>
         </Block>
+        <Block title="Mentoring" d={0.46}>
+          <p className="m-0 max-w-[62ch] text-base leading-[1.62] text-dim">{site.mentoringText}</p>
+        </Block>
       </div>
     </InView>
   )

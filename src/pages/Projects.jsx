@@ -16,7 +16,7 @@ export default function Projects() {
               <span className="mask-line"><span style={{ '--d': '.08s' }}>and how I got there.</span></span>
             </h1>
             <p className="reveal m-0 mt-[1.3rem] max-w-[52ch] text-[clamp(1.05rem,1.35vw,1.16rem)] leading-[1.62] text-dim" style={{ '--d': '.15s' }}>
-              {projects.length} projects in depth. Each one opens into the problem, the decision, and the screens that shipped.
+              {projects.length} products in depth. Each one opens into the full story: the problem, the decisions, and what changed.
             </p>
           </div>
         </div>

@@ -33,14 +33,15 @@ export const site = {
     claim: ['I design products', 'people can’t afford', 'to get wrong.'],
     // Proof links under the claim (each opens a case study)
     proof: [
-      { label: 'Darafort, freight rate on the page', project: 'darafort' },
+      { label: 'Darafort, cold-chain logistics', project: 'darafort' },
       { label: 'Dremcell, solar load calculator', project: 'dremcell' },
-      { label: 'Zuwa, bills and escrow', project: 'zuwa' },
+      { label: 'Zuwa, bills & escrow app', project: 'zuwa' },
       { label: 'Darafort Climate, clean cold-chain infra', project: 'darafort-climate' },
       { label: 'Nemvol, product studio', project: 'nemvol' },
+      // { label: 'Brdgr, partnership platform', project: 'brdgr' },
     ],
     // Short intro (shown on phones under the claim)
-    more: 'Designing and building since 2020. Now building at',
+    more: '5+ years designing and building web apps and platforms. Now building at',
     moreLink: { label: 'Nemvol', project: 'nemvol' },
   },
 
@@ -118,22 +119,24 @@ export const site = {
 
   // Words light up one by one as you scroll
   statement:
-    'I design the screens and ship the code for businesses where a confusing step costs money: a freight quote, a solar system, a payment, or the decision to hire someone.',
+    'I design and build fast, clear websites for businesses with something complicated to explain: a product studio, a cold-chain logistics network and a B2B partnership platform.',
 
   capabilities: [
-    'UX and UI design', 'Information architecture', 'Prototyping',
-    'Design systems', 'Web design', 'Design engineering (HTML, CSS, React)',
+    'Product strategy', 'Design systems', 'UX and UI design', 'Prototyping',
+    'User research', 'Data visualisation', 'Mobile apps', 'Web design',
+    'Information architecture', 'Design engineering (HTML, CSS, React)',
   ],
   techStack: [
-    'React', 'Vite', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Figma', 'Vercel',
+    'Next.js', 'React', 'TypeScript', 'Node.js', 'Tailwind CSS',
+    'Figma', 'Three.js', 'PostgreSQL', 'MongoDB', 'Vercel',
   ],
   deliveryProof: [
-    { metric: 'Rate on the page', source: 'Darafort · Cold chain', detail: 'A destination and a truck size return a freight rate before anyone talks to sales.' },
-    { metric: 'Size it first', source: 'Dremcell · Solar', detail: 'A buyer tests appliance load and night runtime before booking a site survey.' },
-    { metric: 'Doubt, then brief', source: 'Nemvol · Product studio', detail: 'The page answers the objections founders usually save for a sales call, then asks for the brief.' },
+    { metric: '8–12 wks', source: 'Nemvol · Product Studio', detail: 'Weekly working demos, production web builds and 100% client code ownership.' },
+    { metric: '36 states', source: 'Darafort · Cold-Chain Logistics', detail: 'Instant freight-rate calculator, DaraOS platform UI and enterprise lead qualification.' },
+    { metric: '99% temp', source: 'Darafort Climate · Clean Infra', detail: 'Two-part solar cooling and electric transit showcase with live hub telemetry UI.' },
   ],
   howIWork:
-    'I design the key screens first, then build them. You get a working preview on your own phone before the rest of the site exists. Scope, timeline and price are written down before I start, and you own the design and the code when it’s paid for.',
+    'I work best close to engineering, with direct access to user data. I’m in sprint planning, reading the analytics, and making trade-off calls with PMs. My best work came from owning a product over time, not one-off handoffs.',
   mentoringText:
     'I mentor early-career designers through portfolio reviews, mock interviews and career sessions, and run workshops for design students.',
 
@@ -143,7 +146,7 @@ export const site = {
     linkedin: { label: 'linkedin.com/in/devhubfusionx', href: 'https://www.linkedin.com/in/devhubfusionx' },
     github: { label: 'github.com/DevHubFusionX', href: 'https://github.com/DevHubFusionX' },
     summary:
-      'Product designer and full-stack developer based in Lagos, working with clients worldwide since 2020. I design the screens and ship the code for products where a confusing step costs money: freight quotes, solar sizing, payments and the decision to hire. React, Next.js, Node.js and TypeScript, from the first screen to launch.',
+      'Product designer and full-stack developer with 5+ years and 20+ projects shipped, based in Lagos and working with clients worldwide. I design and build fast web apps, business platforms and automated workflows with React, Next.js, Node.js and TypeScript, from the first screen to the production launch.',
     experience: [
       {
         company: 'Nemvol', domain: 'nemvol.com', role: 'Web Designer & Developer', dates: 'Present',
@@ -206,9 +209,9 @@ export const site = {
     statement: 'I make complex software feel simple to use.',
     lead: 'I care about the moment someone opens a product and immediately understands what to do next.',
     facts: [
-      { label: 'Experience', value: 'Since 2020 · design and front-end build' },
-      { label: 'Focus', value: 'Screens and the code that ships them' },
-      { label: 'Industries', value: 'Logistics, energy, fintech' },
+      { label: 'Experience', value: '5+ years · 20+ projects shipped' },
+      { label: 'Focus', value: 'Product design & full-stack development' },
+      { label: 'Industries', value: 'Logistics, fintech, B2B software' },
       { label: 'Location', value: 'Lagos, Nigeria · Available worldwide' },
     ],
     sections: [
@@ -231,16 +234,6 @@ export const site = {
     beliefsIntro: 'Each of these changed a decision I made, and each one paid off.',
     beliefs: [
       {
-        claim: 'Earn trust before you ask for anything.',
-        text: 'Before asking homeowners or business owners to book a site survey on Dremcell, the interactive solar load calculator lets them size their own appliances, test blackout runtime and sanity-check quotes — so the enquiry step feels earned.',
-        project: 'dremcell',
-      },
-      {
-        claim: 'A design system is a way of working, not a Figma file.',
-        text: 'Across Darafort’s cold-chain logistics site and Darafort Climate’s Technology and Infrastructure pages, shared tokens and components kept freight calculators, DaraOS previews and impact pages consistent as scope grew.',
-        project: 'darafort',
-      },
-      {
         claim: 'Complexity can’t always be removed. It has to be organised.',
         text: 'Founders arrive at Nemvol carrying agency burnout and half-formed scopes. Organising the site into pain points, four timed services, live product proofs and a guided brief turned a noisy pitch into a clear sequence.',
         project: 'nemvol',
@@ -249,6 +242,16 @@ export const site = {
         claim: 'The support queue is a better brief than a brainstorm.',
         text: 'Instead of writing generic studio copy for Nemvol, every section answers the exact doubts founders raise before signing: delivery speed (8–12 weeks), weekly demos and 100% code ownership.',
         project: 'nemvol',
+      },
+      {
+        claim: 'A design system is a way of working, not a Figma file.',
+        text: 'Across Darafort’s cold-chain logistics site and Darafort Climate’s Technology and Infrastructure pages, shared tokens and components kept freight calculators, DaraOS previews and impact pages consistent as scope grew.',
+        project: 'darafort',
+      },
+      {
+        claim: 'Earn trust before you ask for anything.',
+        text: 'Before asking homeowners or business owners to book a site survey on Dremcell, the interactive solar load calculator lets them size their own appliances, test blackout runtime and sanity-check quotes — so the enquiry step feels earned.',
+        project: 'dremcell',
       },
     ],
     timeline: [
@@ -304,13 +307,6 @@ const projectSource = [
             ],
             image: '/img/nemvol/home-hero.jpg',
             imageAlt: 'Nemvol home page hero on a dark background with a blue light streak',
-          },
-          {
-            label: 'The decision',
-            heading: 'Name the failure before the services',
-            paragraphs: [
-              'I did not open with a services menu. Founders who have already been burned need to recognise the failure first. The home page names three of those failures and brings one into focus at a time. The four services come after that, each with its timeframe before the description.',
-            ],
           },
           {
             label: 'Structure',
@@ -407,13 +403,6 @@ const projectSource = [
             ],
             image: '/img/darafort/home-how-it-works.jpg',
             imageAlt: '“The problem today” section with three numbered challenges',
-          },
-          {
-            label: 'The decision',
-            heading: 'Show the rate, and still qualify the unusual job',
-            paragraphs: [
-              'I did not hide the price behind a demo request. A destination and a truck size return a rate on the page, which is enough for a standard lane. The contact form still asks for origin, monthly volume and cargo type, so a job that does not fit those corridors reaches sales with the facts they need.',
-            ],
           },
         ],
       },
