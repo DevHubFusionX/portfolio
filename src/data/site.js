@@ -1000,12 +1000,6 @@ export const projects = [...projectSource].sort((a, b) => {
   return rank(a.slug) - rank(b.slug)
 })
 
-// Core projects: the big cards on the home page (same two as the hero links).
-// Everything else shows in the compact "More work" list under them.
-const coreSlugs = site.hero.proof.map((p) => p.project)
-export const coreProjects = projects.filter((p) => coreSlugs.includes(p.slug))
-export const moreProjects = projects.filter((p) => !coreSlugs.includes(p.slug))
-
 // Websites & web apps. status: 'live', 'preview', or 'wip'
 export const websites = [
   { name: 'Darafort', kind: 'Cold-chain logistics network across all 36 Nigerian states with live freight rates.', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
