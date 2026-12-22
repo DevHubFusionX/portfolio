@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProjectVisual from './ProjectVisual'
 import { useMediaQuery } from '../hooks/useMediaQuery'
@@ -11,6 +11,13 @@ export default function CasesStack({ projects, numbered = false }) {
   const desktop = useMediaQuery('(min-width: 768px)')
   const listRef = useRef(null)
   const cursorRef = useRef(null)
+  // Phones: summaries start as two lines with a "More" button, so the cards stay short
+  const [open, setOpen] = useState(() => new Set())
+  const toggle = (slug) => setOpen((prev) => {
+    const next = new Set(prev)
+    next.has(slug) ? next.delete(slug) : next.add(slug)
+    return next
+  })
 
   // Stack effect
   useEffect(() => {
@@ -114,7 +121,28 @@ export default function CasesStack({ projects, numbered = false }) {
                 >
                   {p.title}
                 </h3>
-                <p className="mb-[30px] mt-4 max-w-[46ch] text-[15.5px] leading-[1.6] text-[#71717a]">{p.summary}</p>
+                {desktop ? (
+                  <p className="mb-[30px] mt-4 max-w-[46ch] text-[15.5px] leading-[1.6] text-[#71717a]">{p.summary}</p>
+                ) : (
+                  <div className="mb-6 mt-3">
+                    <p
+                      id={`summary-${p.slug}`}
+                      className={`m-0 text-[15px] leading-[1.6] text-[#71717a] ${open.has(p.slug) ? '' : 'line-clamp-2'}`}
+                    >
+                      {p.summary}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => toggle(p.slug)}
+                      aria-expanded={open.has(p.slug)}
+                      aria-controls={`summary-${p.slug}`}
+                      className="relative z-[4] -ml-1 mt-1 inline-flex items-center gap-1.5 rounded-full px-1 py-2 text-[14px] font-semibold text-ink"
+                    >
+                      {open.has(p.slug) ? 'Less' : 'More'}
+                      <span aria-hidden="true" className={`inline-block text-[11px] transition-transform duration-200 ${open.has(p.slug) ? 'rotate-180' : ''}`}>▾</span>
+                    </button>
+                  </div>
+                )}
 
                 <div className="mt-auto flex items-end justify-between gap-5 border-t border-black/[.09] pt-[22px]">
                   <dl className="grid flex-1 grid-cols-2 gap-5">
