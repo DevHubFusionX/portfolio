@@ -9,7 +9,7 @@ import WebsitesGrid from '../components/WebsitesGrid'
 import CapabilityBlocks from '../components/CapabilityBlocks'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useInView } from '../hooks/useInView'
-import { site, projects } from '../data/site'
+import { site, coreProjects, moreProjects } from '../data/site'
 import images from '../data/images.json'
 import { useResume } from '../components/ResumeModal'
 
@@ -106,6 +106,16 @@ function Hero() {
               </Link>
             ))}
           </nav>
+          {site.hero.stats && (
+            <p className="m-0 mt-[clamp(14px,2vh,20px)] flex flex-wrap items-center gap-x-[1.1ch] text-[15px] leading-[1.4] text-dim">
+              {site.hero.stats.map((s, i) => (
+                <span key={s} className="inline-flex items-center gap-x-[1.1ch]">
+                  {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink/25" />}
+                  <span className={i === 0 ? 'font-medium text-ink' : ''}>{s}</span>
+                </span>
+              ))}
+            </p>
+          )}
           <div className="mt-[clamp(26px,4vh,40px)] flex flex-wrap items-center gap-6">
             <Link
               to="/contact"
@@ -264,10 +274,10 @@ function Cases() {
   return (
     <section id="projects" className={`relative scroll-mt-24 pb-[clamp(3rem,7vw,6rem)] pt-[clamp(4.5rem,9vw,6.5rem)] ${gutter}`}>
       <InView as="div" className="mx-auto mb-[clamp(1.8rem,4vw,2.8rem)] flex max-w-[1180px] flex-wrap items-end justify-between gap-6">
-        <SectionTitle lines={['Selected', 'work']} count={String(projects.length).padStart(2, '0')} />
+        <SectionTitle lines={['Selected', 'work']} count={String(coreProjects.length).padStart(2, '0')} />
         <div className="reveal max-w-[300px] pb-[.6em]" style={{ '--d': '.25s' }}>
           <p className="m-0 text-base leading-[1.45] text-dim">
-            {projects.length} projects across logistics, e-commerce, energy, fintech and a product studio.
+            Two core projects: a logistics platform with live freight rates and an online store that sells on WhatsApp.
           </p>
           <Link
             to="/projects"
@@ -278,7 +288,35 @@ function Cases() {
         </div>
       </InView>
 
-      <CasesStack projects={projects} />
+      <CasesStack projects={coreProjects} />
+
+      {/* The rest of the case studies, as a compact list */}
+      {moreProjects.length > 0 && (
+        <InView as="div" className="mx-auto mt-[clamp(3.5rem,8vw,6rem)] max-w-[1180px]">
+          <div className="reveal flex items-baseline justify-between border-b border-ink pb-3">
+            <h3 className="m-0 font-mono text-[11.5px] font-normal uppercase tracking-[.1em] text-ink">More work</h3>
+            <span className="font-mono text-[.72rem] text-dim">({String(moreProjects.length).padStart(2, '0')})</span>
+          </div>
+          <ul className="m-0 list-none p-0">
+            {moreProjects.map((pr, i) => (
+              <li key={pr.slug} className="reveal border-b border-hairline" style={{ '--d': `${0.08 + i * 0.05}s` }}>
+                <Link
+                  to={`/projects/${pr.slug}`}
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-[1.05rem] text-ink no-underline md:grid-cols-12 md:gap-x-6"
+                >
+                  <span className="font-display text-[clamp(1.2rem,1.7vw,1.5rem)] font-medium tracking-[-.03em] transition-colors group-hover:text-[var(--color-rose)] md:col-span-4">
+                    {pr.company}
+                  </span>
+                  <span className="hidden text-[15px] text-dim md:col-span-5 md:block">{pr.title}</span>
+                  <span className="whitespace-nowrap text-right font-mono text-[.72rem] text-dim md:col-span-3">
+                    {pr.sector.split(' · ')[0]} <span aria-hidden="true" className="ml-1.5 inline-block transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </InView>
+      )}
 
       {/* Verified delivery outcomes + direct CTA after case studies */}
       <InView as="div" className="mx-auto mt-[clamp(3rem,6vw,4.5rem)] max-w-[1180px] border-t border-hairline pt-[clamp(2rem,4vw,3rem)]">

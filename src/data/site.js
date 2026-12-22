@@ -37,6 +37,8 @@ export const site = {
       { label: 'Darafort, freight rates on the page', project: 'darafort' },
       { label: 'Moderate’s Textile, fabric store with WhatsApp ordering', project: 'moderates-textile' },
     ],
+    // One line of facts under the proof links (desktop)
+    stats: ['5+ years', '20+ projects shipped', 'Lagos → worldwide'],
     // Short intro (shown on phones under the claim)
     more: '5+ years designing and building web apps and platforms. Now building at',
     moreLink: { label: 'Nemvol', project: 'nemvol' },
@@ -997,6 +999,12 @@ export const projects = [...projectSource].sort((a, b) => {
   }
   return rank(a.slug) - rank(b.slug)
 })
+
+// Core projects: the big cards on the home page (same two as the hero links).
+// Everything else shows in the compact "More work" list under them.
+const coreSlugs = site.hero.proof.map((p) => p.project)
+export const coreProjects = projects.filter((p) => coreSlugs.includes(p.slug))
+export const moreProjects = projects.filter((p) => !coreSlugs.includes(p.slug))
 
 // Websites & web apps. status: 'live', 'preview', or 'wip'
 export const websites = [
