@@ -130,8 +130,8 @@ export const site = {
     'Figma', 'Three.js', 'PostgreSQL', 'MongoDB', 'Vercel',
   ],
   deliveryProof: [
-    { metric: '8–12 wks', source: 'Nemvol · Product Studio', detail: 'Weekly working demos, production web builds and 100% client code ownership.' },
     { metric: '36 states', source: 'Darafort · Cold-Chain Logistics', detail: 'Instant freight-rate calculator, DaraOS platform UI and enterprise lead qualification.' },
+    { metric: '1 tap', source: 'Moderate’s Textile · E-commerce', detail: 'From any of 68 products to a WhatsApp order with the product and price already typed.' },
     { metric: '36 + FCT', source: 'Dremcell · Solar Energy', detail: 'Solar load calculator with sun hours for every state, PDF spec sheets and WhatsApp booking.' },
   ],
   howIWork:
