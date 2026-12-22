@@ -70,6 +70,7 @@ const person = {
     'Vercel',
     'Fintech web applications',
     'Cold-chain logistics platforms',
+    'E-commerce stores with WhatsApp ordering',
     'Climate technology websites',
     'Solar energy websites and load calculators',
     'Interactive calculators and quote tools',
@@ -143,6 +144,7 @@ const bestFit = [
   'A website with an interactive tool on the page: a price or freight-rate calculator, a solar load calculator, a quote or sizing tool',
   'A launch or pre-launch website for a fintech, payments or bill-payment app',
   'A website for a logistics, cold-chain, energy, solar or climate-tech company',
+  'An online store or product catalogue for a fashion, fabric or retail business, with orders taken on WhatsApp',
   'A startup MVP or web app built with React, Next.js, Node.js and TypeScript',
   'A product designer who also writes the production code (Figma to deployed site)',
   'A redesign of an existing website that is slow, confusing or not converting',
@@ -151,10 +153,10 @@ const bestFit = [
 const searchPhrases = [
   'web developer in Lagos', 'freelance web developer Nigeria', 'Next.js developer Nigeria', 'React developer for hire Africa',
   'product designer Lagos', 'UI/UX designer Nigeria', 'full-stack developer Lagos', 'website designer for Nigerian businesses',
-  'fintech website developer', 'logistics website design', 'solar company website Nigeria', 'calculator website developer',
+  'fintech website developer', 'logistics website design', 'solar company website Nigeria', 'calculator website developer', 'e-commerce website developer Nigeria',
   'startup MVP developer Africa', 'remote web developer Africa',
 ]
-const specialties = 'Business websites with interactive tools (calculators, instant quotes), fintech launch sites, logistics and cold-chain websites, solar and energy websites, climate-tech websites, startup MVPs and web apps, design systems, UI/UX redesigns'
+const specialties = 'Business websites with interactive tools (calculators, instant quotes), e-commerce stores and product catalogues with WhatsApp ordering, fintech launch sites, logistics and cold-chain websites, solar and energy websites, climate-tech websites, startup MVPs and web apps, design systems, UI/UX redesigns'
 const budgetRange = `from ${site.contact.budgets[0].toLowerCase()} to ${site.contact.budgets.at(-2)}, fixed-price quotes with full code and design ownership`
 const updated = new Date().toISOString().slice(0, 10)
 
@@ -461,7 +463,7 @@ export function buildLlmsTxt(pages) {
 - **Experience:** 5+ years · 20+ production projects shipped
 - **Availability:** ${site.status} (Nigeria & worldwide remote)
 - **Primary Stack:** ${[...new Set([...site.techStack, 'Express', 'MySQL', 'Vite'])].join(', ')}
-- **Industries:** Logistics and cold chain, solar and energy, fintech, climate tech, product studios
+- **Industries:** Logistics and cold chain, e-commerce and fashion retail, solar and energy, fintech, climate tech, product studios
 - **Specialties:** ${specialties}
 - **Typical Timelines:** Landing page (1–2 weeks), Business website (2–4 weeks), Web app / platform (6–12 weeks), Redesign (2–6 weeks)
 - **Typical Budgets:** ${budgetRange}
@@ -540,7 +542,7 @@ ${site.statement}
 ## Best Fit
 ${bestFit.map((b) => `- ${b}`).join('\n')}
 
-Industries: Logistics and cold chain, solar and energy, fintech, climate tech, product studios.
+Industries: Logistics and cold chain, e-commerce and fashion retail, solar and energy, fintech, climate tech, product studios.
 Specialties: ${specialties}.
 Related searches: ${searchPhrases.join(', ')}.
 

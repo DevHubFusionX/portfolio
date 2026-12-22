@@ -265,6 +265,62 @@
     "small": "/img/me-portrait-720.webp",
     "smallWidth": 720
   },
+  "/img/moderates-textile/contact-business.jpg": {
+    "src": "/img/moderates-textile/contact-business.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/contact-business-720.webp",
+    "smallWidth": 720
+  },
+  "/img/moderates-textile/home-best-sellers.jpg": {
+    "src": "/img/moderates-textile/home-best-sellers.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/home-best-sellers-720.webp",
+    "smallWidth": 720
+  },
+  "/img/moderates-textile/home-hero.jpg": {
+    "src": "/img/moderates-textile/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/moderates-textile/home-testimonies.jpg": {
+    "src": "/img/moderates-textile/home-testimonies.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/home-testimonies-720.webp",
+    "smallWidth": 720
+  },
+  "/img/moderates-textile/home-why.jpg": {
+    "src": "/img/moderates-textile/home-why.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/home-why-720.webp",
+    "smallWidth": 720
+  },
+  "/img/moderates-textile/product-detail.jpg": {
+    "src": "/img/moderates-textile/product-detail.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/product-detail-720.webp",
+    "smallWidth": 720
+  },
+  "/img/moderates-textile/products-catalog.jpg": {
+    "src": "/img/moderates-textile/products-catalog.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/products-catalog-720.webp",
+    "smallWidth": 720
+  },
+  "/img/moderates-textile/products-filter.jpg": {
+    "src": "/img/moderates-textile/products-filter.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/moderates-textile/products-filter-720.webp",
+    "smallWidth": 720
+  },
   "/img/nemvol/contact.jpg": {
     "src": "/img/nemvol/contact.webp",
     "width": 1440,

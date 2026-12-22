@@ -83,6 +83,25 @@ export const showcaseTree = [
       { label: 'Site survey booking', raw: '/img/dremcell/contact-survey.jpg' },
     ],
   },
+  {
+    id: 'moderates-textile',
+    title: bySlug['moderates-textile']?.company || 'Moderate’s Textile',
+    sector: bySlug['moderates-textile']?.sector || 'E-commerce · Fabrics & clothing',
+    summary: 'Online fabric & clothing store with a filterable 68-product catalogue and one-tap WhatsApp ordering.',
+    accent: '#22c55e',
+    to: '/projects/moderates-textile',
+    cover: small('/img/moderates-textile/home-hero.jpg'),
+    sections: [
+      { label: 'Hero', raw: '/img/moderates-textile/home-hero.jpg' },
+      { label: 'Best sellers', raw: '/img/moderates-textile/home-best-sellers.jpg' },
+      { label: 'Product catalogue', raw: '/img/moderates-textile/products-catalog.jpg' },
+      { label: 'Filters & sorting', raw: '/img/moderates-textile/products-filter.jpg' },
+      { label: 'Product page', raw: '/img/moderates-textile/product-detail.jpg' },
+      { label: 'Why choose us', raw: '/img/moderates-textile/home-why.jpg' },
+      { label: 'Customer reviews', raw: '/img/moderates-textile/home-testimonies.jpg' },
+      { label: 'Wholesale contact', raw: '/img/moderates-textile/contact-business.jpg' },
+    ],
+  },
   /* {
     id: 'brdgr',
     title: bySlug.brdgr?.company || 'Brdgr',
@@ -155,7 +174,7 @@ export const showcaseTree = [
     image: full(s.raw),
   })),
 })).sort((a, b) => {
-  const order = ['darafort', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol', 'brdgr', 'blynqe', 'billafrique']
+  const order = ['darafort', 'moderates-textile', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol', 'brdgr', 'blynqe', 'billafrique']
   const rank = (id) => {
     const i = order.indexOf(id)
     return i === -1 ? order.length : i

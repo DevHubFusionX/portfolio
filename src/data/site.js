@@ -31,14 +31,11 @@ export const site = {
   hero: {
     // Big claim, one entry per line
     claim: ['I design products', 'people can’t afford', 'to get wrong.'],
-    // Proof links under the claim (each opens a case study)
+    // Proof links under the claim (each opens a case study). Keep this to the two core
+    // projects; the rest live in "Selected work" and the Projects page.
     proof: [
       { label: 'Darafort, freight rates on the page', project: 'darafort' },
-      { label: 'Dremcell, solar load calculator', project: 'dremcell' },
-      { label: 'Zuwa, fintech launch site', project: 'zuwa' },
-      { label: 'Darafort Climate, solar cold-chain site', project: 'darafort-climate' },
-      { label: 'Nemvol, studio website', project: 'nemvol' },
-      // { label: 'Brdgr, partnership platform', project: 'brdgr' },
+      { label: 'Moderate’s Textile, fabric store with WhatsApp ordering', project: 'moderates-textile' },
     ],
     // Short intro (shown on phones under the claim)
     more: '5+ years designing and building web apps and platforms. Now building at',
@@ -175,6 +172,14 @@ export const site = {
         ],
       },
       {
+        company: 'Moderate’s Textile', domain: 'moderatestextile.com', role: 'Web Designer & Developer (client project)', dates: '2025',
+        meta: 'Kano · Fabric and clothing store in Kantin Kwari Market, delivering across Nigeria and Ghana.',
+        bullets: [
+          'Designed and built the online store: best-sellers home page, 68-product catalogue with categories, search, sorting and grid/list views.',
+          'Built product pages with colour galleries, share links and one-tap WhatsApp ordering with the product and price pre-filled.',
+        ],
+      },
+      {
         company: 'Dremcell', domain: 'dremcell.vercel.app', role: 'Web Designer & Developer (client project)', dates: '2026',
         meta: 'Lagos · Solar, inverter and lithium battery installation company across Lagos, Ogun, Oyo and Abuja.',
         bullets: [
@@ -212,7 +217,7 @@ export const site = {
     facts: [
       { label: 'Experience', value: '5+ years · 20+ projects shipped' },
       { label: 'Focus', value: 'Product design & full-stack development' },
-      { label: 'Industries', value: 'Logistics, energy, fintech' },
+      { label: 'Industries', value: 'Logistics, e-commerce, energy, fintech' },
       { label: 'Location', value: 'Lagos, Nigeria · Available worldwide' },
     ],
     sections: [
@@ -258,6 +263,7 @@ export const site = {
     timeline: [
       { company: 'Nemvol', role: 'Web Designer & Developer', dates: 'Present', place: 'Nigeria', text: 'Fast, responsive web apps, interactive UI components and design-system work, including the studio’s own website.', project: 'nemvol' },
       { company: 'Darafort', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Lagos', text: 'Designed and built the website, freight-rate calculator and DaraOS platform pages.', project: 'darafort' },
+      { company: 'Moderate’s Textile', role: 'Web Designer & Developer (client)', dates: '2025', place: 'Kano', text: 'Designed and built the online fabric and clothing store, its filterable catalogue and WhatsApp ordering.', project: 'moderates-textile' },
       { company: 'Dremcell', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Lagos', text: 'Designed and built the solar installation website, interactive 36-state appliance load calculator and WhatsApp site-survey flow.', project: 'dremcell' },
       { company: 'Brdgr', role: 'Web Designer & Developer (client)', dates: '2026', place: 'Remote', text: 'Designed and built the website for a B2B partnership platform, including the demo request and partner waitlist.' /* , project: 'brdgr' */ },
       { company: 'Zuwa', role: 'Web Designer & Developer', dates: '2026', place: 'Remote', text: 'Designed and built the launch website for a fintech app: bills, a personal wallet and escrow-protected shopping.', project: 'zuwa' },
@@ -781,6 +787,118 @@ const projectSource = [
     ],
   },
   {
+    slug: 'moderates-textile',
+    company: 'Moderate’s Textile',
+    role: 'Web designer & developer',
+    sector: 'E-commerce · Fabrics & clothing',
+    years: '2025',
+    status: 'Live',
+    title: 'An online fabric store where every product ends in a WhatsApp order',
+    seoDescription: 'Moderate’s Textile case study: e-commerce website for a Nigerian fabric and clothing business, with a filterable catalogue, product pages and one-tap WhatsApp ordering.',
+    summary: 'Moderate’s Textile sells fabrics, traditional and casual wear from its shop in Kantin Kwari Market, Kano, and delivers across Nigeria and Ghana. I designed and built its online store: a catalogue of 68 products with categories, search and sorting, product pages with photo galleries, and an “Order Now” button that opens WhatsApp with the product and price already typed.',
+    stats: [
+      { value: '68', label: 'Products in a searchable, filterable catalogue' },
+      { value: '1 tap', label: 'From any product to a WhatsApp order with the price filled in' },
+    ],
+    base: '#0a2618',
+    glow: '#16a34a',
+    accent: '#15803d',
+    image: '/img/moderates-textile/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://www.moderatestextile.com',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Client', value: 'Moderate’s Textile, Kano' },
+      { label: 'Built with', value: 'React, Vite, Tailwind CSS, Firebase' },
+      { label: 'Scope', value: 'Store front, product catalogue, product pages, WhatsApp ordering' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Taking a market stall’s best sellers online',
+        sections: [
+          {
+            label: 'The business',
+            heading: 'A busy shop that already sells on WhatsApp',
+            paragraphs: [
+              'Moderate’s Textile sells fabrics by the yard (cotton, wool, lycra, shadda) and ready-to-wear traditional and casual clothing from Kantin Kwari Market in Kano, one of the biggest textile markets in West Africa. Most of its customers already ordered by sending photos and prices back and forth on WhatsApp.',
+              'The website had to show the whole range with clear prices, so customers anywhere in Nigeria could choose a fabric before they message, and the shop would stop answering “how much is this one?” all day.',
+            ],
+            image: '/img/moderates-textile/home-hero.jpg',
+            imageAlt: 'Moderate’s Textile home page hero with stripe fabric outfits and 5K+ customers, 36 states and 100+ products',
+          },
+          {
+            label: 'The decision',
+            heading: 'Keep WhatsApp as the checkout',
+            paragraphs: [
+              'A cart and card payment would have looked more like a “real” online store. But this shop’s customers trust a conversation: they want to confirm the colour, ask about bulk prices and arrange delivery with a person. So I kept WhatsApp as the checkout and made the website do the slow part. Every “Order Now” button opens WhatsApp with a message like “Hi, I’m interested in Diamond Dust for ₦6,500 per yard”, so the shop knows the product and price from the first message.',
+            ],
+          },
+          {
+            label: 'Best sellers',
+            heading: 'Prices on the cards, not behind a click',
+            paragraphs: [
+              'The home page goes straight from the hero to the best sellers. Each card shows the category, a swipeable photo set with a count of extra colours, the material, the quality grade and the price per yard, so a shopper can compare without opening anything.',
+            ],
+            image: '/img/moderates-textile/home-best-sellers.jpg',
+            imageAlt: 'Best sellers grid with fabric cards showing category, material, quality, price per yard and an Order Now button',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'From browsing the range to a WhatsApp order',
+        sections: [
+          {
+            label: 'Catalogue',
+            heading: 'Find the right fabric in a few taps',
+            paragraphs: [
+              'The products page holds the full range: 68 products across Traditional, Premium, Fabrics, Casual and Accessories. Shoppers can pick a category, search by name and sort by newest, name or price, and switch between a grid and a list.',
+            ],
+            image: '/img/moderates-textile/products-catalog.jpg',
+            imageAlt: 'Our Collection catalogue page with category chips, search, sorting and product grid',
+          },
+          {
+            label: 'Filtering',
+            heading: 'Filters that show what they are doing',
+            paragraphs: [
+              'Chosen filters appear as removable chips with a “Clear all filters” link, and the count updates as you go (“Showing 12 of 15 Products”), so nobody wonders why a fabric they saw earlier has disappeared.',
+            ],
+            image: '/img/moderates-textile/products-filter.jpg',
+            imageAlt: 'Catalogue filtered to Premium and sorted by price, with an active filter chip',
+          },
+          {
+            label: 'Product page',
+            heading: 'Every colour, then one clear button',
+            paragraphs: [
+              'Each product has its own page with a photo gallery of every colour, stock status, texture and quality details, and share buttons for WhatsApp or a copied link, because fabric is often chosen together with family or a tailor. The page ends in one large “Order via WhatsApp” button.',
+            ],
+            image: '/img/moderates-textile/product-detail.jpg',
+            imageAlt: 'Florida fabric product page with photo gallery, price per yard, share buttons and Order via WhatsApp',
+          },
+          {
+            label: 'Trust',
+            heading: 'Reasons to order from a shop you have not visited',
+            paragraphs: [
+              'Below the products, four promises (quality, delivery across Nigeria, WhatsApp support and prices) and reviews from customers in Lagos, Abuja, Kano and Kaduna answer the worry of buying fabric you cannot touch first.',
+            ],
+            image: '/img/moderates-textile/home-testimonies.jpg',
+            imageAlt: 'Customer testimonies from Lagos, Abuja, Kano and Kaduna',
+          },
+          {
+            label: 'Wholesale',
+            heading: 'A separate door for bulk buyers',
+            paragraphs: [
+              'Tailors and resellers buy in bulk, so the contact section speaks to them directly: WhatsApp and phone lines, the shop address in Kantin Kwari Market, business hours, delivery to all 36 states, the FCT and Ghana, and wholesale terms such as an account manager and flexible payment.',
+            ],
+            image: '/img/moderates-textile/contact-business.jpg',
+            imageAlt: 'Contact Our Business Team section with WhatsApp, phone, shop address and business hours',
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'zuwa',
     company: 'Zuwa',
     role: 'Web designer & developer',
@@ -870,8 +988,8 @@ const projectSource = [
   },
 ]
 
-// Lead with the tools (a quote, a calculator), then the launch sites.
-const projectOrder = ['darafort', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol']
+// Lead with the two core projects (also in the hero), then the tools and launch sites.
+const projectOrder = ['darafort', 'moderates-textile', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol']
 export const projects = [...projectSource].sort((a, b) => {
   const rank = (slug) => {
     const i = projectOrder.indexOf(slug)
@@ -883,6 +1001,7 @@ export const projects = [...projectSource].sort((a, b) => {
 // Websites & web apps. status: 'live', 'preview', or 'wip'
 export const websites = [
   { name: 'Darafort', kind: 'Cold-chain logistics network across all 36 Nigerian states with live freight rates.', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
+  { name: 'Moderate’s Textile', kind: 'Online fabric & clothing store with a 68-product catalogue and one-tap WhatsApp ordering.', status: 'live', href: 'https://www.moderatestextile.com', base: '#0a2618', image: '/img/moderates-textile/home-hero.jpg' },
   { name: 'Dremcell', kind: 'Solar installation company & interactive appliance load calculator across 4 Nigerian states.', status: 'preview', href: 'https://dremcell.vercel.app', base: '#0f3a2c', image: '/img/dremcell/home-hero.jpg' },
   { name: 'Zuwa', kind: 'Nigerian fintech app for instant bill payments, personal wallets and escrow shopping.', status: 'preview', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
   { name: 'Darafort Climate', kind: 'Solar refrigeration & electric cold-chain infrastructure powered by DaraOS.', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
