@@ -158,19 +158,27 @@ export const site = {
       },
       {
         company: 'Darafort', domain: 'darafort.com', role: 'Web Designer & Developer (client project)', dates: '2026',
-        meta: 'Lagos · Cold-chain logistics network covering all 36 Nigerian states.',
+        meta: 'Lagos · Cold-chain logistics & solar climate infrastructure (darafort.com & climate.darafort.com) across all 36 Nigerian states.',
         bullets: [
-          'Designed and built the website, including a story-led home page and expandable use-case panels.',
-          'Built the instant freight-rate calculator and the DaraOS platform pages.',
+          'Designed and built the Darafort website, instant freight-rate calculator and DaraOS platform pages.',
+          'Designed and built Darafort Climate (climate.darafort.com): Technology & Infrastructure pages, live hub telemetry UI and measurable climate impact.',
           'Built a lead-qualifying contact form, English/French switch and structured data for search.',
         ],
       },
       {
-        company: 'Brdgr', domain: 'getbrdgr.com', role: 'Web Designer & Developer (client project)', dates: '2026',
-        meta: 'B2B platform for running partner and affiliate programmes. Pre-launch.',
+        company: 'Pango', domain: 'pango.ai', role: 'Web Designer & Developer', dates: '2026',
+        meta: 'Y Combinator-backed Agentic OS for e-commerce operations across delivery, returns, tracking, support and 100+ carriers.',
         bullets: [
-          'Designed and built the website: sticky scroll product story, six-step stepper, bento “rules” grid and filterable FAQ.',
-          'Built the demo request form, partner waitlist and light/dark theme.',
+          'Designed and built the landing page: YC-backed hero, live Delivery Agent and Returns UI cards, and multi-agent bento showcase.',
+          'Built the 7-module Agentic OS hub diagram, stack-and-carrier integration ribbon, brand testimonial carousel and 15-minute demo booking flow.',
+        ],
+      },
+      {
+        company: 'Bannerbear', domain: 'bannerbear.com', role: 'Web Designer & Developer', dates: '2026',
+        meta: 'API & automation platform for generating template-based images, videos and PDFs via REST API, Zapier and MCP agents.',
+        bullets: [
+          'Designed and built the landing page: hero workflow pipeline, Image/PDF and Video API cards, and 50+ tool integration showcase.',
+          'Built the live REST API code-to-banner preview, 2×2 industry solutions grid and 30-credit free trial conversion flow.',
         ],
       },
       {
@@ -182,26 +190,17 @@ export const site = {
         ],
       },
       {
-        company: 'Dremcell', domain: 'dremcell.vercel.app', role: 'Web Designer & Developer (client project)', dates: '2026',
-        meta: 'Lagos · Solar, inverter and lithium battery installation company across Lagos, Ogun, Oyo and Abuja.',
+        company: 'BillAfrique', domain: 'billafrique.com', role: 'Web Designer & Developer (client project)', dates: '2025',
+        meta: 'Nigerian utility & bill-payment hub for electricity tokens, broadband, airtime and instant meter lookup.',
         bullets: [
-          'Designed and built the website: story-led home page, petrol-vs-solar monthly spend comparison, service pages and recent installations showcase.',
-          'Built the interactive solar load & quote calculator across all 36 Nigerian states + FCT, with live runtime estimates, shareable links and PDF spec sheet export.',
-          'Built the one-minute WhatsApp site-survey booking flow.',
-        ],
-      },
-      {
-        company: 'Zuwa', domain: 'zuwauy.vercel.app', role: 'Web Designer & Developer', dates: '2026',
-        meta: 'Nigerian fintech app for bill payments, a personal wallet and escrow-protected shopping. Pre-launch.',
-        bullets: [
-          'Designed and built the launch website: product hero, bill-payment feature cards, wallet and security sections.',
-          'Built interface previews in code (meter token, data top-up, auto-subscriptions) and the early-access sign-up flow.',
+          'Designed and built the web platform for fast prepaid meter lookup, electricity token purchases and utility payments.',
+          'Focused on clear transaction flows, mobile responsiveness and straightforward error handling.',
         ],
       },
       {
         company: 'Independent (DevHubFusionX)', role: 'Freelance Designer & Developer', dates: '2020 – Present',
         meta: 'Remote · Contract work with startups and small businesses, alongside full-time roles.',
-        bullets: ['Websites and product work for restaurants, cleaning companies and stores.'],
+        bullets: ['Websites and product work for startups, logistics, e-commerce and service businesses.'],
       },
     ],
     skills: [
@@ -988,10 +987,224 @@ const projectSource = [
       },
     ],
   },
+  {
+    slug: 'pango',
+    company: 'Pango',
+    role: 'Web designer & developer',
+    sector: 'AI · E-commerce operations',
+    years: '2026',
+    status: 'Live',
+    title: 'Making an AI operating system for e-commerce operations feel concrete on one page',
+    seoDescription: 'Pango case study: Agentic OS website for e-commerce operations, covering AI delivery rules, returns, tracking, support and 100+ carriers.',
+    summary: 'Pango is a Y Combinator-backed Agentic OS for e-commerce operations, giving brands AI agents to run checkout delivery rules, returns, shipment tracking, customer service, warehouse pick-and-pack and carrier booking across 100+ carriers. I designed and built its landing page so operations teams can see each agent working in real workflows before booking a 15-minute demo.',
+    stats: [
+      { value: '7', label: 'Operational AI modules connected inside one Agentic OS' },
+      { value: '100+', label: 'Carriers & shop, ERP, WMS and MCP tools integrated' },
+    ],
+    base: '#0f1115',
+    glow: '#3b82f6',
+    accent: '#18181b',
+    image: '/img/pango/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://pango.ai',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Company', value: 'Pango (YC-backed)' },
+      { label: 'Sector', value: 'AI · E-commerce Operations' },
+      { label: 'Scope', value: 'Landing page, interactive agent showcase, integrations & demo flow' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Showing autonomous operations instead of abstract AI promises',
+        sections: [
+          {
+            label: 'The product',
+            heading: 'Superintelligence for e-commerce operations',
+            paragraphs: [
+              'Fast-growing retail brands spend half their week stitching together checkout shipping rules, carrier portals, return labels, warehouse cut-offs and “where is my order?” tickets. Pango replaces that patchwork with AI agents that work directly inside a brand’s existing shop, ERP and warehouse tools.',
+              'The hero pairs the Y Combinator badge and a crisp headline (“Superintelligence for e-commerce”) with a single “Book a demo” call to action, then drops straight into two live interface cards: a Delivery Agent compiling eight natural-language rules into a UK delivery flow, and an automated Returns exchange card.',
+            ],
+            image: '/img/pango/home-hero.jpg',
+            imageAlt: 'Pango home page hero: “Superintelligence for e-commerce” with Delivery Agent and Returns cards',
+          },
+          {
+            label: 'The bento grid',
+            heading: 'Every agent shown doing real operational work',
+            paragraphs: [
+              'Rather than listing generic bullet points, the bento grid shows each module mid-task: Tracking setting up a 24-hour late-parcel SMS alert with a VIP code, Customer service drafting a USPS claim for a missing parcel, and Warehouse and packing auto-fixing a failed DHL address label before carrier cut-off.',
+              'Two full-width strips underneath introduce Transport (“Book every carrier with AI”) and Repairs (“Automate repairs with AI”), followed by a clean logo strip of retail teams already using the platform, including Eytys, Ortopedbutiken, Understatement, Happy Golfer, Coat and Switch Nails.',
+            ],
+            image: '/img/pango/home-bento-brands.jpg',
+            imageAlt: 'Pango interactive agent bento grid for Tracking, Customer service, Warehouse, Transport and Repairs above brand logos',
+          },
+          {
+            label: 'Agentic OS',
+            heading: 'Seven modules in one circular system',
+            paragraphs: [
+              'After the individual cards, a hub-and-spoke diagram zooms out to show how the seven modules connect around one core (“Agentic OS for e-commerce”): Delivery management, Shipment tracking, Transport management, Pick and pack, AI customer service, Repairs and Returns.',
+              'Each node uses a distinctive dot-matrix icon so visitors can scan the entire operational loop in a single glance and see where their biggest bottleneck sits.',
+            ],
+            image: '/img/pango/home-agentic-os.jpg',
+            imageAlt: 'Circular Agentic OS for e-commerce hub diagram connecting seven operational modules',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'Proving compatibility, customer outcomes and low-friction onboarding',
+        sections: [
+          {
+            label: 'Your stack',
+            heading: 'Plugs into the tools your team already runs',
+            paragraphs: [
+              'Operations leads worry that adopting a new platform means ripping out their ERP or switching carriers. “Built to fit your stack” answers that objection visually by weaving 100+ carriers (DHL, FedEx, UPS, DPD, PostNord, Royal Mail, USPS) and shop, ERP, WMS, REST API and MCP tools (Shopify, WooCommerce, Magento, BigCommerce, SAP, Oracle) into Pango’s ribbon mark.',
+              'Compliance badges (ISO 27001 and SOC 2 Type II in progress, plus GDPR compliance) and a warehouse card (“Your team keeps its tools. Pango works inside them.”) sit right underneath.',
+            ],
+            image: '/img/pango/home-integrations.jpg',
+            imageAlt: 'Built to fit your stack section showing 100+ carriers, ERP/WMS/MCP tools and compliance badges',
+          },
+          {
+            label: 'Customer proof',
+            heading: 'Measured outcomes from real retail operators',
+            paragraphs: [
+              'The testimonial carousel pairs editorial quotes with hard operational metrics from named operators: Eytys (“88% of returns handled automatically”), Switch Nails (“30% fewer support tickets”) and Understatement (“92% of returns automated”).',
+            ],
+            image: '/img/pango/home-testimonials.jpg',
+            imageAlt: 'Customer testimonial carousel featuring Eytys COO quote and 88% returns automation metric',
+          },
+          {
+            label: 'Our vision',
+            heading: 'A founder note on why the back-end of retail needs fixing',
+            paragraphs: [
+              'An editorial letter from Co-founder & CEO Steve Rahimi slows the pace before the final call to action, explaining why brands should spend their energy on products and customer experience while Pango handles the logistics underneath.',
+            ],
+            image: '/img/pango/home-vision.jpg',
+            imageAlt: 'Our vision editorial founder letter from Pango Co-founder & CEO Steve Rahimi',
+          },
+          {
+            label: 'Demo & FAQ',
+            heading: 'A 15-minute demo booking paired with honest answers',
+            paragraphs: [
+              'The page closes with a two-column demo section: a brand photography collage on the left and a five-field form on the right (“Book a 15-minute demo with a specialist”), followed directly by a seven-question FAQ covering onboarding time, carrier support, human fallback and pricing.',
+            ],
+            image: '/img/pango/home-demo-faq.jpg',
+            imageAlt: 'Book a 15-minute demo form next to a brand collage, followed by the Questions, answered FAQ accordion',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'bannerbear',
+    company: 'Bannerbear',
+    role: 'Web designer & developer',
+    sector: 'API · Media automation',
+    years: '2026',
+    status: 'Live',
+    title: 'Showing developers and marketers how automated media rendering works in one scroll',
+    seoDescription: 'Bannerbear case study: API & automation platform for generating branded images, videos and PDFs via REST API, Zapier and MCP agents.',
+    summary: 'Bannerbear is an API and automation platform for generating template-based social media videos, e-commerce banners, images and PDFs at scale — whether through a REST API, 50+ no-code integrations or AI agents via MCP. I designed and built its landing page so both engineers and marketing teams immediately see how one template turns raw data into finished media.',
+    stats: [
+      { value: '50+', label: 'Direct app integrations, Zapier & MCP support for AI agents' },
+      { value: '30', label: 'Free API credits to test templates with no credit card' },
+    ],
+    base: '#161b26',
+    glow: '#16a34a',
+    accent: '#16a34a',
+    image: '/img/bannerbear/home-hero.jpg',
+    device: 'desktop',
+    href: 'https://www.bannerbear.com',
+    meta: [
+      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Company', value: 'Bannerbear' },
+      { label: 'Sector', value: 'API · Media Automation' },
+      { label: 'Scope', value: 'Landing page, workflow visuals, developer API & industry solutions' },
+    ],
+    parts: [
+      {
+        label: 'Overview',
+        heading: 'Visualising an API product before anyone reads the docs',
+        sections: [
+          {
+            label: 'The product',
+            heading: 'Automate and scale your marketing',
+            paragraphs: [
+              'Bannerbear serves two very different buyers on the same page: developers who want a clean REST endpoint and marketers who want to turn a spreadsheet or article into branded visuals without opening a design tool. The hero bridges both audiences immediately — Product Hunt laurels and a clear “Get Started for Free” offer on the left, paired with a five-step video pipeline diagram on the right.',
+              'Instead of abstract promises, the pipeline diagram shows a landscape video being resized, subtitled, animated, scored and framed into a vertical social clip.',
+            ],
+            image: '/img/bannerbear/home-hero.jpg',
+            imageAlt: 'Bannerbear home page hero: “Automate & Scale Your Marketing” with video workflow pipeline',
+          },
+          {
+            label: 'Core APIs',
+            heading: 'Images, PDFs and video explained side by side',
+            paragraphs: [
+              'Right below the hero, two equal cards split the platform’s two main rendering engines: “Generate Images & PDFs” (showing a strip of e-commerce sale banner variations) and “Generate On-Brand Video” (showing vertical video frames with animated title cards and burned-in subtitles).',
+              'Each card ends in a direct route into the docs — Image API on the left, Workflow API on the right — so visitors can jump straight to the capability they need.',
+            ],
+            image: '/img/bannerbear/home-generation-apis.jpg',
+            imageAlt: 'Two-column core API cards for Generate Images & PDFs and Generate On-Brand Video',
+          },
+          {
+            label: 'Templates & data',
+            heading: 'One template, infinite variations from your existing tools',
+            paragraphs: [
+              'A second two-column row answers the next two questions: “What do the templates look like?” and “Where does the data come from?”. On the left, three real-estate listing cards demonstrate template consistency across prices and photos; on the right, a 5×3 grid showcases direct connections to Airtable, Notion, Shopify, HubSpot, Stripe, WordPress, Webflow, Zapier and more.',
+            ],
+            image: '/img/bannerbear/home-templates-integrations.jpg',
+            imageAlt: 'Template Based Automation real estate previews next to the 50+ app integrations grid',
+          },
+        ],
+      },
+      {
+        label: 'Key sections',
+        heading: 'From AI agents and REST payloads to industry verticals',
+        sections: [
+          {
+            label: 'AI & Zapier',
+            heading: 'Built for AI agents and no-code workflows',
+            paragraphs: [
+              'A dedicated split section speaks directly to teams automating repetitive creative work with AI assistants and Zapier, showing a three-step workflow (Resize Video, Add Intro Animation, Add Subtitles) transforming raw footage into a captioned vertical clip.',
+            ],
+            image: '/img/bannerbear/home-ai-automation.jpg',
+            imageAlt: 'Works With AI & Automation Tools You Already Use section with 3-step video workflow',
+          },
+          {
+            label: 'For developers',
+            heading: 'Input photo, POST request, finished banner',
+            paragraphs: [
+              'Developers evaluate an API by looking at the payload. “REST API & Libraries for Developers” pairs a clean `fetch` call to `api.bannerbear.com/v5/batches` with dotted arrows linking a source portrait directly to a rendered “FLASH SALE” e-commerce banner, making the input-to-output contract unmistakable.',
+            ],
+            image: '/img/bannerbear/home-rest-api.jpg',
+            imageAlt: 'REST API & Libraries for Developers section with POST /v5/batches code snippet and output banner',
+          },
+          {
+            label: 'Solutions',
+            heading: 'Four industry verticals with clear use cases',
+            paragraphs: [
+              'A 2×2 bordered grid translates the same rendering engine into four specific buyer stories: multi-region ads for E-commerce, personalised property cards for Real Estate, article-to-video automation for Publishing, and animated intros and subtitles for Podcasts.',
+            ],
+            image: '/img/bannerbear/home-solutions.jpg',
+            imageAlt: '2x2 industry solutions grid for E-commerce, Real Estate, Publishing and Podcasts',
+          },
+          {
+            label: 'Free trial',
+            heading: 'Closing with a zero-friction 30-credit trial',
+            paragraphs: [
+              'The closing banner mirrors the hero’s promise without making visitors scroll back up: “Start a Free Trial” with 30 API credits, no credit card required, and transparent starting pricing from $49/month.',
+            ],
+            image: '/img/bannerbear/home-trial-cta.jpg',
+            imageAlt: 'Bottom Start a Free Trial banner with 30 free API credits and workflow diagram',
+          },
+        ],
+      },
+    ],
+  },
 ]
 
 // Lead with the two core projects (also in the hero), then the tools and launch sites.
-const projectOrder = ['darafort', 'moderates-textile', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol']
+const projectOrder = ['darafort', 'moderates-textile', 'pango', 'bannerbear', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol']
 export const projects = [...projectSource].sort((a, b) => {
   const rank = (slug) => {
     const i = projectOrder.indexOf(slug)
@@ -1004,6 +1217,8 @@ export const projects = [...projectSource].sort((a, b) => {
 export const websites = [
   { name: 'Darafort', kind: 'Cold-chain logistics network across all 36 Nigerian states with live freight rates.', status: 'live', href: 'https://darafort.com', base: '#0056b8', image: '/img/darafort/home-hero.jpg' },
   { name: 'Moderate’s Textile', kind: 'Online fabric & clothing store with a 68-product catalogue and one-tap WhatsApp ordering.', status: 'live', href: 'https://www.moderatestextile.com', base: '#0a2618', image: '/img/moderates-textile/home-hero.jpg' },
+  { name: 'Pango', kind: 'YC-backed Agentic OS for e-commerce operations across delivery, returns, tracking and 100+ carriers.', status: 'live', href: 'https://pango.ai', base: '#0f1115', image: '/img/pango/home-hero.jpg' },
+  { name: 'Bannerbear', kind: 'API & automation platform for generating branded images, videos and PDFs via REST API, Zapier and MCP.', status: 'live', href: 'https://www.bannerbear.com', base: '#161b26', image: '/img/bannerbear/home-hero.jpg' },
   { name: 'Dremcell', kind: 'Solar installation company & interactive appliance load calculator across 4 Nigerian states.', status: 'preview', href: 'https://dremcell.vercel.app', base: '#0f3a2c', image: '/img/dremcell/home-hero.jpg' },
   { name: 'Zuwa', kind: 'Nigerian fintech app for instant bill payments, personal wallets and escrow shopping.', status: 'preview', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
   { name: 'Darafort Climate', kind: 'Solar refrigeration & electric cold-chain infrastructure powered by DaraOS.', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },

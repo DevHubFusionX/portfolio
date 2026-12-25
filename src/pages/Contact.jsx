@@ -2,12 +2,15 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import InView from '../components/InView'
 import { wrap, Label, Row, h2, p } from '../components/Grid12'
+import { useResume } from '../components/ResumeModal'
 import { site } from '../data/site'
 
 const c = site.contact
 const waHref = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`
+const resumePdfName = `${site.name.trim().replace(/\s+/g, '-')}-Resume.pdf`
 
 export default function Contact() {
+  const openResume = useResume()
   return (
     <div style={{ '--accent': 'var(--color-rose)' }}>
       {/* Intro + form */}
@@ -35,6 +38,27 @@ export default function Contact() {
                 </a>
                 .
               </p>
+
+              {site.resumeUrl && (
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <a
+                    href={site.resumeUrl}
+                    download={resumePdfName}
+                    type="application/pdf"
+                    className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[14px] font-medium leading-none text-white no-underline transition-colors hover:bg-rose"
+                  >
+                    Download resume (PDF)
+                    <span aria-hidden="true">↓</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={openResume}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2.5 text-[14px] font-medium leading-none text-ink transition-colors hover:border-ink"
+                  >
+                    View resume
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 

@@ -1,4 +1,53 @@
 {
+  "/img/bannerbear/home-ai-automation.jpg": {
+    "src": "/img/bannerbear/home-ai-automation.webp",
+    "width": 1440,
+    "height": 812,
+    "small": "/img/bannerbear/home-ai-automation-720.webp",
+    "smallWidth": 720
+  },
+  "/img/bannerbear/home-generation-apis.jpg": {
+    "src": "/img/bannerbear/home-generation-apis.webp",
+    "width": 1440,
+    "height": 812,
+    "small": "/img/bannerbear/home-generation-apis-720.webp",
+    "smallWidth": 720
+  },
+  "/img/bannerbear/home-hero.jpg": {
+    "src": "/img/bannerbear/home-hero.webp",
+    "width": 1440,
+    "height": 812,
+    "small": "/img/bannerbear/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/bannerbear/home-rest-api.jpg": {
+    "src": "/img/bannerbear/home-rest-api.webp",
+    "width": 1440,
+    "height": 812,
+    "small": "/img/bannerbear/home-rest-api-720.webp",
+    "smallWidth": 720
+  },
+  "/img/bannerbear/home-solutions.jpg": {
+    "src": "/img/bannerbear/home-solutions.webp",
+    "width": 1440,
+    "height": 812,
+    "small": "/img/bannerbear/home-solutions-720.webp",
+    "smallWidth": 720
+  },
+  "/img/bannerbear/home-templates-integrations.jpg": {
+    "src": "/img/bannerbear/home-templates-integrations.webp",
+    "width": 1440,
+    "height": 812,
+    "small": "/img/bannerbear/home-templates-integrations-720.webp",
+    "smallWidth": 720
+  },
+  "/img/bannerbear/home-trial-cta.jpg": {
+    "src": "/img/bannerbear/home-trial-cta.webp",
+    "width": 1440,
+    "height": 812,
+    "small": "/img/bannerbear/home-trial-cta-720.webp",
+    "smallWidth": 720
+  },
   "/img/billafrique/home-hero.jpg": {
     "src": "/img/billafrique/home-hero.webp",
     "width": 1440,
@@ -361,6 +410,55 @@
     "width": 1440,
     "height": 900,
     "small": "/img/nemvol/home-why-2-720.webp",
+    "smallWidth": 720
+  },
+  "/img/pango/home-agentic-os.jpg": {
+    "src": "/img/pango/home-agentic-os.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/pango/home-agentic-os-720.webp",
+    "smallWidth": 720
+  },
+  "/img/pango/home-bento-brands.jpg": {
+    "src": "/img/pango/home-bento-brands.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/pango/home-bento-brands-720.webp",
+    "smallWidth": 720
+  },
+  "/img/pango/home-demo-faq.jpg": {
+    "src": "/img/pango/home-demo-faq.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/pango/home-demo-faq-720.webp",
+    "smallWidth": 720
+  },
+  "/img/pango/home-hero.jpg": {
+    "src": "/img/pango/home-hero.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/pango/home-hero-720.webp",
+    "smallWidth": 720
+  },
+  "/img/pango/home-integrations.jpg": {
+    "src": "/img/pango/home-integrations.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/pango/home-integrations-720.webp",
+    "smallWidth": 720
+  },
+  "/img/pango/home-testimonials.jpg": {
+    "src": "/img/pango/home-testimonials.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/pango/home-testimonials-720.webp",
+    "smallWidth": 720
+  },
+  "/img/pango/home-vision.jpg": {
+    "src": "/img/pango/home-vision.webp",
+    "width": 1440,
+    "height": 900,
+    "small": "/img/pango/home-vision-720.webp",
     "smallWidth": 720
   },
   "/img/zuwa/home-bills.jpg": {
