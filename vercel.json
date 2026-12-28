@@ -4,10 +4,9 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/blog", "destination": "/", "permanent": true },
-    { "source": "/blog/:path*", "destination": "/", "permanent": true },
+    { "source": "/pricing", "destination": "/website-prices-nigeria", "permanent": true },
     { "source": "/gallery", "destination": "/projects", "permanent": true },
-    { "source": "/services", "destination": "/about", "permanent": true },
+    { "source": "/services", "destination": "/services/web-development", "permanent": true },
     { "source": "/strategy", "destination": "/", "permanent": true },
     { "source": "/privacy", "destination": "/", "permanent": true },
     { "source": "/terms", "destination": "/", "permanent": true },

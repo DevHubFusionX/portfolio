@@ -4,9 +4,9 @@ import InView from '../components/InView'
 import { wrap, Label, Row, h2, p } from '../components/Grid12'
 import { useResume } from '../components/ResumeModal'
 import { site } from '../data/site'
+import { whatsappUrl, onWhatsAppClick, trackCta } from '../lib/whatsapp'
 
 const c = site.contact
-const waHref = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(site.whatsapp.message)}`
 const resumePdfName = `${site.name.trim().replace(/\s+/g, '-')}-Resume.pdf`
 
 export default function Contact() {
@@ -28,24 +28,38 @@ export default function Contact() {
                 {site.status}
               </span>
               <p className="m-0 text-dim">
-                Prefer to talk?{' '}
-                <a href={waHref} target="_blank" rel="noopener noreferrer" className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-                  WhatsApp me
-                </a>{' '}
-                or email{' '}
+                Prefer to chat? I reply within 24 hours on WhatsApp or at{' '}
                 <a href={`mailto:${site.email}`} className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                   {site.email}
                 </a>
                 .
               </p>
 
+              <div className="mt-1 flex flex-wrap items-center gap-3">
+                <a
+                  href={whatsappUrl('general')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onWhatsAppClick('contact_hero', 'general')}
+                  className="inline-flex items-center gap-2 rounded-full bg-live px-4 py-2.5 text-[14px] font-semibold leading-none text-white no-underline transition-colors hover:bg-ink"
+                >
+                  Chat on WhatsApp <span aria-hidden="true">↗</span>
+                </a>
+                <Link
+                  to="/website-prices-nigeria"
+                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2.5 text-[14px] font-medium leading-none text-ink no-underline transition-colors hover:border-ink"
+                >
+                  See pricing <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+
               {site.resumeUrl && (
-                <div className="mt-2 flex flex-wrap items-center gap-3">
+                <div className="mt-1 flex flex-wrap items-center gap-3">
                   <a
                     href={site.resumeUrl}
                     download={resumePdfName}
                     type="application/pdf"
-                    className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[14px] font-medium leading-none text-white no-underline transition-colors hover:bg-rose"
+                    className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-2.5 text-[14px] font-medium leading-none text-ink no-underline transition-colors hover:border-ink"
                   >
                     Download resume (PDF)
                     <span aria-hidden="true">↓</span>
@@ -193,6 +207,7 @@ function BriefForm() {
       })
       const json = await res.json().catch(() => ({}))
       if (!res.ok || json.success === false) throw new Error(json.message || 'Failed')
+      trackCta('form_submit', { project_type: brief.project_type, budget: brief.budget })
       setState('sent')
       form.reset(); setType(''); setBudget(''); setTimeline('')
     } catch {
@@ -204,8 +219,8 @@ function BriefForm() {
     return (
       <div className="rounded-[clamp(1.2rem,2.2vw,1.6rem)] bg-well p-[clamp(1.6rem,3.4vw,2.6rem)]" role="status">
         <p className="m-0 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold leading-[1.1] tracking-[-.04em]">Thanks, your brief is in.</p>
-        <p className="m-0 mt-3 text-base leading-[1.6] text-[#4b4b53]">I’ll read it and reply by email, usually within one working day. If it’s urgent, message me on WhatsApp.</p>
-        <a href={waHref} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white no-underline hover:bg-rose">
+        <p className="m-0 mt-3 text-base leading-[1.6] text-[#4b4b53]">I’ll read it and reply by email within 24 hours. If it’s urgent, message me on WhatsApp.</p>
+        <a href={whatsappUrl('general')} target="_blank" rel="noopener noreferrer" onClick={onWhatsAppClick('contact_sent', 'general')} className="mt-6 inline-flex rounded-full bg-live px-5 py-3 text-[14px] font-semibold text-white no-underline hover:bg-ink">
           WhatsApp me ↗
         </a>
       </div>
@@ -242,7 +257,7 @@ function BriefForm() {
       {/* Honeypot: hidden from people, filled by bots */}
       <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
         <button
           type="submit"
           disabled={state === 'sending'}
@@ -250,13 +265,23 @@ function BriefForm() {
         >
           {state === 'sending' ? 'Sending…' : 'Send project brief'} <span aria-hidden="true">→</span>
         </button>
-        <span className="text-[13px] text-dim">I reply within one working day.</span>
+        <a
+          href={whatsappUrl('general')}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onWhatsAppClick('contact_form', 'general')}
+          className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3.5 text-[14.5px] font-semibold leading-none text-ink no-underline transition-colors hover:border-live hover:text-live"
+        >
+          <i aria-hidden="true" className="h-2 w-2 rounded-full bg-live" />
+          WhatsApp instead
+        </a>
+        <span className="w-full text-[13px] text-dim sm:w-auto">I reply within 24 hours.</span>
       </div>
       {state === 'error' && (
         <p className="m-0 mt-4 text-[14px] text-rose-ink" role="alert">
           Something went wrong sending the form. Please email{' '}
           <a href={`mailto:${site.email}`} className="text-inherit underline">{site.email}</a> or{' '}
-          <a href={waHref} target="_blank" rel="noopener noreferrer" className="text-inherit underline">WhatsApp me</a>.
+          <a href={whatsappUrl('general')} target="_blank" rel="noopener noreferrer" onClick={onWhatsAppClick('contact_error', 'general')} className="text-inherit underline">WhatsApp me</a>.
         </p>
       )}
     </form>

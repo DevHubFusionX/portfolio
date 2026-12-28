@@ -16,12 +16,18 @@ import {
 const HEAD = /<!--seo:head-->[\s\S]*?<!--\/seo:head-->/
 const ROOT = '<div id="root"></div>'
 const BODY = '<!--seo:body-->'
+const LOADER_BLOCK = /<!-- To change the name[\s\S]*?<\/div>\s*<script>[\s\S]*?<\/script>\s*/
 
 function render(html, page, pages) {
-  return html
+  let out = html
     .replace(HEAD, `<!--seo:head-->\n    ${headTags(page)}\n    <!--/seo:head-->`)
     .replace(ROOT, `<div id="root">${renderStaticBody(page, pages)}</div>`)
     .replace(BODY, '')
+  // Strip the preloader completely on all non-home routes so they paint at 0ms
+  if (page.path !== '/') {
+    out = out.replace(LOADER_BLOCK, '')
+  }
+  return out
 }
 
 function buildRobotsTxt() {

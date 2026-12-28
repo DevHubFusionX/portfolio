@@ -9,6 +9,8 @@ import LogoMark from './LogoMark'
 const links = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
+  { to: '/website-prices-nigeria', label: 'Pricing' },
+  { to: '/blog', label: 'Guides' },
   { to: '/contact', label: 'Contact' },
 ]
 
@@ -174,6 +176,8 @@ function MobileMenu({ open, onClose }) {
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Projects', to: '/projects' },
+    { label: 'Pricing', to: '/website-prices-nigeria' },
+    { label: 'Guides', to: '/blog' },
     { label: 'Contact', to: '/contact' },
     { label: 'Resume', href: site.resumeUrl, resume: true },
   ]

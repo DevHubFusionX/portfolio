@@ -3,6 +3,7 @@ import InView from './InView'
 import { site } from '../data/site'
 import { Link } from 'react-router-dom'
 import { scrollToTarget } from '../lib/smoothScroll'
+import { whatsappUrl, onWhatsAppClick, trackCta } from '../lib/whatsapp'
 
 export default function Footer() {
   const [copied, setCopied] = useState(false)
@@ -39,13 +40,36 @@ export default function Footer() {
           Let’s make complex software feel <span className="text-rose">simple</span>.
         </p>
 
-        <Link
-          to="/contact"
-          className="reveal group mt-6 inline-flex w-fit items-center gap-2.5 rounded-full bg-rose px-5 py-3 text-[14.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-white hover:text-ink md:mt-8 md:px-6 md:py-3.5 md:text-[15px]"
-          style={{ '--d': '.15s' }}
-        >
-          Start a project <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-        </Link>
+        <div className="reveal mt-6 flex flex-wrap items-center gap-3 md:mt-8" style={{ '--d': '.15s' }}>
+          <Link
+            to="/contact"
+            onClick={() => trackCta('start_project_click', { location: 'footer' })}
+            className="group inline-flex w-fit items-center gap-2.5 rounded-full bg-rose px-5 py-3 text-[14.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-white hover:text-ink md:px-6 md:py-3.5 md:text-[15px]"
+          >
+            Start a project <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
+          <a
+            href={whatsappUrl('general')}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onWhatsAppClick('footer', 'general')}
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-[14.5px] font-semibold leading-none text-paper no-underline transition-colors hover:border-live hover:text-white md:px-6 md:py-3.5 md:text-[15px]"
+          >
+            <i aria-hidden="true" className="h-2 w-2 rounded-full bg-live" />
+            WhatsApp me
+          </a>
+        </div>
+
+        <nav aria-label="Services and guides" className="reveal mt-8 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-white/10 pt-6 font-mono text-[.68rem] uppercase tracking-[.09em] text-white/55" style={{ '--d': '.18s' }}>
+          <Link to="/website-prices-nigeria" className="text-inherit no-underline transition-colors hover:text-paper">Pricing</Link>
+          <Link to="/web-design-lagos" className="text-inherit no-underline transition-colors hover:text-paper">Web Design Lagos</Link>
+          <Link to="/shortlet-website-design-nigeria" className="text-inherit no-underline transition-colors hover:text-paper">Shortlet Websites</Link>
+          <Link to="/hotel-website-design-lagos" className="text-inherit no-underline transition-colors hover:text-paper">Hotel Websites</Link>
+          <Link to="/event-centre-website-design-nigeria" className="text-inherit no-underline transition-colors hover:text-paper">Event Centres</Link>
+          <Link to="/design-engineer-for-agencies" className="text-inherit no-underline transition-colors hover:text-paper">For Agencies</Link>
+          <Link to="/full-stack-developer-for-hire" className="text-inherit no-underline transition-colors hover:text-paper">Full-Stack Hiring</Link>
+          <Link to="/blog" className="text-inherit no-underline transition-colors hover:text-paper">Guides</Link>
+        </nav>
 
         <div className="reveal mt-7 flex flex-col gap-y-5 md:mt-10 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8" style={{ '--d': '.2s' }}>
           <div className="flex min-w-0 items-center gap-[1.1ch]">
@@ -92,7 +116,7 @@ export default function Footer() {
         </p>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/10 pt-5 font-mono text-[.66rem] tracking-[.05em] text-white/50 md:mt-6 md:pt-6 md:text-[.7rem]">
-          <span>© {new Date().getFullYear()} {site.name.toLowerCase()}</span>
+          <span>© {new Date().getFullYear()} {site.name.toLowerCase()} · devhubfusionx · {site.location} · {site.phone}</span>
           <button
             type="button"
             onClick={() => scrollToTarget(0)}

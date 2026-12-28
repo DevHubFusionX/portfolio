@@ -5,17 +5,18 @@ import StatusPill from '../components/StatusPill'
 import SectionTitle from '../components/SectionTitle'
 import Badge from '../components/Badge'
 import CasesStack from '../components/CasesStack'
-import WebsitesGrid from '../components/WebsitesGrid'
 import CapabilityBlocks from '../components/CapabilityBlocks'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { useInView } from '../hooks/useInView'
 import { site, projects } from '../data/site'
 import images from '../data/images.json'
 import { useResume } from '../components/ResumeModal'
+import { whatsappUrl, onWhatsAppClick, trackCta } from '../lib/whatsapp'
 
 const ShowcaseCarouselCTA = lazy(() => import('../components/ShowcaseCarouselCTA'))
 
 const gutter = 'px-[clamp(20px,4vw,56px)]'
+const linkedin = site.socials.find((s) => s.label === 'LinkedIn')
 
 export default function Home() {
   const desktop = useMediaQuery('(min-width: 768px)')
@@ -25,7 +26,6 @@ export default function Home() {
       <Hero />
       <Statement />
       <Cases />
-      <WebsitesGrid />
       <CapabilityBlocks />
       {desktop && (
         <Suspense fallback={null}>
@@ -94,67 +94,89 @@ function Hero() {
       {/* Desktop: badge hangs on a long lanyard from the top, right of centre */}
       {desktop && <Badge strap={strap} width={bw} className="absolute left-[72%] top-0 z-[6] -translate-x-1/2" />}
 
-      {/* Claim, proof links and the link down to the work */}
+      {/* Claim, subhead, price line and the link down to the work */}
       <div className={`hidden md:block md:pt-[clamp(120px,19vh,190px)] ${gutter} md:px-[max(clamp(20px,4vw,56px),calc((100%_-_1420px)/2))]`}>
         <div className="settle md:max-w-[56%]" style={{ '--d': '.35s' }}>
           <Claim className="hidden md:block" />
-          <nav aria-label="Highlights" className="mt-[26px] font-mono text-[11.5px] uppercase leading-[1.75] tracking-[.075em] text-dim md:mt-[clamp(28px,4vh,44px)] md:text-[13px] md:leading-[1.85]">
-            {site.hero.proof.map((p) => (
-              <Link key={p.label} to={`/projects/${p.project}`} className="group flex items-baseline gap-[.9ch] whitespace-nowrap text-inherit no-underline transition-colors hover:text-ink">
-                {p.label}
-                <i className="-translate-x-1 not-italic opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0 group-hover:opacity-100">→</i>
-              </Link>
-            ))}
-          </nav>
-          {site.hero.stats && (
-            <p className="m-0 mt-[clamp(14px,2vh,20px)] flex flex-wrap items-center gap-x-[1.1ch] text-[15px] leading-[1.4] text-dim">
-              {site.hero.stats.map((s, i) => (
-                <span key={s} className="inline-flex items-center gap-x-[1.1ch]">
-                  {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-ink/25" />}
-                  <span className={i === 0 ? 'font-medium text-ink' : ''}>{s}</span>
-                </span>
-              ))}
+          {site.hero.subhead && (
+            <p className="m-0 mt-4 max-w-[46ch] text-[clamp(15px,1.25vw,18px)] font-medium leading-[1.45] text-dim">
+              {site.hero.subhead}
             </p>
           )}
-          <div className="mt-[clamp(26px,4vh,40px)] flex flex-wrap items-center gap-6">
+          {site.hero.priceLine && (
+            <p className="m-0 mt-[clamp(14px,2vh,20px)] text-[15px] font-medium leading-[1.45] text-ink">
+              <Link
+                to="/website-prices-nigeria"
+                className="border-b border-ink/25 pb-0.5 text-ink no-underline transition-colors hover:border-rose hover:text-rose"
+              >
+                {site.hero.priceLine}
+              </Link>
+            </p>
+          )}
+          <div className="mt-[clamp(24px,3.6vh,36px)] flex flex-wrap items-center gap-3.5">
             <Link
               to="/contact"
+              onClick={() => trackCta('start_project_click', { location: 'hero_desktop' })}
               className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[15px] font-semibold leading-none text-white no-underline transition-colors hover:bg-rose"
             >
               Start a project <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
             <a
-              href="#projects"
-              className="group inline-flex items-baseline gap-2.5 text-[16px] font-medium leading-none text-ink no-underline"
+              href={whatsappUrl('general')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onWhatsAppClick('hero_desktop', 'general')}
+              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-[15px] font-semibold leading-none text-ink no-underline transition-colors hover:border-live hover:text-live"
             >
-              <span className="border-b border-ink/30 pb-1 transition-colors group-hover:border-ink">See selected work</span>
+              <i aria-hidden="true" className="h-2 w-2 rounded-full bg-live" />
+              WhatsApp
+            </a>
+            <a
+              href="#projects"
+              className="group ml-1.5 inline-flex items-baseline gap-2 text-[15px] font-medium leading-none text-ink no-underline"
+            >
+              <span className="border-b border-ink/30 pb-1 transition-colors group-hover:border-ink">See work</span>
               <span aria-hidden="true" className="border-b border-ink/30 pb-1 transition-transform duration-300 ease-settle group-hover:translate-y-[3px]">↓</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Mobile top: short claim + CTA + right-aligned intro */}
+      {/* Mobile top: short claim + keyword subhead + price line + dual CTAs */}
       <div className={`settle pt-[84px] md:hidden ${gutter}`} style={{ '--d': '.3s' }}>
         <p className="m-0 max-w-[24ch] font-display text-[clamp(19px,5.6vw,23px)] font-medium leading-[1.2] tracking-[-.025em]">
           {site.hero.claim.join(' ')}
         </p>
-        <div className="mt-4 flex items-center justify-between gap-4">
+        {site.hero.subhead && (
+          <p className="m-0 mt-2 max-w-[34ch] text-[13.5px] leading-[1.45] text-dim">
+            {site.hero.subhead}
+          </p>
+        )}
+        {site.hero.priceLine && (
+          <p className="m-0 mt-2 text-[13px] font-medium leading-[1.4] text-dim">
+            <Link to="/website-prices-nigeria" className="border-b border-hairline pb-px text-ink no-underline">
+              {site.hero.priceLine}
+            </Link>
+          </p>
+        )}
+        <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
           <Link
             to="/contact"
+            onClick={() => trackCta('start_project_click', { location: 'hero_mobile' })}
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[13.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-rose"
           >
             Start a project <span aria-hidden="true">→</span>
           </Link>
-          <p className="m-0 max-w-[22ch] text-right text-[14px] leading-[1.4] text-dim">
-            {site.hero.more}{' '}
-            {site.hero.moreLink && (
-              <Link to={`/projects/${site.hero.moreLink.project}`} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-                {site.hero.moreLink.label}
-              </Link>
-            )}
-            .
-          </p>
+          <a
+            href={whatsappUrl('general')}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onWhatsAppClick('hero_mobile', 'general')}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-hairline bg-white px-4 py-2.5 text-[13.5px] font-semibold leading-none text-ink no-underline transition-colors hover:border-live hover:text-live"
+          >
+            <i aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-live" />
+            WhatsApp
+          </a>
         </div>
       </div>
 
@@ -252,13 +274,25 @@ function Statement() {
             )}
             <span className="flex flex-col gap-1">
               <span className="text-[14.5px] font-semibold leading-tight">{site.name}</span>
-              <a
-                href={site.resumeUrl}
-                onClick={openResume}
-                className="self-start border-b border-hairline pb-px text-[13.5px] font-medium leading-tight text-dim no-underline transition-colors hover:border-ink hover:text-ink"
-              >
-                Read my resume <span aria-hidden="true">↗</span>
-              </a>
+              <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <a
+                  href={site.resumeUrl}
+                  onClick={openResume}
+                  className="border-b border-hairline pb-px text-[13.5px] font-medium leading-tight text-dim no-underline transition-colors hover:border-ink hover:text-ink"
+                >
+                  Read my resume <span aria-hidden="true">↗</span>
+                </a>
+                {linkedin && (
+                  <a
+                    href={linkedin.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border-b border-hairline pb-px text-[13.5px] font-medium leading-tight text-dim no-underline transition-colors hover:border-ink hover:text-ink"
+                  >
+                    LinkedIn <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </span>
             </span>
           </InView>
 
@@ -304,30 +338,81 @@ function Cases() {
           ))}
         </div>
 
+        {site.testimonials?.length > 0 && (
+          <div className="reveal mt-[clamp(2rem,4vw,3rem)] grid gap-6 border-t border-hairline pt-[clamp(1.8rem,3.5vw,2.6rem)] md:grid-cols-2" style={{ '--d': '.08s' }}>
+            {site.testimonials.map((t) => (
+              <figure key={t.name + t.company} className="m-0 rounded-2xl bg-well p-6">
+                <blockquote className="m-0 text-[15.5px] leading-[1.6] text-ink">“{t.quote}”</blockquote>
+                <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[.08em] text-dim">
+                  <strong className="font-semibold text-ink">{t.name}</strong>
+                  {t.role || t.company ? ` · ${[t.role, t.company].filter(Boolean).join(', ')}` : ''}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
         <div className="reveal mt-[clamp(2rem,4vw,3rem)] flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-panel px-6 py-6 md:px-8 md:py-7" style={{ '--d': '.12s' }}>
           <div>
             <p className="m-0 font-display text-[clamp(1.25rem,2vw,1.65rem)] font-medium leading-tight tracking-[-.03em] text-ink">
-              Have a product or website to ship?
+              Have a website or web app to ship?
             </p>
             <p className="m-0 mt-1.5 text-[14.5px] text-dim">
-              Share your brief for a clear timeline, scope and fixed quote.
+              {site.hero.priceLine}. Reply within 24 hours with a clear plan and fixed quote.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
-              to="/projects"
-              className="border-b border-ink/25 pb-0.5 text-[14.5px] font-medium text-ink no-underline transition-colors hover:border-ink"
+              to="/website-prices-nigeria"
+              className="mr-1 border-b border-ink/25 pb-0.5 text-[14.5px] font-medium text-ink no-underline transition-colors hover:border-ink"
             >
-              All projects <span aria-hidden="true">↗</span>
+              See pricing <span aria-hidden="true">→</span>
             </Link>
+            <a
+              href={whatsappUrl('general')}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onWhatsAppClick('cases_cta', 'general')}
+              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-5 py-3 text-[14.5px] font-semibold leading-none text-ink no-underline transition-colors hover:border-live hover:text-live"
+            >
+              <i aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-live" />
+              WhatsApp
+            </a>
             <Link
               to="/contact"
+              onClick={() => trackCta('start_project_click', { location: 'cases_cta' })}
               className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-rose"
             >
               Start a project <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </div>
         </div>
+
+        {/* Direct internal links to Tier-1 money & pricing pages */}
+        <nav aria-label="Services and pricing" className="reveal mt-[clamp(2.2rem,4vw,3rem)] border-t border-hairline pt-6" style={{ '--d': '.16s' }}>
+          <p className="m-0 mb-4 font-mono text-[10.5px] uppercase tracking-[.14em] text-dim">Services &amp; pricing</p>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-4">
+            {[
+              { label: 'Web design Lagos', to: '/web-design-lagos' },
+              { label: 'Website prices Nigeria', to: '/website-prices-nigeria' },
+              { label: 'Shortlet websites', to: '/shortlet-website-design-nigeria' },
+              { label: 'Hotel websites', to: '/hotel-website-design-lagos' },
+              { label: 'Event centre websites', to: '/event-centre-website-design-nigeria' },
+              { label: 'WhatsApp ordering', to: '/whatsapp-ordering-website-nigeria' },
+              { label: 'Business websites', to: '/business-website-design-nigeria' },
+              { label: 'Booking websites', to: '/booking-website-lagos' },
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="group inline-flex items-center justify-between gap-2 border-b border-hairline py-2 text-[14px] font-medium text-ink no-underline transition-colors hover:border-ink hover:text-rose"
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true" className="text-[12px] text-dim transition-transform group-hover:translate-x-0.5 group-hover:text-rose">→</span>
+              </Link>
+            ))}
+          </div>
+        </nav>
       </InView>
     </section>
   )

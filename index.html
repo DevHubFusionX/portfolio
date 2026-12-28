@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="is-loading">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -115,6 +115,19 @@
         var count = el.querySelector('.ld-count')
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+        // Skip the preloader on repeat visits in the same session, deep landing pages, or automated browsers
+        var isHome = location.pathname === '/' || location.pathname === ''
+        var isBot = !!navigator.webdriver
+        var seen = false
+        try { seen = sessionStorage.getItem('ld_seen') === '1'; sessionStorage.setItem('ld_seen', '1') } catch (e) {}
+        if (!isHome || seen || isBot || reduce) {
+          root.classList.remove('is-loading')
+          root.classList.add('name-landed')
+          el.remove()
+          return
+        }
+        root.classList.add('is-loading')
+
         // Populate preloader text only via JS so crawlers, screen readers and slow JS never see "Loading 000"
         el.querySelector('[data-ld="brand"]').textContent = 'Portfolio'
         el.querySelector('[data-ld="role"]').textContent = 'Designer & Developer'
@@ -143,7 +156,7 @@
         })
         var letters = [].slice.call(nameEl.querySelectorAll('.ld-l'))
 
-        var MIN = reduce ? 150 : 750 // keep first paint fast on slower mobile networks
+        var MIN = reduce ? 100 : 380 // short, snappy preloader on first visit
         var start = 0, p = 0, done = false
         var loaded = document.readyState === 'complete'
         window.addEventListener('load', function () { loaded = true })
@@ -158,13 +171,13 @@
         if (document.fonts && document.fonts.load) {
           Promise.race([
             document.fonts.load('800 100px "Bricolage Grotesque"'),
-            new Promise(function (r) { setTimeout(r, 450) }),
+            new Promise(function (r) { setTimeout(r, 280) }),
           ]).then(begin, begin)
         } else begin()
 
         function tick(now) {
           var t = Math.min((now - start) / MIN, 1)
-          var ready = (loaded && window.__appMounted) || now - start > 2400
+          var ready = (loaded && window.__appMounted) || now - start > 1300
           var eased = 1 - Math.pow(1 - t, 3)
           var target = ready ? eased : Math.min(eased, 0.9)
           p += (target - p) * 0.25

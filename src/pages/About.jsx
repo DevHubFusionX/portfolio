@@ -3,11 +3,13 @@ import InView from '../components/InView'
 import { wrap, Label, Row, h2, p, Facts } from '../components/Grid12'
 import { site, projects } from '../data/site'
 import { imgProps } from '../lib/img'
+import { useResume } from '../components/ResumeModal'
 
 const sec = 'pt-[clamp(4rem,8vw,6.2rem)]'
 
 export default function About() {
   const { about } = site
+  const openResume = useResume()
   return (
     <div style={{ '--accent': 'var(--color-rose)' }}>
       {/* Hero: text in columns 1–7, photo in 9–12 */}
@@ -19,13 +21,36 @@ export default function About() {
               <span className="mask-line"><span>{about.statement}</span></span>
             </h1>
             <p className={`reveal ${p}`} style={{ '--d': '.1s' }}>{about.lead}</p>
-            <div className="reveal mt-8 flex flex-wrap items-center gap-6" style={{ '--d': '.2s' }}>
+            <div className="reveal mt-8 flex flex-wrap items-center gap-5" style={{ '--d': '.2s' }}>
               <span className="inline-flex items-center gap-[.55rem] text-[15px] font-medium leading-none before:h-2 before:w-2 before:rounded-full before:bg-[#2f9e62] before:shadow-[0_0_0_4px_rgba(47,158,98,.15)]">
                 {site.status}
               </span>
               <Link to="/#projects" className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-[13px] text-[15px] font-semibold leading-none text-white no-underline transition-colors hover:bg-black">
                 See selected work <span aria-hidden="true" className="transition-transform group-hover:translate-y-[3px]">↓</span>
               </Link>
+              <a
+                href="https://www.linkedin.com/in/anyanwu-franklin-07b1bb272"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-ink/25 pb-0.5 text-[14.5px] font-medium text-ink no-underline transition-colors hover:border-ink"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href="https://github.com/DevHubFusionX"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-b border-ink/25 pb-0.5 text-[14.5px] font-medium text-ink no-underline transition-colors hover:border-ink"
+              >
+                GitHub ↗
+              </a>
+              <button
+                type="button"
+                onClick={openResume}
+                className="cursor-pointer border-0 border-b border-ink/25 bg-transparent px-0 pb-0.5 font-sans text-[14.5px] font-medium text-ink transition-colors hover:border-ink"
+              >
+                Resume ↗
+              </button>
             </div>
           </div>
           <figure className="reveal relative m-0 mt-10 aspect-[4/5] overflow-hidden rounded-[clamp(1.2rem,2.2vw,1.8rem)] bg-[#e7e7ea] md:col-span-4 md:col-start-9 md:mt-0" style={{ '--d': '.25s' }}>
@@ -39,6 +64,28 @@ export default function About() {
 
         <div className={wrap}>
           <Facts items={about.facts} className="reveal mt-[clamp(2.6rem,5vw,3.6rem)]" />
+        </div>
+      </InView>
+
+      {/* Entity summary for humans, search engines & LLMs */}
+      <InView className={sec}>
+        <div className={wrap}>
+          <Row label="Profile & services">
+            <h2 className={`reveal ${h2}`}>Franklin Anyanwu — DevHubFusionX</h2>
+            <p className={`reveal ${p}`} style={{ '--d': '.06s' }}>
+              Lead full-stack web developer and product designer based in Lagos, Nigeria, working remotely worldwide. I focus strictly on fast, custom web products: business websites (from ₦250,000 / $950), booking enquiry sites (from ₦200,000), live booking engines (from ₦450,000), WhatsApp catalogue storefronts (from ₦200,000 / $750), full online stores (from ₦600,000 / $1,800), web apps and MVPs (from ₦1,200,000 / $2,500), and agency overflow (from ₦300,000/month).
+            </p>
+            <p className={`reveal m-0 mt-4 font-mono text-[12px] leading-[1.8] text-dim`} style={{ '--d': '.1s' }}>
+              Stack: {site.techStack.join(' · ')}
+            </p>
+            <p className="reveal m-0 mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14.5px]" style={{ '--d': '.14s' }}>
+              <a href={`mailto:${site.email}`} className="border-b border-ink/25 pb-0.5 font-medium text-ink no-underline hover:border-ink">{site.email}</a>
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="border-b border-ink/25 pb-0.5 font-medium text-ink no-underline hover:border-ink">{site.phone}</a>
+              <Link to="/website-prices-nigeria" className="border-b border-ink/25 pb-0.5 font-medium text-ink no-underline hover:border-ink">Website prices →</Link>
+              <a href="https://x.com/DevHubFusionX" target="_blank" rel="noopener noreferrer" className="border-b border-ink/25 pb-0.5 font-medium text-ink no-underline hover:border-ink">X ↗</a>
+              <a href="https://tiktok.com/@DevHubFusionX" target="_blank" rel="noopener noreferrer" className="border-b border-ink/25 pb-0.5 font-medium text-ink no-underline hover:border-ink">TikTok ↗</a>
+            </p>
+          </Row>
         </div>
       </InView>
 

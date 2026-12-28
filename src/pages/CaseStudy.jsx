@@ -6,6 +6,7 @@ import { imgProps } from '../lib/img'
 import { wrap, Label, Row, h2, p, Facts } from '../components/Grid12'
 import NotFound from './NotFound'
 import { projects } from '../data/site'
+import { whatsappUrl, onWhatsAppClick } from '../lib/whatsapp'
 
 export default function CaseStudy() {
   const { slug } = useParams()
@@ -13,60 +14,92 @@ export default function CaseStudy() {
   if (idx === -1) return <NotFound />
   const proj = projects[idx]
   const next = projects[(idx + 1) % projects.length]
-  const live = /now|live/i.test(proj.status)
 
   return (
     <article style={{ '--accent': proj.accent }}>
-      {/* Hero */}
-      <InView className="pt-[calc(7rem+3vw)]">
+      {/* Split hero: copy + live link on left, framed screenshot on right above the fold */}
+      <InView className="pt-[calc(6rem+2vw)]">
         <div className={wrap}>
           <Link to="/projects" className="font-mono text-xs uppercase tracking-[.1em] text-dim no-underline transition-colors hover:text-ink">
             ← all projects
           </Link>
-          <Label accent className="reveal mt-10">{proj.sector}</Label>
-          <h1 className="m-0 mt-[1.4rem] font-display text-[clamp(3.8rem,10.5vw,8.6rem)] font-semibold leading-[.9] tracking-[-.065em]">
-            <span className="mask-line"><span>{proj.company}</span></span>
-          </h1>
-          <div className="reveal mt-[1.1rem] flex flex-wrap items-center gap-y-2 text-[15px] leading-[1.4]" style={{ '--d': '.1s' }}>
-            <span>{proj.role}</span>
-            <span className="ml-[.9rem] inline-flex items-center gap-2 border-l border-hairline pl-[.9rem] text-[var(--accent)] before:h-[7px] before:w-[7px] before:rounded-full before:bg-current">
-              {proj.status}
-            </span>
-            <span className="ml-[.9rem] border-l border-hairline pl-[.9rem] font-mono text-[.76rem] text-dim">{proj.years}</span>
+
+          <div className="mt-8 grid items-center gap-8 md:grid-cols-12 md:gap-x-8">
+            <div className="md:col-span-6">
+              <Label accent className="reveal">{proj.sector}</Label>
+              <h1 className="m-0 mt-3 font-display text-[clamp(2.8rem,6.2vw,5.2rem)] font-semibold leading-[.94] tracking-[-.055em]">
+                <span className="mask-line"><span>{proj.company}</span></span>
+              </h1>
+              <div className="reveal mt-4 flex flex-wrap items-center gap-y-2 text-[14.5px] leading-[1.4]" style={{ '--d': '.08s' }}>
+                <span className="font-medium text-ink">{proj.role}</span>
+                <span className="ml-[.9rem] inline-flex items-center gap-2 border-l border-hairline pl-[.9rem] text-[var(--accent)] before:h-[7px] before:w-[7px] before:rounded-full before:bg-current">
+                  {proj.status}
+                </span>
+                <span className="ml-[.9rem] border-l border-hairline pl-[.9rem] font-mono text-[.74rem] text-dim">{proj.years}</span>
+              </div>
+
+              {proj.outcome && (
+                <p className="reveal m-0 mt-5 border-l-2 border-[var(--accent)] pl-4 text-[clamp(1.02rem,1.3vw,1.15rem)] font-medium leading-[1.45] text-ink" style={{ '--d': '.12s' }}>
+                  {proj.outcome}
+                </p>
+              )}
+
+              <p className="reveal m-0 mt-4 max-w-[54ch] text-[15.5px] leading-[1.6] text-dim" style={{ '--d': '.15s' }}>
+                {proj.summary}
+              </p>
+
+              <div className="reveal mt-6 flex flex-wrap items-center gap-3" style={{ '--d': '.18s' }}>
+                {proj.href && (
+                  <a
+                    href={proj.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[14.5px] font-semibold leading-none text-white no-underline transition-colors hover:bg-[var(--accent)]"
+                  >
+                    {proj.isPreview ? 'View live preview' : 'Visit the live site'}
+                    <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                  </a>
+                )}
+                <a
+                  href={whatsappUrl('general', `Hi Franklin, I saw the ${proj.company} case study and I’d like something similar.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onWhatsAppClick('case_study_hero', proj.slug)}
+                  className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white px-4 py-3 text-[14px] font-semibold leading-none text-ink no-underline transition-colors hover:border-live hover:text-live"
+                >
+                  <i aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-live" />
+                  Build something similar
+                </a>
+              </div>
+            </div>
+
+            <div className="reveal md:col-span-6" style={{ '--d': '.2s' }}>
+              <div className="group">
+                <ProjectVisual project={proj} priority className="aspect-[4/3] rounded-[clamp(1.2rem,2vw,1.8rem)]" />
+              </div>
+            </div>
           </div>
-          <p className="reveal m-0 mt-8 max-w-[56ch] text-[clamp(1.1rem,1.6vw,1.3rem)] leading-[1.55]" style={{ '--d': '.15s' }}>
-            {proj.summary}
-          </p>
-          {proj.href && (
-            <a
-              href={proj.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="reveal group mt-7 inline-flex items-center gap-2.5 rounded-full bg-ink px-5 py-[13px] text-[15px] font-semibold leading-none text-white no-underline transition-colors hover:bg-[var(--accent)]"
-              style={{ '--d': '.18s' }}
-            >
-              {proj.isPreview ? 'View live preview' : 'Visit the live site'}
-              <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-            </a>
-          )}
 
-          <Facts items={proj.meta} className="reveal mt-[clamp(2.6rem,5vw,3.6rem)]" />
+          <Facts items={proj.meta} className="reveal mt-[clamp(2.4rem,4.5vw,3.4rem)]" />
 
-          <dl className="reveal m-0 mt-10 grid grid-cols-2 gap-6 md:flex md:gap-14" style={{ '--d': '.2s' }}>
+          <dl className="reveal m-0 mt-8 grid grid-cols-2 gap-6 md:flex md:gap-14" style={{ '--d': '.22s' }}>
             {proj.stats.map((s) => (
               <div key={s.label}>
-                <dt className="font-display text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-none tracking-[-.045em]">{s.value}</dt>
+                <dt className="font-display text-[clamp(2rem,4vw,3.2rem)] font-semibold leading-none tracking-[-.045em]">{s.value}</dt>
                 <dd className="m-0 mt-2 font-mono text-[.68rem] uppercase tracking-[.06em] text-dim">{s.label}</dd>
               </div>
             ))}
           </dl>
-        </div>
 
-        {/* Big screenshot in a dark rounded frame */}
-        <div className="reveal mx-auto mt-[clamp(1.8rem,4vw,2.8rem)] w-full max-w-[1400px] px-[clamp(.75rem,2vw,1.5rem)]" style={{ '--d': '.25s' }}>
-          <div className="group">
-            <ProjectVisual project={proj} priority className="aspect-[4/3] rounded-[clamp(1.3rem,2.4vw,2rem)] md:aspect-[16/9]" />
-          </div>
+          {proj.testimonial?.quote && (
+            <figure className="reveal m-0 mt-10 max-w-[68ch] rounded-2xl bg-well p-6 md:p-8" style={{ '--d': '.24s' }}>
+              <blockquote className="m-0 text-[16px] leading-[1.6] text-ink">“{proj.testimonial.quote}”</blockquote>
+              <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[.08em] text-dim">
+                <strong className="font-semibold text-ink">{proj.testimonial.name}</strong>
+                {proj.testimonial.role ? ` · ${proj.testimonial.role}` : ''}
+              </figcaption>
+            </figure>
+          )}
         </div>
       </InView>
 

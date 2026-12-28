@@ -22,7 +22,7 @@ export const site = {
   aboutPhoto: '/img/me-about.webp', // About page portrait
   socials: [
     { label: 'GitHub', href: 'https://github.com/DevHubFusionX' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/devhubfusionx' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/anyanwu-franklin-07b1bb272' },
     { label: 'X', href: 'https://x.com/DevHubFusionX' },
     { label: 'WhatsApp', href: 'https://wa.me/2348030531624' },
     { label: 'TikTok', href: 'https://tiktok.com/@DevHubFusionX' },
@@ -31,17 +31,173 @@ export const site = {
   hero: {
     // Big claim, one entry per line
     claim: ['I design products', 'people can’t afford', 'to get wrong.'],
+    // Keyword subhead directly below the claim
+    subhead: 'Web designer in Lagos building booking websites, WhatsApp stores and business systems.',
     // Proof links under the claim (each opens a case study). Keep this to the two core
     // projects; the rest live in "Selected work" and the Projects page.
     proof: [
       { label: 'Darafort, freight rates on the page', project: 'darafort' },
       { label: 'Moderate’s Textile, fabric store with WhatsApp ordering', project: 'moderates-textile' },
     ],
-    // One line of facts under the proof links (desktop)
-    stats: ['5+ years', '20+ projects shipped', 'Lagos → worldwide'],
+    // Price line directly under the hero proof links
+    priceLine: 'Focused websites from ₦200,000 · Business websites from ₦250,000 · Online stores from ₦600,000',
+    // One line of facts under the price line (desktop)
+    stats: ['5+ years', '20+ web projects shipped', 'Lagos → worldwide'],
     // Short intro (shown on phones under the claim)
-    more: '5+ years designing and building web apps and platforms. Now building at',
+    more: '5+ years designing and building fast web products. Currently at',
     moreLink: { label: 'Nemvol', project: 'nemvol' },
+  },
+
+  // Approved client quotes only (add entries only after explicit client permission).
+  testimonials: [],
+
+  // Clear Nigerian (₦) + International ($) pricing used across /website-prices-nigeria, /contact, schema and llms.txt
+  pricing: {
+    heading: 'Clear starting prices. No guessing.',
+    intro:
+      'Every project gets a fixed quote before work starts. These are starting prices for the scope shown — if your project needs more, I will tell you exactly what changes the price before you pay anything.',
+    currencyNote: '50% to start, 50% before launch. You own your domain, accounts and content. Domain, hosting and payment-provider fees are paid at cost in your name unless your quote says they are included.',
+    depositRule: '50% to start, 50% before launch.',
+    focusedNote: {
+      ngn: 'Need a single-page focused site? One offer, WhatsApp CTA and basic SEO start from ₦150,000.',
+      usd: 'Need a single-page focused site? One offer, design + build and basic SEO start from $500.',
+    },
+    careNote: {
+      ngn: 'Optional care plan from ₦30,000/month (updates, backups, small edits). Store or booking care from ₦50,000/month.',
+      usd: 'Optional care plan available for ongoing updates, backups and priority fixes.',
+    },
+    tiers: [
+      {
+        id: 'booking',
+        name: 'Booking enquiry site',
+        priceNgn: 'From ₦200,000',
+        priceUsd: 'From $950',
+        subNgn: '7–14 days · Live engine from ₦450,000',
+        subUsd: '7–14 days · Live engine from $1,800',
+        timeline: '7–14 days',
+        summary: 'For shortlets, hotels and event centres. Your rooms, halls, photos, rates and amenities on one fast page, with a WhatsApp date-check button so guests message ready to book.',
+        included: [
+          'Units/halls, photos, rates & amenities clearly structured',
+          'WhatsApp date-check & booking enquiry handoff',
+          'No live availability, payment or calendar sync at this tier',
+          'Upgrade to live booking engine + Paystack from ₦450k / $1,800',
+        ],
+      },
+      {
+        id: 'business-website',
+        name: 'Business website',
+        priceNgn: 'From ₦250,000',
+        priceUsd: 'From $950',
+        subNgn: 'Up to 5 pages · Custom design',
+        subUsd: 'Up to 5 pages · Typical $950–$2,000',
+        timeline: '7–14 days',
+        summary: 'Built to make your business look serious and turn searches into enquiries. Custom-designed around how your customers decide — never a recycled template.',
+        included: [
+          'Up to 5 custom-designed pages, mobile-first',
+          'WhatsApp & contact form lead capture',
+          'Google & basic SEO setup (metadata, sitemap, schema)',
+          '2 weeks of launch support & 100% code ownership',
+        ],
+      },
+      {
+        id: 'whatsapp-store',
+        name: 'WhatsApp catalogue storefront',
+        priceNgn: 'From ₦200,000',
+        priceUsd: 'From $750',
+        subNgn: 'Custom catalogue + admin & training',
+        subUsd: 'Custom catalogue + admin & training',
+        timeline: '7–14 days',
+        summary: 'Your products priced and organised on one fast page. Customers pick what they want and order straight to your WhatsApp with the product and price already filled in.',
+        included: [
+          'Custom catalogue with categories, search & clear prices',
+          'Prefilled one-tap WhatsApp order messages',
+          'Easy admin page + owner training so you update prices yourself',
+          'First products loaded, Google/SEO setup & launch support',
+        ],
+      },
+      {
+        id: 'full-store',
+        name: 'Full online store',
+        priceNgn: 'From ₦600,000',
+        priceUsd: 'From $1,800',
+        subNgn: 'Paystack / Flutterwave · 30 days support',
+        subUsd: 'Typical $1,800–$3,500 · Checkout & admin',
+        timeline: '4–8 weeks',
+        summary: 'For businesses ready to take paid orders without chasing transfers in chat. Complete cart, checkout, order management, delivery rules and owner training.',
+        included: [
+          'Cart, checkout & Paystack / Flutterwave payments',
+          'Order & inventory management dashboard',
+          'Delivery zones, shipping rules & notifications',
+          'Owner training & 30 days of launch support',
+        ],
+      },
+      {
+        id: 'web-app',
+        name: 'Web app, dashboard or MVP',
+        priceNgn: 'From ₦1,200,000',
+        priceUsd: 'From $2,500',
+        subNgn: 'One core workflow · Fixed scope first',
+        subUsd: 'Typical $2,500–$5,000 · One core workflow',
+        timeline: '6–12 weeks',
+        summary: 'One core workflow built properly: sign-in, database, dashboard or admin, and deployment. Fixed scope first, so you know what ships and what it costs.',
+        included: [
+          'Product UX & interactive preview before full build',
+          'Authentication, database & core workflow engineering',
+          'Admin or customer dashboard built in React / Next.js / Node',
+          'Deployment, documentation & full repository handover',
+        ],
+      },
+      {
+        id: 'agency',
+        name: 'Agency overflow',
+        priceNgn: 'From ₦300,000/month',
+        priceUsd: 'From $1,500/build',
+        subNgn: 'Limited monthly capacity · White-label',
+        subUsd: 'Or $1,500/month part-time capacity',
+        timeline: 'Defined queue · async',
+        summary: 'Design-engineer capacity for agencies that need a client site shipped without hiring. White-label available, defined queue, direct communication.',
+        included: [
+          'Figma-to-production React, Next.js & Tailwind builds',
+          'White-label delivery under your agency brand',
+          'Clean PRs, responsive QA & performance polish',
+          'Direct async Slack, Linear or WhatsApp updates',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Why not ₦100,000 like some website offers?',
+        a: 'Those are usually recycled template sites. They can be fine for a basic presence. My work is custom-designed around how your customers enquire, book or buy, with WhatsApp ordering, Google setup and support included in the scope shown.',
+      },
+      {
+        q: 'What is the difference between a booking enquiry site and a booking engine?',
+        a: 'A booking enquiry site (from ₦200,000 / $950) shows your rooms, halls, rates, photos and amenities with a WhatsApp date-check button. A live booking engine (from ₦450,000 / $1,800) adds live availability, online Paystack deposits, admin controls and automated confirmations.',
+      },
+      {
+        q: 'What is the difference between a WhatsApp catalogue and a full online store?',
+        a: 'A WhatsApp catalogue storefront (from ₦200,000 / $750) organises your products with prices, admin training, first products loaded and one-tap prefilled WhatsApp orders. A full online store (from ₦600,000 / $1,800) adds cart, online Paystack/Flutterwave checkout, order management and delivery rules.',
+      },
+      {
+        q: 'Where are you based and do you work remotely?',
+        a: 'I am based in Lagos, Nigeria and work remotely with businesses, founders and agencies worldwide over WhatsApp, email and video calls.',
+      },
+      {
+        q: 'Can you reduce the price?',
+        a: 'Yes — by reducing scope. Fewer pages, fewer products loaded, or enquiry-only instead of online payment. I will show you what comes out so the price stays honest.',
+      },
+      {
+        q: 'Do you take payment before I see anything?',
+        a: 'For shortlet, hotel, event and catalogue projects, I can prepare a short sample first so you see your own business on the page. Full build starts with 50% deposit after we agree scope and fixed price.',
+      },
+      {
+        q: 'How does payment and ownership work?',
+        a: '50% to start, 50% before launch for websites and stores. Larger web apps bill across clear milestones. You own your domain, accounts, design files and code. Domain, hosting and payment-provider fees are paid at cost in your name unless your quote says they are included.',
+      },
+      {
+        q: 'How fast do you reply to enquiries?',
+        a: 'Fixed quote within 24 hours after a quick scope call or WhatsApp message.',
+      },
+    ],
   },
 
   // "Work with me" page (/contact): project brief form + how I work + FAQ
@@ -51,57 +207,66 @@ export const site = {
     web3formsKey: 'da11bfea-69b5-4365-9e39-8a338b943917',
     heading: 'Let’s build something people understand at first glance.',
     intro:
-      'Tell me about your project and I’ll reply with questions, a plan and a clear quote. Websites, web apps and redesigns for startups and growing businesses, in Nigeria and worldwide.',
-    projectTypes: ['Website', 'Landing page', 'Web app or platform', 'Redesign', 'Design only (UI/UX)', 'Something else'],
+      'Tell me about your project and I’ll reply within 24 hours with questions, a clear plan and a fixed quote. Websites, booking pages, WhatsApp stores, e-commerce and web apps — in Lagos, across Nigeria and worldwide.',
+    projectTypes: [
+      'Business website',
+      'Booking page / site',
+      'WhatsApp store',
+      'Full e-commerce store',
+      'Web app or MVP',
+      'Agency overflow',
+      'Redesign',
+    ],
     budgets: [
-      'Under ₦500k (about $350)',
-      '₦500k – ₦1.5m ($350 – $1,000)',
-      '₦1.5m – ₦5m ($1,000 – $3,500)',
-      '₦5m+ ($3,500+)',
+      '₦150k – ₦200k (Focused / Enquiry / Catalogue)',
+      '₦250k – ₦450k (Business / Booking engine)',
+      '₦600k+ (Full online store)',
+      '₦1.2m+ / $2,500+ (Web app / MVP)',
+      '₦300k/mo / $1,500 (Agency overflow)',
       'Not sure yet',
     ],
     timelines: ['As soon as possible', 'Within a month', '1 – 3 months', 'Flexible'],
     steps: [
-      { title: 'Brief and call', text: 'You send the form, I read it and we have a short call about your goals, your users and what success looks like.' },
-      { title: 'Plan and quote', text: 'You get a written plan: pages and features, timeline and a fixed price. No surprises later.' },
+      { title: 'Brief and call', text: 'You send the form or WhatsApp me, I read it and reply within 24 hours to align on your goals, users and scope.' },
+      { title: 'Plan and quote', text: 'You get a written plan: pages and features, timeline and a fixed price with a 50% deposit to start. No surprises later.' },
       { title: 'Design', text: 'I design the key screens first so you can see and react to the real thing early, then the rest of the site.' },
       { title: 'Build', text: 'I build it fast and responsive, with working previews you can open on your own phone as it comes together.' },
       { title: 'Launch and support', text: 'I handle the launch, domain and search basics, then stay on hand for fixes and improvements.' },
     ],
     durations: [
-      { label: 'Landing page', value: '1 – 2 weeks' },
-      { label: 'Business website', value: '2 – 4 weeks' },
-      { label: 'Web app or platform', value: '6 – 12 weeks' },
-      { label: 'Redesign', value: '2 – 6 weeks' },
+      { label: 'Focused / Business / Enquiry site', value: '7 – 14 days' },
+      { label: 'WhatsApp catalogue storefront', value: '7 – 14 days' },
+      { label: 'Full online store', value: '4 – 8 weeks' },
+      { label: 'Web app or MVP', value: '6 – 12 weeks' },
     ],
     faqs: [
       {
         q: 'How much does a website cost?',
-        a: 'It depends on the number of pages, the features (bookings, payments, dashboards, logins) and whether the content is ready. Pick a budget range in the form and I’ll reply with a fixed quote for your exact project.',
+        a: 'In Nigeria: booking enquiry sites and WhatsApp catalogue storefronts start from ₦200,000, business websites from ₦250,000, live booking engines from ₦450,000, full online stores from ₦600,000, web apps/MVPs from ₦1,200,000, and agency overflow from ₦300,000/month. International pricing starts from $500 (focused landing), $750 (catalogue), $950 (business site), $1,800 (full store / booking engine), and $2,500 (web app/MVP).',
       },
       {
         q: 'How long will my project take?',
-        a: 'A landing page usually takes 1–2 weeks, a business website 2–4 weeks and a web app 6–12 weeks. The plan you get before we start has the exact timeline.',
+        a: 'Focused sites, business websites, booking enquiry pages and WhatsApp catalogues typically launch in 7–14 days once content is ready. Full online stores take 4–8 weeks, and web apps or MVPs take 6–12 weeks.',
       },
       {
         q: 'Do I own the website and the code?',
-        a: 'Yes. Once the project is paid for, the design, the code and the domain are yours.',
+        a: 'Yes. Once the final balance is paid, the design, the code and the domain are 100% yours.',
+      },
+      {
+        q: 'What types of products do you build?',
+        a: 'I focus exclusively on fast, responsive web products — business websites, booking enquiry sites and engines, WhatsApp catalogue storefronts, full online stores, dashboards and web apps that work smoothly on every phone browser.',
       },
       {
         q: 'Do you work with clients outside Nigeria?',
         a: 'Yes. I’m based in Lagos and work remotely with clients worldwide, over email, WhatsApp and video calls.',
       },
       {
-        q: 'What do you need from me to start?',
-        a: 'Your goals, your logo or brand if you have one, the text and photos you have, and examples of sites you like. If something is missing, I’ll help you put it together.',
+        q: 'How fast do you reply?',
+        a: 'I reply to all project briefs and WhatsApp messages within 24 hours.',
       },
       {
         q: 'What technology do you use?',
-        a: 'Mostly React and Next.js for the front end, Node.js and TypeScript for the back end, and Vercel for hosting, so the sites are fast and easy to maintain.',
-      },
-      {
-        q: 'Do you help after launch?',
-        a: 'Yes. I fix any issues after launch and can stay on for updates, new features and improvements.',
+        a: 'Mostly React and Next.js for the front end, Node.js and TypeScript for the back end, Tailwind CSS for styling, and Vercel for hosting — fast, maintainable and SEO-ready.',
       },
     ],
   },
@@ -122,12 +287,13 @@ export const site = {
 
   capabilities: [
     'Product strategy', 'Design systems', 'UX and UI design', 'Prototyping',
-    'User research', 'Calculators & quote tools', 'Mobile apps', 'Web design',
+    'User research', 'Calculators & quote tools', 'Booking & WhatsApp flows', 'Web design',
     'Information architecture', 'Design engineering (HTML, CSS, React)',
   ],
   techStack: [
-    'Next.js', 'React', 'TypeScript', 'Node.js', 'Tailwind CSS',
-    'Figma', 'Three.js', 'PostgreSQL', 'MongoDB', 'Vercel',
+    'React', 'Next.js', 'TypeScript', 'Node.js', 'Express',
+    'Tailwind CSS', 'PostgreSQL', 'MongoDB', 'MySQL', 'Supabase',
+    'Firebase', 'Stripe', 'Paystack', 'Mapbox', 'Figma',
   ],
   deliveryProof: [
     { metric: '36 states', source: 'Darafort · Cold-Chain Logistics', detail: 'Instant freight-rate calculator, DaraOS platform UI and enterprise lead qualification.' },
@@ -135,21 +301,21 @@ export const site = {
     { metric: '36 + FCT', source: 'Dremcell · Solar Energy', detail: 'Solar load calculator with sun hours for every state, PDF spec sheets and WhatsApp booking.' },
   ],
   howIWork:
-    'I design the key screens first, then build them. You get a working preview on your own phone before the rest of the site exists. Scope, timeline and price are written down before I start, and you own the design and the code when it is paid for.',
+    'We start with a free 30-minute call. You get a fixed quote within 24 hours after scope, with 50% deposit to start and 50% before launch. I take 1–2 projects at a time, send weekly working previews you can open on your phone, include 2 weeks of post-launch support, and hand over 100% ownership of your code, design and domain.',
   mentoringText:
     'I mentor early-career designers through portfolio reviews, mock interviews and career sessions, and run workshops for design students.',
 
   // Shown in the resume modal (Resume button in the menu)
   resume: {
     headline: 'Product Designer & Full-Stack Developer · Web apps, platforms and automation',
-    linkedin: { label: 'linkedin.com/in/devhubfusionx', href: 'https://www.linkedin.com/in/devhubfusionx' },
+    linkedin: { label: 'linkedin.com/in/anyanwu-franklin-07b1bb272', href: 'https://www.linkedin.com/in/anyanwu-franklin-07b1bb272' },
     github: { label: 'github.com/DevHubFusionX', href: 'https://github.com/DevHubFusionX' },
     summary:
-      'Product designer and full-stack developer with 5+ years and 20+ projects shipped, based in Lagos and working with clients worldwide. I design and build fast web apps, business platforms and automated workflows with React, Next.js, Node.js and TypeScript, from the first screen to the production launch.',
+      'Product designer and full-stack web developer with 5+ years and 20+ web projects shipped, based in Lagos and working with clients worldwide. I design and build fast websites, booking platforms, e-commerce stores and web apps with React, Next.js, Node.js and TypeScript, from the first screen to the production launch.',
     experience: [
       {
         company: 'Nemvol', domain: 'nemvol.com', role: 'Web Designer & Developer', dates: 'Present',
-        meta: 'Product studio building websites and mobile apps for founders, delivered in 8–12 weeks.',
+        meta: 'Product studio building web products and founder platforms, delivered in 8–12 weeks.',
         bullets: [
           'Build fast, responsive web applications and interactive UI components.',
           'Built the frontend of the Nemvol website: hero, scroll-focus story section, product showcase and enquiry flow.',
@@ -279,12 +445,13 @@ const projectSource = [
   {
     slug: 'nemvol',
     company: 'Nemvol',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'Product studio',
     years: '2026',
     status: 'Live',
+    outcome: 'Shipped a founder-focused studio website with timed service tiers and a 24-hour brief flow.',
     title: 'A website that makes a new product studio feel like a safe bet',
-    summary: 'Nemvol builds websites and mobile apps for founders, with a working product in 8–12 weeks and full code ownership. I built the frontend of its website: the hero, a scroll-led story of founder pain points, a showcase of real products and an enquiry flow that does half the briefing.',
+    summary: 'Nemvol builds web products and founder platforms, with a working product in 8–12 weeks and full code ownership. I built the frontend of its website: the hero, a scroll-led story of founder pain points, a showcase of real products and an enquiry flow that does half the briefing.',
     stats: [
       { value: '8–12 wks', label: 'Delivery promise, made obvious' },
       { value: '5', label: 'Live products showcased' },
@@ -296,7 +463,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://www.nemvol.com',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Client', value: 'Nemvol Limited' },
       { label: 'Built with', value: 'Vite, Tailwind CSS' },
       { label: 'Scope', value: 'Home, products, services, about, contact' },
@@ -373,10 +540,11 @@ const projectSource = [
   {
     slug: 'darafort',
     company: 'Darafort',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'Cold-chain logistics',
     years: '2026',
     status: 'Live',
+    outcome: 'Replaced manual freight-rate calls with an instant 36-state calculator and live DaraOS dashboard preview.',
     title: 'Making cold-chain logistics in Nigeria easy to trust and easy to book',
     summary: 'Darafort moves medicines, frozen food and fresh produce across Nigeria in temperature-controlled trucks. I designed and built its website: a story-led home page, an instant freight-rate calculator, pages for its DaraOS platform and a contact form that qualifies enterprise leads.',
     stats: [
@@ -390,7 +558,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://darafort.com',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Client', value: 'Darafort, Lagos' },
       { label: 'Built with', value: 'Vite, Tailwind CSS' },
       { label: 'Scope', value: 'Website, rate calculator, platform pages' },
@@ -475,10 +643,11 @@ const projectSource = [
   {
     slug: 'darafort-climate',
     company: 'Darafort Climate',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'Climate infrastructure',
     years: '2026',
     status: 'Live',
+    outcome: 'Unified two climate-tech sites into one clear story covering solar hubs, DaraOS and measurable impact.',
     title: 'Explaining solar cold-chain infrastructure so buyers and partners trust it fast',
     summary: 'Dara Climate Technologies pairs off-grid solar refrigeration, electric refrigerated transit and live IoT telemetry under DaraOS. I designed and built its two-part climate site, Technology and Infrastructure, so buyers and partners can follow a hardware-and-software network without a sales deck.',
     stats: [
@@ -492,7 +661,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://climate.darafort.com',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Client', value: 'Darafort, Lagos' },
       { label: 'Built with', value: 'React, Vite, Tailwind CSS' },
       { label: 'Scope', value: 'Technology & Infrastructure pages, DaraOS & impact UI' },
@@ -675,11 +844,12 @@ const projectSource = [
   {
     slug: 'dremcell',
     company: 'Dremcell',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'Solar energy & clean tech',
     years: '2026',
     status: 'Live · Preview',
     isPreview: true,
+    outcome: 'Turned solar sizing into a self-serve 36-state + FCT calculator with PDF spec export and WhatsApp booking.',
     title: 'Turning solar sizing in Nigeria from guesswork into an honest interactive tool',
     seoDescription: 'Dremcell case study: solar installation website and interactive appliance load calculator designed and built for Nigerian homes and businesses.',
     summary: 'Dremcell designs and installs solar, inverter and battery systems across Lagos, Ogun, Oyo and Abuja. I designed and built its website and its solar load calculator, where homeowners and businesses pick their appliances, check how long the battery lasts at night, download a PDF spec sheet and book a free site survey on WhatsApp.',
@@ -694,7 +864,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://dremcell.vercel.app',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Client', value: 'Dremcell, Lagos' },
       { label: 'Built with', value: 'React, Vite, Tailwind CSS' },
       { label: 'Scope', value: 'Website, solar load calculator, PDF export & WhatsApp survey flow' },
@@ -790,12 +960,13 @@ const projectSource = [
   {
     slug: 'moderates-textile',
     company: 'Moderate’s Textile',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'E-commerce · Fabrics & clothing',
     years: '2025',
     status: 'Live',
+    outcome: 'Put 68 products online with clear prices and one-tap WhatsApp ordering prefilled with item and price.',
     title: 'An online fabric store where every product ends in a WhatsApp order',
-    seoDescription: 'Moderate’s Textile case study: e-commerce website for a Nigerian fabric and clothing business, with a filterable catalogue, product pages and one-tap WhatsApp ordering.',
+    seoDescription: 'Moderate’s Textile case study: online fabric store with a 68-product filterable catalogue and one-tap WhatsApp ordering.',
     summary: 'Moderate’s Textile sells fabrics, traditional and casual wear from its shop in Kantin Kwari Market, Kano, and delivers across Nigeria and Ghana. I designed and built its online store: a catalogue of 68 products with categories, search and sorting, product pages with photo galleries, and an “Order Now” button that opens WhatsApp with the product and price already typed.',
     stats: [
       { value: '68', label: 'Products in a searchable, filterable catalogue' },
@@ -808,7 +979,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://www.moderatestextile.com',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Client', value: 'Moderate’s Textile, Kano' },
       { label: 'Built with', value: 'React, Vite, Tailwind CSS, Firebase' },
       { label: 'Scope', value: 'Store front, product catalogue, product pages, WhatsApp ordering' },
@@ -902,11 +1073,12 @@ const projectSource = [
   {
     slug: 'zuwa',
     company: 'Zuwa',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'Fintech · Bills & escrow',
     years: '2026',
     status: 'Pre-launch · Preview',
     isPreview: true,
+    outcome: 'Built a pre-launch fintech site with live-coded bill, wallet and escrow safety previews for early access.',
     title: 'A launch site that makes a money app feel safe before it ships',
     seoDescription: 'Zuwa case study: launch website for a Nigerian fintech app covering instant bill payments, personal wallets and escrow-protected shopping.',
     summary: 'Zuwa is a Nigerian money app: pay for airtime, data, TV and electricity in seconds, get a personal account number, track spending, and buy and sell with escrow protection. I designed and built its launch website, which has to win early sign-ups for an app that isn’t out yet, so it shows the product working and explains the safety rules plainly.',
@@ -921,7 +1093,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://zuwauy.vercel.app',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Client', value: 'Zuwa' },
       { label: 'Audience', value: 'Everyday users in Nigeria' },
       { label: 'Scope', value: 'Launch website, early-access sign-up' },
@@ -990,10 +1162,11 @@ const projectSource = [
   {
     slug: 'pango',
     company: 'Pango',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'AI · E-commerce operations',
     years: '2026',
     status: 'Live',
+    outcome: 'Translated a 7-module AI e-commerce operating system into concrete workflow previews and a 15-minute demo flow.',
     title: 'Making an AI operating system for e-commerce operations feel concrete on one page',
     seoDescription: 'Pango case study: Agentic OS website for e-commerce operations, covering AI delivery rules, returns, tracking, support and 100+ carriers.',
     summary: 'Pango is a Y Combinator-backed Agentic OS for e-commerce operations, giving brands AI agents to run checkout delivery rules, returns, shipment tracking, customer service, warehouse pick-and-pack and carrier booking across 100+ carriers. I designed and built its landing page so operations teams can see each agent working in real workflows before booking a 15-minute demo.',
@@ -1008,7 +1181,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://pango.ai',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Company', value: 'Pango (YC-backed)' },
       { label: 'Sector', value: 'AI · E-commerce Operations' },
       { label: 'Scope', value: 'Landing page, interactive agent showcase, integrations & demo flow' },
@@ -1098,10 +1271,11 @@ const projectSource = [
   {
     slug: 'bannerbear',
     company: 'Bannerbear',
-    role: 'Web designer & developer',
+    role: 'Product design + build',
     sector: 'API · Media automation',
     years: '2026',
     status: 'Live',
+    outcome: 'Made an image, video and PDF automation API scannable for both developers and marketers in one scroll.',
     title: 'Showing developers and marketers how automated media rendering works in one scroll',
     seoDescription: 'Bannerbear case study: API & automation platform for generating branded images, videos and PDFs via REST API, Zapier and MCP agents.',
     summary: 'Bannerbear is an API and automation platform for generating template-based social media videos, e-commerce banners, images and PDFs at scale — whether through a REST API, 50+ no-code integrations or AI agents via MCP. I designed and built its landing page so both engineers and marketing teams immediately see how one template turns raw data into finished media.',
@@ -1116,7 +1290,7 @@ const projectSource = [
     device: 'desktop',
     href: 'https://www.bannerbear.com',
     meta: [
-      { label: 'Role', value: 'Web Designer & Developer' },
+      { label: 'Role', value: 'Product design + build' },
       { label: 'Company', value: 'Bannerbear' },
       { label: 'Sector', value: 'API · Media Automation' },
       { label: 'Scope', value: 'Landing page, workflow visuals, developer API & industry solutions' },
@@ -1150,7 +1324,7 @@ const projectSource = [
             label: 'Templates & data',
             heading: 'One template, infinite variations from your existing tools',
             paragraphs: [
-              'A second two-column row answers the next two questions: “What do the templates look like?” and “Where does the data come from?”. On the left, three real-estate listing cards demonstrate template consistency across prices and photos; on the right, a 5×3 grid showcases direct connections to Airtable, Notion, Shopify, HubSpot, Stripe, WordPress, Webflow, Zapier and more.',
+              'A second two-column row answers the next two questions: “What do the templates look like?” and “Where does the data come from?”. On the left, three real-estate listing cards demonstrate template consistency across prices and photos; on the right, a 5×3 grid showcases direct connections to Airtable, Notion, Shopify, HubSpot, Stripe, Webflow, Zapier and more.',
             ],
             image: '/img/bannerbear/home-templates-integrations.jpg',
             imageAlt: 'Template Based Automation real estate previews next to the 50+ app integrations grid',
@@ -1222,7 +1396,7 @@ export const websites = [
   { name: 'Dremcell', kind: 'Solar installation company & interactive appliance load calculator across 4 Nigerian states.', status: 'preview', href: 'https://dremcell.vercel.app', base: '#0f3a2c', image: '/img/dremcell/home-hero.jpg' },
   { name: 'Zuwa', kind: 'Nigerian fintech app for instant bill payments, personal wallets and escrow shopping.', status: 'preview', href: 'https://zuwauy.vercel.app', base: '#0d2b20', image: '/img/zuwa/home-hero.jpg' },
   { name: 'Darafort Climate', kind: 'Solar refrigeration & electric cold-chain infrastructure powered by DaraOS.', status: 'live', href: 'https://climate.darafort.com', base: '#08142b', image: '/img/darafort-climate/home-hero.jpg' },
-  { name: 'Nemvol', kind: 'Product studio building founder websites & mobile apps with 8–12 week delivery.', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
+  { name: 'Nemvol', kind: 'Product studio building web products & founder platforms with 8–12 week delivery.', status: 'live', href: 'https://www.nemvol.com', base: '#000000', image: '/img/nemvol/home-hero.jpg' },
   // { name: 'Brdgr', kind: 'B2B partnership & affiliate ledger platform for vetting, contracting and payouts.', status: 'wip', href: 'https://www.getbrdgr.com', base: '#0b1224', image: '/img/brdgr/home-hero.jpg' },
   { name: 'blynQe', kind: 'Values-based dating app built around guided onboarding, paced introductions and safe first meet-ups.', status: 'live', href: 'https://blynqe.online', base: '#2a1f2b', image: '/img/blynqe/home-hero.jpg' },
   { name: 'BillAfrique', kind: 'Nigerian utility & bill-payment hub for electricity tokens, broadband, airtime and instant meter lookup.', status: 'live', href: 'https://billafrique.com', base: '#0f3d2e', image: '/img/billafrique/home-hero.jpg' },
