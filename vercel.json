@@ -5,6 +5,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/pricing", "destination": "/website-prices-nigeria", "permanent": true },
+    { "source": "/guides", "destination": "/blog", "permanent": true },
+    { "source": "/guides/:path*", "destination": "/blog/:path*", "permanent": true },
     { "source": "/gallery", "destination": "/projects", "permanent": true },
     { "source": "/services", "destination": "/services/web-development", "permanent": true },
     { "source": "/strategy", "destination": "/", "permanent": true },

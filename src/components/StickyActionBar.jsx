@@ -11,10 +11,11 @@ export default function StickyActionBar() {
   const { pathname } = useLocation()
   const [show, setShow] = useState(false)
   const isContact = pathname === '/contact'
+  const isPricing = pathname === '/website-prices-nigeria' || pathname === '/pricing'
   const isCaseStudy = pathname.startsWith('/projects/') && pathname !== '/projects'
 
   useEffect(() => {
-    if (isContact) {
+    if (isContact || isPricing) {
       setShow(false)
       return
     }
@@ -31,9 +32,9 @@ export default function StickyActionBar() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [pathname, isContact])
+  }, [pathname, isContact, isPricing])
 
-  if (isContact || isCaseStudy) return null
+  if (isContact || isPricing || isCaseStudy) return null
 
   return (
     <div

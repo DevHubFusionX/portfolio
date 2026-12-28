@@ -40,7 +40,7 @@ export const site = {
       { label: 'Moderate’s Textile, fabric store with WhatsApp ordering', project: 'moderates-textile' },
     ],
     // Price line directly under the hero proof links
-    priceLine: 'Focused websites from ₦200,000 · Business websites from ₦250,000 · Online stores from ₦600,000',
+    priceLine: 'Focused sites from ₦150k · Booking & WhatsApp from ₦200k · Business sites from ₦250k',
     // One line of facts under the price line (desktop)
     stats: ['5+ years', '20+ web projects shipped', 'Lagos → worldwide'],
     // Short intro (shown on phones under the claim)
@@ -209,18 +209,20 @@ export const site = {
     intro:
       'Tell me about your project and I’ll reply within 24 hours with questions, a clear plan and a fixed quote. Websites, booking pages, WhatsApp stores, e-commerce and web apps — in Lagos, across Nigeria and worldwide.',
     projectTypes: [
-      'Business website',
-      'Booking page / site',
-      'WhatsApp store',
-      'Full e-commerce store',
+      'Focused one-page site',
+      'Booking enquiry site (₦200k+)',
+      'WhatsApp catalogue (₦200k+)',
+      'Business website (₦250k+)',
+      'Live booking engine (₦450k+)',
+      'Full online store (₦600k+)',
       'Web app or MVP',
       'Agency overflow',
       'Redesign',
     ],
     budgets: [
-      '₦150k – ₦200k (Focused / Enquiry / Catalogue)',
-      '₦250k – ₦450k (Business / Booking engine)',
-      '₦600k+ (Full online store)',
+      '₦150k – ₦200k (Focused / Booking enquiry / WhatsApp catalogue)',
+      '₦250k – ₦400k (Business website)',
+      '₦450k – ₦600k+ (Live booking engine / Full store)',
       '₦1.2m+ / $2,500+ (Web app / MVP)',
       '₦300k/mo / $1,500 (Agency overflow)',
       'Not sure yet',

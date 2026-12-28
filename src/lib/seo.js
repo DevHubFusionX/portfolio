@@ -91,7 +91,7 @@ const service = {
   description: site.contact.intro,
   email: `mailto:${site.email}`,
   telephone: site.phone,
-  priceRange: '₦200,000+ ($500+)',
+  priceRange: '₦150,000+ ($500+)',
   provider: { '@id': `${origin}/#person` },
   founder: { '@id': `${origin}/#person` },
   address: { '@type': 'PostalAddress', addressLocality: 'Lagos', addressCountry: 'NG' },
@@ -160,7 +160,7 @@ const searchPhrases = [
   'startup MVP developer Africa', 'remote web developer Africa',
 ]
 const specialties = 'Focused landing sites from ₦150,000 ($500), booking enquiry sites from ₦200,000 (live engine from ₦450,000), WhatsApp catalogue storefronts from ₦200,000 ($750), business websites from ₦250,000 ($950), full online stores from ₦600,000 ($1,800), web apps and MVPs from ₦1,200,000 ($2,500), agency overflow from ₦300,000/month ($1,500/build)'
-const budgetRange = 'Nigeria: booking enquiry & WhatsApp catalogue from ₦200,000, business website from ₦250,000, booking engine from ₦450,000, full store from ₦600,000, web app/MVP from ₦1,200,000, agency overflow from ₦300,000/month. International: focused site from $500, catalogue from $750, business site from $950, full store/engine from $1,800, web app/MVP from $2,500, agency overflow from $1,500/build.'
+const budgetRange = 'Nigeria: focused site from ₦150,000, booking enquiry & WhatsApp catalogue from ₦200,000, business website from ₦250,000, live booking engine from ₦450,000, full store from ₦600,000, web app/MVP from ₦1,200,000, agency overflow from ₦300,000/month. International: focused site from $500, catalogue from $750, business site from $950, full store/engine from $1,800, web app/MVP from $2,500, agency overflow from $1,500/build.'
 const updated = new Date().toISOString().slice(0, 10)
 
 const projectNames = projects.map((p) => p.company)
@@ -431,8 +431,9 @@ export function renderStaticBody(page, pages) {
       .join('')
     const capItems = site.capabilities.map((c) => `<li>${esc(c)}</li>`).join('')
     content = `
-      <h1>${esc(site.name)} — ${esc(site.role)}</h1>
-      <p><strong>${esc(site.hero.claim.join(' '))}</strong></p>
+      <h1>Web Designer in Lagos — ${esc(site.hero.claim.join(' '))}</h1>
+      <p><strong>${esc(site.hero.subhead)}</strong></p>
+      <p>${esc(site.hero.priceLine)}</p>
       <p>${esc(site.statement)}</p>
       <p>${esc(site.resume.summary)}</p>
       <p>Location: ${esc(site.location)} · Status: ${esc(site.status)} · <a href="/contact">Start a project</a> · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>

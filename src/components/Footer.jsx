@@ -66,6 +66,7 @@ export default function Footer() {
           <Link to="/shortlet-website-design-nigeria" className="text-inherit no-underline transition-colors hover:text-paper">Shortlet Websites</Link>
           <Link to="/hotel-website-design-lagos" className="text-inherit no-underline transition-colors hover:text-paper">Hotel Websites</Link>
           <Link to="/event-centre-website-design-nigeria" className="text-inherit no-underline transition-colors hover:text-paper">Event Centres</Link>
+          <Link to="/whatsapp-ordering-website-nigeria" className="text-inherit no-underline transition-colors hover:text-paper">WhatsApp Ordering</Link>
           <Link to="/design-engineer-for-agencies" className="text-inherit no-underline transition-colors hover:text-paper">For Agencies</Link>
           <Link to="/full-stack-developer-for-hire" className="text-inherit no-underline transition-colors hover:text-paper">Full-Stack Hiring</Link>
           <Link to="/blog" className="text-inherit no-underline transition-colors hover:text-paper">Guides</Link>

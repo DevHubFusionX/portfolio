@@ -40,13 +40,13 @@ export default function Home() {
 
 function Claim({ className = '' }) {
   return (
-    <p
-      className={`m-0 max-w-[14ch] text-balance font-display text-[clamp(30px,8.4vw,36px)] font-semibold leading-[1.02] tracking-[-.04em] md:text-[clamp(40px,3.9vw,76px)] md:leading-[1] md:tracking-[-.05em] ${className}`}
+    <span
+      className={`block max-w-[14ch] text-balance font-display text-[clamp(30px,8.4vw,36px)] font-semibold leading-[1.02] tracking-[-.04em] md:text-[clamp(40px,3.9vw,76px)] md:leading-[1] md:tracking-[-.05em] ${className}`}
     >
       {site.hero.claim.map((line, i) => (
         <span key={i}>{line}{i < site.hero.claim.length - 1 ? ' ' : ''}</span>
       ))}
-    </p>
+    </span>
   )
 }
 
@@ -95,15 +95,18 @@ function Hero() {
       {desktop && <Badge strap={strap} width={bw} className="absolute left-[72%] top-0 z-[6] -translate-x-1/2" />}
 
       {/* Claim, subhead, price line and the link down to the work */}
-      <div className={`hidden md:block md:pt-[clamp(120px,19vh,190px)] ${gutter} md:px-[max(clamp(20px,4vw,56px),calc((100%_-_1420px)/2))]`}>
-        <div className="settle md:max-w-[56%]" style={{ '--d': '.35s' }}>
-          <Claim className="hidden md:block" />
-          {site.hero.subhead && (
-            <p className="m-0 mt-4 max-w-[46ch] text-[clamp(15px,1.25vw,18px)] font-medium leading-[1.45] text-dim">
-              {site.hero.subhead}
-            </p>
-          )}
-          {site.hero.priceLine && (
+      {desktop && (
+        <div className={`md:pt-[clamp(120px,19vh,190px)] ${gutter} md:px-[max(clamp(20px,4vw,56px),calc((100%_-_1420px)/2))]`}>
+          <div className="settle md:max-w-[56%]" style={{ '--d': '.35s' }}>
+            <h1 className="m-0">
+              <Claim />
+              {site.hero.subhead && (
+                <span className="mt-4 block max-w-[46ch] font-sans text-[clamp(15px,1.25vw,18px)] font-medium leading-[1.45] tracking-normal text-dim">
+                  {' '}{site.hero.subhead}
+                </span>
+              )}
+            </h1>
+            {site.hero.priceLine && (
             <p className="m-0 mt-[clamp(14px,2vh,20px)] text-[15px] font-medium leading-[1.45] text-ink">
               <Link
                 to="/website-prices-nigeria"
@@ -139,19 +142,23 @@ function Hero() {
               <span aria-hidden="true" className="border-b border-ink/30 pb-1 transition-transform duration-300 ease-settle group-hover:translate-y-[3px]">↓</span>
             </a>
           </div>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Mobile top: short claim + keyword subhead + price line + dual CTAs */}
+      {!desktop && (
       <div className={`settle pt-[84px] md:hidden ${gutter}`} style={{ '--d': '.3s' }}>
-        <p className="m-0 max-w-[24ch] font-display text-[clamp(19px,5.6vw,23px)] font-medium leading-[1.2] tracking-[-.025em]">
-          {site.hero.claim.join(' ')}
-        </p>
-        {site.hero.subhead && (
-          <p className="m-0 mt-2 max-w-[34ch] text-[13.5px] leading-[1.45] text-dim">
-            {site.hero.subhead}
-          </p>
-        )}
+        <h1 className="m-0">
+          <span className="block max-w-[24ch] font-display text-[clamp(19px,5.6vw,23px)] font-medium leading-[1.2] tracking-[-.025em]">
+            {site.hero.claim.join(' ')}
+          </span>
+          {site.hero.subhead && (
+            <span className="mt-2 block max-w-[34ch] font-sans text-[13.5px] font-normal leading-[1.45] tracking-normal text-dim">
+              {' '}{site.hero.subhead}
+            </span>
+          )}
+        </h1>
         {site.hero.priceLine && (
           <p className="m-0 mt-2 text-[13px] font-medium leading-[1.4] text-dim">
             <Link to="/website-prices-nigeria" className="border-b border-hairline pb-px text-ink no-underline">
@@ -179,6 +186,7 @@ function Hero() {
           </a>
         </div>
       </div>
+      )}
 
       {/* Mobile: the card on its own, no lanyard */}
       {!desktop && (
@@ -189,9 +197,9 @@ function Hero() {
 
       <div className="hidden min-h-0 flex-1 md:block" aria-hidden="true" />
 
-      <h1
+      <p
         ref={nameRef}
-        aria-label={site.name}
+        aria-hidden="true"
         className={`wordmark relative z-[1] m-0 -mb-[.1em] select-none whitespace-nowrap text-left ${gutter} font-display font-extrabold leading-[.84] tracking-[-.055em] md:-mb-[.07em] md:px-0 md:text-center md:leading-[.8]`}
         style={{
           fontVariationSettings: "'opsz' 96",
@@ -208,7 +216,7 @@ function Hero() {
             {wi < words.length - 1 && <span className="hidden md:inline"> </span>}
           </span>
         ))}
-      </h1>
+      </p>
     </section>
   )
 }
