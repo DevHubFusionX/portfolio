@@ -50,9 +50,6 @@ export default function ShowcaseCarouselCTA() {
   const dragVelRef = useRef(0)
   const subTargetRotRef = useRef(0)
   const subVelRef = useRef(0)
-  const dragActiveRef = useRef(false)
-  const dragDistRef = useRef(0)
-  const pointerStartRef = useRef({ x: 0, lastX: 0, lastTime: 0 })
   const overscrollRef = useRef(0)
   const unlockScrollRef = useRef(null)
 
@@ -92,6 +89,7 @@ export default function ShowcaseCarouselCTA() {
       unlockScrollRef.current = null
       return
     }
+    let cancelled = false
     let timer = 0
     const el = sectionRef.current
     const r = el?.getBoundingClientRect()
@@ -104,13 +102,16 @@ export default function ShowcaseCarouselCTA() {
           : r.top + window.scrollY + r.height - window.innerHeight
       scrollToTarget(Math.round(targetY), { duration: 0.42 })
       timer = window.setTimeout(() => {
-        if (!unlockScrollRef.current) unlockScrollRef.current = lockScroll()
+        if (!cancelled && !unlockScrollRef.current) {
+          unlockScrollRef.current = lockScroll()
+        }
       }, 460)
     } else if (!unlockScrollRef.current) {
       unlockScrollRef.current = lockScroll()
     }
 
     return () => {
+      cancelled = true
       if (timer) window.clearTimeout(timer)
     }
   }, [isZoomed])
@@ -227,58 +228,6 @@ export default function ShowcaseCarouselCTA() {
     }
   }, [isZoomed, currentProject, exitZoom])
 
-  const onPointerDown = (e) => {
-    if (e.button !== 0 && e.pointerType === 'mouse') return
-    if (e.target.closest('a, button')) return
-    dragActiveRef.current = true
-    dragDistRef.current = 0
-    dragVelRef.current = 0
-    subVelRef.current = 0
-    setDragging(true)
-    const now = performance.now()
-    pointerStartRef.current = { x: e.clientX, lastX: e.clientX, lastTime: now }
-  }
-
-  useEffect(() => {
-    const onPointerMove = (e) => {
-      if (!dragActiveRef.current) return
-      const now = performance.now()
-      const dx = e.clientX - pointerStartRef.current.lastX
-      const dt = Math.max((now - pointerStartRef.current.lastTime) / 1000, 0.008)
-      dragDistRef.current += Math.abs(dx)
-
-      const angleStep = dx * 0.0046
-      if (isZoomed) {
-        const count = currentProject.sections.length
-        const minRot = -((count - 1) / count) * Math.PI * 2
-        overscrollRef.current = 0
-        subTargetRotRef.current = clamp(subTargetRotRef.current + angleStep, minRot, 0)
-        subVelRef.current = clamp(angleStep / dt, -2.4, 2.4)
-      } else {
-        dragOffsetRef.current += angleStep
-        dragVelRef.current = clamp(angleStep / dt, -3.2, 3.2)
-      }
-
-      pointerStartRef.current.lastX = e.clientX
-      pointerStartRef.current.lastTime = now
-    }
-
-    const onPointerUp = () => {
-      if (!dragActiveRef.current) return
-      dragActiveRef.current = false
-      setDragging(false)
-    }
-
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-    window.addEventListener('pointerup', onPointerUp)
-    window.addEventListener('pointercancel', onPointerUp)
-    return () => {
-      window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('pointerup', onPointerUp)
-      window.removeEventListener('pointercancel', onPointerUp)
-    }
-  }, [isZoomed, currentProject])
-
   const cursorCls = dragging
     ? 'cursor-grabbing'
     : (isZoomed ? hoveredSub !== null : hoveredIndex !== null)
@@ -296,7 +245,6 @@ export default function ShowcaseCarouselCTA() {
     >
       <div
         ref={stageRef}
-        onPointerDown={onPointerDown}
         className={`sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden px-[clamp(20px,4vw,56px)] pb-8 pt-10 ${cursorCls}`}
       >
         {/* Full-bleed WebGL Canvas */}
@@ -309,12 +257,11 @@ export default function ShowcaseCarouselCTA() {
                   sectionRef={sectionRef}
                   dragOffsetRef={dragOffsetRef}
                   dragVelRef={dragVelRef}
-                  dragActiveRef={dragActiveRef}
-                  dragDistRef={dragDistRef}
                   hoveredIndex={hoveredIndex}
                   activeTreeIndex={activeTreeIndex}
                   focusedIndex={focusedIndex}
                   onHover={setHoveredIndex}
+                  onDraggingChange={setDragging}
                   onSelectProject={selectProject}
                   onActiveTreeChange={setActiveTreeIndex}
                   subTargetRotRef={subTargetRotRef}

@@ -3,6 +3,7 @@ import {
   BufferGeometry,
   Color,
   CylinderGeometry,
+  DataTexture,
   DoubleSide,
   Float32BufferAttribute,
   Group,
@@ -14,6 +15,7 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   Raycaster,
+  RGBAFormat,
   Scene,
   ShaderMaterial,
   SRGBColorSpace,
@@ -178,6 +180,7 @@ function createCardMaterial(texture, accentHex) {
   })
 }
 
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
 const damp = (curr, target, lambda, dt) => MathUtils.lerp(curr, target, 1 - Math.exp(-lambda * dt))
 
 export default function ShowcaseCarouselCanvas({
@@ -185,12 +188,11 @@ export default function ShowcaseCarouselCanvas({
   sectionRef,
   dragOffsetRef,
   dragVelRef,
-  dragActiveRef,
-  dragDistRef,
   hoveredIndex,
   activeTreeIndex,
   focusedIndex,
   onHover,
+  onDraggingChange,
   onSelectProject,
   onActiveTreeChange,
   subTargetRotRef,
@@ -215,6 +217,7 @@ export default function ShowcaseCarouselCanvas({
     activeSubIndex,
     reducedMotion,
     onHover,
+    onDraggingChange,
     onSelectProject,
     onActiveTreeChange,
     onHoverSub,
@@ -252,6 +255,11 @@ export default function ShowcaseCarouselCanvas({
     const maxAniso = Math.min(6, renderer.capabilities.getMaxAnisotropy())
     const midIndex = (items.length - 1) / 2
 
+    // Shared 1x1 dark placeholder texture so every card material always renders cleanly on frame 0
+    const placeholderTex = new DataTexture(new Uint8Array([24, 24, 28, 255]), 1, 1, RGBAFormat)
+    placeholderTex.colorSpace = SRGBColorSpace
+    placeholderTex.needsUpdate = true
+
     // Shared geometries
     const treeGeo = createCurvedPlaneGeometry(TREE_CARD_W, TREE_CARD_H, TREE_RADIUS, 16, 1)
     const subGeo = createCurvedPlaneGeometry(SUB_CARD_W, SUB_CARD_H, SUB_RADIUS, 16, 1)
@@ -275,27 +283,33 @@ export default function ShowcaseCarouselCanvas({
     const subMaterials = []
     let subMeshes = []
     let loadedProjectId = null
+    let zoomEnteredAt = 0
 
     const worldPos = new Vector3()
+    const hitWorldPos = new Vector3()
     const raycaster = new Raycaster()
     const pointer = new Vector2(99, 99)
     let pointerDirty = false
 
-    // Build outer 3D tree once cover textures arrive
-    Promise.all(items.map((it) => loadCachedTexture(it.cover, maxAniso))).then((textures) => {
-      if (disposed || !textures.every(Boolean)) return
-      items.forEach((item, i) => {
-        const mat = createCardMaterial(textures[i], item.accent)
-        const mesh = new Mesh(treeGeo, mat)
-        const y = (midIndex - i) * TIER_STEP
-        const angle = i * ANGLE_STEP
-        mesh.position.set(Math.sin(angle) * TREE_RADIUS, y, Math.cos(angle) * TREE_RADIUS)
-        mesh.rotation.set(0, angle, 0)
-        mesh.userData = { kind: 'tree', index: i, angle }
-        treeGroup.add(mesh)
-        treeMeshes.push(mesh)
-        treeMaterials.push(mat)
-      })
+    // Build outer 3D tree synchronously so clicking/scrolling never waits on network loads
+    items.forEach((item, i) => {
+      const initialTex = textureCache.get(item.cover) || placeholderTex
+      const mat = createCardMaterial(initialTex, item.accent)
+      const mesh = new Mesh(treeGeo, mat)
+      const y = (midIndex - i) * TIER_STEP
+      const angle = i * ANGLE_STEP
+      mesh.position.set(Math.sin(angle) * TREE_RADIUS, y, Math.cos(angle) * TREE_RADIUS)
+      mesh.rotation.set(0, angle, 0)
+      mesh.userData = { kind: 'tree', index: i, angle }
+      treeGroup.add(mesh)
+      treeMeshes.push(mesh)
+      treeMaterials.push(mat)
+
+      if (!textureCache.has(item.cover)) {
+        loadCachedTexture(item.cover, maxAniso).then((tex) => {
+          if (!disposed && tex) mat.uniforms.uMap.value = tex
+        })
+      }
     })
 
     let subScale = 0.76
@@ -323,30 +337,38 @@ export default function ShowcaseCarouselCanvas({
 
       const targetId = proj.id
       loadedProjectId = targetId
+      zoomEnteredAt = performance.now()
       subScale = 0.76
       subVel = 0
       prevSubRot = 0
       activeSubRef = 0
-      subGroup.visible = false
       subGroup.rotation.y = 0
       subGroup.scale.setScalar(0.76)
 
-      Promise.all(proj.sections.map((s) => loadCachedTexture(s.image, maxAniso))).then((textures) => {
-        if (disposed || loadedProjectId !== targetId || !textures.every(Boolean)) return
-        const count = proj.sections.length
-        proj.sections.forEach((_, i) => {
-          const mat = createCardMaterial(textures[i], proj.accent)
-          const mesh = new Mesh(subGeo, mat)
-          const angle = (i / count) * Math.PI * 2
-          mesh.position.set(Math.sin(angle) * SUB_RADIUS, 0, Math.cos(angle) * SUB_RADIUS)
-          mesh.rotation.set(0, angle, 0)
-          mesh.userData = { kind: 'sub', index: i, angle }
-          subGroup.add(mesh)
-          subMeshes.push(mesh)
-          subMaterials.push(mat)
-        })
-        subGroup.visible = true
+      // Mount curved section meshes immediately on frame 0 so clicks never hit an empty scene
+      const count = proj.sections.length
+      proj.sections.forEach((sec, i) => {
+        const cached = textureCache.get(sec.image)
+        const initialTex = cached || (i === 0 ? textureCache.get(proj.cover) : null) || placeholderTex
+        const mat = createCardMaterial(initialTex, proj.accent)
+        const mesh = new Mesh(subGeo, mat)
+        const angle = (i / count) * Math.PI * 2
+        mesh.position.set(Math.sin(angle) * SUB_RADIUS, 0, Math.cos(angle) * SUB_RADIUS)
+        mesh.rotation.set(0, angle, 0)
+        mesh.userData = { kind: 'sub', index: i, angle }
+        subGroup.add(mesh)
+        subMeshes.push(mesh)
+        subMaterials.push(mat)
+
+        if (!cached) {
+          loadCachedTexture(sec.image, maxAniso).then((tex) => {
+            if (!disposed && loadedProjectId === targetId && tex) {
+              mat.uniforms.uMap.value = tex
+            }
+          })
+        }
       })
+      subGroup.visible = true
     }
     subSyncRef.current = rebuildSubGallery
 
@@ -361,45 +383,155 @@ export default function ShowcaseCarouselCanvas({
     })
     ro.observe(container)
 
-    // Pointer hover + click raycasting
+    // Front-facing raycast helper so dim rear cards behind the trunk never hijack clicks or hovers
     const updatePointer = (e) => {
       const rect = renderer.domElement.getBoundingClientRect()
+      if (!rect.width || !rect.height) return
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1
-      pointerDirty = true
     }
 
-    const handleCanvasClick = (e) => {
-      if (dragDistRef.current > 8) return
-      updatePointer(e)
+    const pickFrontHit = (meshes, zThreshold) => {
+      if (!meshes.length) return null
       raycaster.setFromCamera(pointer, camera)
+      const hits = raycaster.intersectObjects(meshes, false)
+      for (let i = 0; i < hits.length; i++) {
+        hits[i].object.getWorldPosition(hitWorldPos)
+        if (hitWorldPos.z > zThreshold) return hits[i].object.userData
+      }
+      return null
+    }
+
+    // Unified pointerdown -> pointermove -> pointerup intent handler (net displacement, not cumulative jitter)
+    const dragState = {
+      active: false,
+      moved: false,
+      pointerId: null,
+      downX: 0,
+      downY: 0,
+      lastX: 0,
+      lastTime: 0,
+      pressedHit: null,
+    }
+
+    const onPointerDown = (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return
+      updatePointer(e)
+      const s = stateRef.current
+      const isZoomed = s.focusedIndex !== null
+      const now = performance.now()
+
+      dragState.active = true
+      dragState.moved = false
+      dragState.pointerId = e.pointerId
+      dragState.downX = e.clientX
+      dragState.downY = e.clientY
+      dragState.lastX = e.clientX
+      dragState.lastTime = now
+      dragState.pressedHit = isZoomed ? pickFrontHit(subMeshes, -0.4) : pickFrontHit(treeMeshes, -0.5)
+
+      dragVelRef.current = 0
+      subVelRef.current = 0
+
+      try {
+        renderer.domElement.setPointerCapture?.(e.pointerId)
+      } catch {
+        // Ignore if capture is unavailable for synthetic pointers
+      }
+    }
+
+    const onPointerMove = (e) => {
+      updatePointer(e)
+      if (!dragState.active) {
+        pointerDirty = true
+        return
+      }
+
+      const netDist = Math.hypot(e.clientX - dragState.downX, e.clientY - dragState.downY)
+      if (netDist > 4 && !dragState.moved) {
+        dragState.moved = true
+        stateRef.current.onDraggingChange?.(true)
+      }
+
+      const now = performance.now()
+      const dx = e.clientX - dragState.lastX
+      const dt = Math.max((now - dragState.lastTime) / 1000, 0.008)
+      dragState.lastX = e.clientX
+      dragState.lastTime = now
+
+      if (!dragState.moved) return
+
+      const s = stateRef.current
+      const isZoomed = s.focusedIndex !== null
+      const angleStep = dx * 0.0046
+      if (isZoomed) {
+        const proj = items[s.focusedIndex]
+        const count = proj ? proj.sections.length : 1
+        const minRot = -((count - 1) / count) * Math.PI * 2
+        subTargetRotRef.current = clamp(subTargetRotRef.current + angleStep, minRot, 0)
+        subVelRef.current = clamp(angleStep / dt, -2.4, 2.4)
+      } else {
+        dragOffsetRef.current += angleStep
+        dragVelRef.current = clamp(angleStep / dt, -3.2, 3.2)
+      }
+    }
+
+    const finishPointer = (e, cancelled) => {
+      if (!dragState.active) return
+      const netDist = Math.hypot(e.clientX - dragState.downX, e.clientY - dragState.downY)
+      const wasClick = !cancelled && netDist < 12
+      const pressedHit = dragState.pressedHit
+
+      try {
+        if (dragState.pointerId !== null) {
+          renderer.domElement.releasePointerCapture?.(dragState.pointerId)
+        }
+      } catch {
+        // Ignore if already released
+      }
+
+      dragState.active = false
+      dragState.moved = false
+      dragState.pointerId = null
+      dragState.pressedHit = null
+      stateRef.current.onDraggingChange?.(false)
+
+      if (!wasClick) return
+
+      updatePointer(e)
       const s = stateRef.current
       const isZoomed = s.focusedIndex !== null
 
       if (!isZoomed) {
-        const hits = raycaster.intersectObjects(treeMeshes, false)
-        if (hits.length) {
-          preloadSections(items[hits[0].object.userData.index])
-          s.onSelectProject(hits[0].object.userData.index)
+        const hit = pressedHit || pickFrontHit(treeMeshes, -0.5)
+        if (hit) {
+          preloadSections(items[hit.index])
+          zoomEnteredAt = performance.now()
+          s.onSelectProject(hit.index)
         }
         return
       }
 
-      const hits = raycaster.intersectObjects(subMeshes, false)
-      if (!hits.length) {
-        s.onExitZoom()
+      const hit = pressedHit || pickFrontHit(subMeshes, -0.4)
+      if (!hit) {
+        if (performance.now() - zoomEnteredAt > 260) {
+          s.onExitZoom()
+        }
         return
       }
-      const clickedIdx = hits[0].object.userData.index
+
       const proj = items[s.focusedIndex]
       if (!proj) return
-      if (clickedIdx === activeSubRef) {
+      if (hit.index === activeSubRef) {
         s.onCenterCardClick()
       } else {
-        subTargetRotRef.current = -(clickedIdx / proj.sections.length) * Math.PI * 2
+        subTargetRotRef.current = -(hit.index / proj.sections.length) * Math.PI * 2
         subVelRef.current = 0
       }
     }
+
+    const onPointerUp = (e) => finishPointer(e, false)
+    const onPointerCancel = (e) => finishPointer(e, true)
 
     const onContextLost = (e) => {
       e.preventDefault()
@@ -415,8 +547,10 @@ export default function ShowcaseCarouselCanvas({
       }
     }
 
-    renderer.domElement.addEventListener('pointermove', updatePointer, { passive: true })
-    renderer.domElement.addEventListener('click', handleCanvasClick)
+    renderer.domElement.addEventListener('pointerdown', onPointerDown)
+    renderer.domElement.addEventListener('pointermove', onPointerMove, { passive: true })
+    renderer.domElement.addEventListener('pointerup', onPointerUp)
+    renderer.domElement.addEventListener('pointercancel', onPointerCancel)
     renderer.domElement.addEventListener('webglcontextlost', onContextLost)
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored)
 
@@ -459,20 +593,19 @@ export default function ShowcaseCarouselCanvas({
         scrollProgress = MathUtils.clamp(-r.top / total, 0, 1)
       }
 
-      // Raycast hover at most once per frame when pointer moved
-      if (pointerDirty && !dragActiveRef.current) {
+      // Raycast front-facing hover at most once per frame when pointer moved
+      if (pointerDirty && !dragState.active) {
         pointerDirty = false
-        raycaster.setFromCamera(pointer, camera)
         if (!isZoomed) {
-          const hits = raycaster.intersectObjects(treeMeshes, false)
-          const nextHover = hits.length ? hits[0].object.userData.index : null
+          const hit = pickFrontHit(treeMeshes, -0.5)
+          const nextHover = hit ? hit.index : null
           if (nextHover !== s.hoveredIndex) {
             if (nextHover !== null) preloadSections(items[nextHover])
             s.onHover(nextHover)
           }
         } else {
-          const hits = raycaster.intersectObjects(subMeshes, false)
-          const nextHoverSub = hits.length ? hits[0].object.userData.index : null
+          const hit = pickFrontHit(subMeshes, -0.4)
+          const nextHoverSub = hit ? hit.index : null
           if (nextHoverSub !== s.hoveredSub) s.onHoverSub(nextHoverSub)
         }
       }
@@ -483,7 +616,7 @@ export default function ShowcaseCarouselCanvas({
       linesMat.opacity = 0.16 * treeFade
 
       if (!isZoomed) {
-        if (!dragActiveRef.current && Math.abs(dragVelRef.current) > 0.0005) {
+        if (!dragState.active && Math.abs(dragVelRef.current) > 0.0005) {
           dragOffsetRef.current += dragVelRef.current * dt
           dragVelRef.current *= Math.exp(-5.4 * dt)
         }
@@ -540,7 +673,7 @@ export default function ShowcaseCarouselCanvas({
         const proj = items[s.focusedIndex]
         const count = proj ? proj.sections.length : 1
         const minRot = -((count - 1) / count) * Math.PI * 2
-        if (!dragActiveRef.current && Math.abs(subVelRef.current) > 0.0005) {
+        if (!dragState.active && Math.abs(subVelRef.current) > 0.0005) {
           subTargetRotRef.current = MathUtils.clamp(subTargetRotRef.current + subVelRef.current * dt, minRot, 0)
           subVelRef.current *= Math.exp(-7 * dt)
         }
@@ -606,10 +739,13 @@ export default function ShowcaseCarouselCanvas({
       cancelAnimationFrame(rafId)
       ro.disconnect()
       io.disconnect()
-      renderer.domElement.removeEventListener('pointermove', updatePointer)
-      renderer.domElement.removeEventListener('click', handleCanvasClick)
+      renderer.domElement.removeEventListener('pointerdown', onPointerDown)
+      renderer.domElement.removeEventListener('pointermove', onPointerMove)
+      renderer.domElement.removeEventListener('pointerup', onPointerUp)
+      renderer.domElement.removeEventListener('pointercancel', onPointerCancel)
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost)
       renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored)
+      placeholderTex.dispose()
       treeGeo.dispose()
       subGeo.dispose()
       trunkGeo.dispose()

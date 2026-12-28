@@ -210,7 +210,7 @@ export const showcaseTree = [
     image: full(s.raw),
   })),
 })).sort((a, b) => {
-  const order = ['darafort', 'moderates-textile', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol', 'brdgr', 'blynqe', 'billafrique']
+  const order = ['darafort', 'moderates-textile', 'pango', 'bannerbear', 'dremcell', 'zuwa', 'darafort-climate', 'nemvol', 'brdgr', 'blynqe', 'billafrique']
   const rank = (id) => {
     const i = order.indexOf(id)
     return i === -1 ? order.length : i
